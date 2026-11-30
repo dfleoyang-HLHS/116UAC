@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>原住民族學生升學專區</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+/* 版面：與主網頁同一套色票；單欄閱讀＋查詢表。專區主色取山林綠，搭配主網頁的准考證藍 */
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2331; --muted:#5f6b7d; --line:#e1e5eb;
+  --accent:#1f4fb8; --accent-soft:#e7edfa;
+  --ind:#256b57; --ind-soft:#e2f1ec; --warn:#855600; --warn-soft:#fdf3d8;
+  --on-accent:#ffffff;
+  --font-body:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  --font-display:"Noto Serif TC","Noto Sans TC","PMingLiU",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --card:#1a2029; --ink:#e6eaf0; --muted:#9aa5b5; --line:#2b3340;
+  --accent:#86a8ff; --accent-soft:#1e2a45;
+  --ind:#6fd0b0; --ind-soft:#16322a; --warn:#f2c86b; --warn-soft:#3a2f14;
+  --on-accent:#0d1422; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --card:#1a2029; --ink:#e6eaf0; --muted:#9aa5b5; --line:#2b3340;
+  --accent:#86a8ff; --accent-soft:#1e2a45;
+  --ind:#6fd0b0; --ind-soft:#16322a; --warn:#f2c86b; --warn-soft:#3a2f14;
+  --on-accent:#0d1422; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--font-body)}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px}
+.wrap{max-width:1040px;margin:0 auto}
+header .wrap{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.back{color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--accent)}
+header .site{font-family:var(--font-display);font-weight:700;font-size:16px;flex:1;min-width:0}
+.pinlink{color:var(--ink);text-decoration:none;font-size:14px;padding:4px 10px;border-radius:8px}
+.pinlink:hover{background:var(--accent-soft);color:var(--accent)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--warn);color:var(--on-accent);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.pin{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.pin.on{background:var(--warn-soft);border-color:transparent;color:var(--warn);font-weight:600}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.theme-ico{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:inset -5px -2px 0 0 var(--bg)}
+:root[data-theme="dark"] .theme-ico{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+main{padding:0 16px 64px}
+.hero{padding:40px 0 26px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.kicker{margin:0;font-size:13px;letter-spacing:.12em;color:var(--ind);font-weight:500}
+.hero h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.25;letter-spacing:.04em}
+.lead{margin:0;max-width:62ch;color:var(--muted);font-size:16px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.toc a{font-size:14px;text-decoration:none;padding:4px 12px;border-radius:99px;background:var(--ind-soft);color:var(--ind)}
+.toc a:hover{text-decoration:underline}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums;color:var(--ind);line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+section.block{padding-top:36px;display:flex;flex-direction:column;gap:14px}
+section.block > h2{margin:0;font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+section.block > h2 small{font-family:var(--font-body);font-size:13px;font-weight:400;color:var(--muted)}
+.intro{margin:0;max-width:66ch;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.rule h3{margin:0 0 6px;font-size:17px;color:var(--ind)}
+.rule p{margin:0;font-size:14px}
+.rule .big{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2;margin:2px 0 6px}
+.notes{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.src{font-size:13px;color:var(--muted);margin:0}
+.src a{word-break:break-all}
+.tool-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--muted);padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--ind);color:var(--on-accent);font-weight:500}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field label{font-size:12px;color:var(--muted)}
+.field input,.field select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.count{font-size:14px;color:var(--muted)}
+.count b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--bg);color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num b{color:var(--ind)}
+tbody tr:last-child td{border-bottom:0}
+.more-btn{align-self:center;padding:7px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.programs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.prog h3{margin:0 0 8px;font-size:16px}
+.prog ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.prog li a{text-decoration:none}
+.prog li a:hover{text-decoration:underline}
+.ext{font-size:11px;margin-left:3px}
+.med{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.facts dt{color:var(--muted);white-space:nowrap}
+.facts dd{margin:0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.steps li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.steps li:last-child{border-bottom:0}
+.steps time{font-variant-numeric:tabular-nums;color:var(--ind);font-weight:700}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px}
+.linkrow a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 12px;background:var(--card)}
+.linkrow a:hover{border-color:var(--accent);text-decoration:underline}
+.warn-box{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px}
+.jr-row{cursor:pointer}
+.jr-row:hover td{background:var(--ind-soft)}
+.jr-row:focus-visible{outline:2px solid var(--ind);outline-offset:-2px}
+.jr-need td{background:var(--bg);font-size:13px;line-height:1.7}
+.jr-tie{margin:0;padding-left:18px;font-size:13px}
+.jr-table{min-width:1080px}
+.med-table{min-width:760px}
+.jr-table td{font-size:13px}
+.jr-table td:nth-child(2){min-width:150px}
+.jr-hist{white-space:nowrap}
+.jr-y{line-height:1.9}
+.hchip{display:inline-block;padding:0 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:12px}
+.hchip.ok{background:var(--ind-soft);color:var(--ind);border-color:transparent}
+.hchip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.card-t{margin:0 0 10px;font-size:16px;color:var(--ind)}
+.seg{flex-wrap:wrap}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  header .site{order:3;width:100%;flex:none;font-size:14px}
+  .med{grid-template-columns:1fr}
+  .steps li{grid-template-columns:80px 1fr}
+  .facts{grid-template-columns:1fr;gap:0}
+  .facts dd{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="index.html">← 回首頁</a>
+  <span class="site">台灣高中學生升大學進路校系分析</span>
+  <a class="pinlink" href="index.html#compare">選擇庫<span class="badge" id="pin-count">0</span></a>
+  <button class="theme-btn" id="theme-btn" type="button"><span class="theme-ico" aria-hidden="true"></span><span id="theme-label">夜間</span></button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">115 學年度 · 原住民族學生</p>
+    <h1>原住民族學生升學專區</h1>
+    <p class="lead">整理原住民學生升大學可以運用的升學保障、各管道的原住民外加名額、大學原住民專班，以及衛福部「原住民族及離島地區醫事人員養成計畫」公費生管道。</p>
+    <nav class="toc" aria-label="本頁目錄">
+      <a href="index.html#compare">選擇庫</a><a href="#rules">升學保障</a><a href="#quota">外加名額查詢</a><a href="#programs">原住民專班</a><a href="#medical">醫事人員養成計畫</a><a href="#links">相關資源</a><a href="#teacher">師資公費生保送</a>
+    </nav>
+    <div class="stats">
+      <div class="stat"><b id="st-apply">—</b><span>個人申請原住民外加名額（<span id="st-apply-n">—</span> 個校系）</span></div>
+      <div class="stat"><b id="st-dist">—</b><span>分發入學原民外加名額（<span id="st-dist-n">—</span> 個學系）</span></div>
+      <div class="stat"><b>22</b><span>學士班原住民專班（教育部原力網）</span></div>
+      <div class="stat"><b>117</b><span>115 學年度醫事人員養成計畫公費生名額</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="rules">
+    <h2>升學保障 <small>原住民學生升學保障及原住民公費留學辦法</small></h2>
+    <p class="intro">參加大學入學（不含碩士班、博士班、學士後各學系）時，具原住民身分的學生可同時享有加分優待與外加名額。</p>
+    <div class="rules">
+      <div class="card rule">
+        <h3>加分優待</h3>
+        <p class="big">＋10%</p>
+        <p>考試入學依採計科目成績加總分 10%；參加免試入學則為超額比序總積分加 10%。</p>
+      </div>
+      <div class="card rule">
+        <h3>取得文化及語言能力證明</h3>
+        <p class="big">＋35%</p>
+        <p>取得原住民族文化及語言能力證明（族語認證）者，加分提高為 35%。</p>
+      </div>
+      <div class="card rule">
+        <h3>外加名額</h3>
+        <p class="big">2%</p>
+        <p>以各校系原核定招生名額外加 2% 計算，以外加名額錄取，不占一般生名額。</p>
+      </div>
+    </div>
+    <div class="card">
+      <ul class="notes">
+        <li>原住民身分依原住民族委員會規定認定，招生單位透過教育部電子查驗系統查核戶籍資料。</li>
+        <li>報名時未以原住民身分報名或未繳證件者不予優待，事後不得補辦。</li>
+        <li>依本辦法入學後再轉校、轉系者，不得再享有優待。</li>
+        <li>各管道實際的加分計算方式與外加名額，以當學年度招生簡章為準。</li>
+      </ul>
+    </div>
+    <p class="src">法規來源：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0020031" target="_blank" rel="noopener">全國法規資料庫－原住民學生升學保障及原住民公費留學辦法（108.12.18 修正）<span class="ext" aria-hidden="true">↗</span></a></p>
+  </section>
+
+  <section class="block" id="quota">
+    <h2>原住民外加名額查詢 <small>115 學年度校系分則</small></h2>
+    <p class="intro">個人申請與分發入學的校系分則都列有原住民外加名額。選擇管道後，可用學校或關鍵字篩選，並依名額排序。法規的 2% 是計算基準，部分校系會自訂較多的原住民外加名額（例如東吳大學法律學系個人申請為 22 名），一律以校系分則公告為準。</p>
+    <div class="tool-bar">
+      <div class="seg" role="tablist" aria-label="入學管道">
+        <button type="button" id="q-apply" class="on" role="tab" aria-selected="true">個人申請</button>
+        <button type="button" id="q-dist" role="tab" aria-selected="false">分發入學</button>
+      </div>
+      <div class="field"><label for="q-kw">關鍵字</label><input id="q-kw" placeholder="例如 護理、社工"></div>
+      <div class="field"><label for="q-sch">學校</label><select id="q-sch"></select></div>
+      <div class="field"><label for="q-sort">排序</label><select id="q-sort">
+        <option value="">依校系代碼</option><option value="desc">外加名額：多 → 少</option>
+      </select></div>
+      <label class="count" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="q-only"> 只列有外加名額的校系</label>
+    </div>
+    <p class="count" id="q-count"></p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>校系代碼</th><th>學校</th><th>校系</th><th class="num">一般名額</th><th class="num">原住民外加</th><th>選擇庫</th></tr></thead>
+      <tbody id="q-body"></tbody>
+    </table></div>
+    <button class="more-btn" id="q-more" type="button" hidden>顯示更多</button>
+    <p class="src">按「☆ 加入」可把校系放進<a href="index.html#compare">選擇庫</a>，和其他校系並排比較。完整的學測檢定、篩選倍率與採計科目，請到首頁的<a href="index.html#apply">個人申請</a>或<a href="index.html#dist">分發入學</a>查詢。</p>
+  </section>
+
+  <section class="block" id="programs">
+    <h2>大學原住民專班 <small>學士班，單獨招生</small></h2>
+    <p class="intro">原住民專班只招收具原住民身分的學生，多數由各校<strong>單獨招生</strong>，不在繁星推薦、申請入學的聯合招生系統裡。報名時間、考科與名額依各校簡章公告，多集中在高三上學期末到下學期。</p>
+    <div class="programs" id="prog-list"></div>
+    <p class="src">名單來源：<a href="https://indigenous.moe.gov.tw/aboriginal" target="_blank" rel="noopener">教育部原力網－原住民專班<span class="ext" aria-hidden="true">↗</span></a>（依學制篩選「學士班」，資料更新至 2026.05.21）。專班每年可能增減，報名前請以學校公告為準。</p>
+  </section>
+
+  <section class="block" id="medical">
+    <h2>原住民族及離島地區醫事人員養成計畫 <small>衛生福利部公費生學士班甄試（第 5 期）</small></h2>
+    <p class="intro">衛福部為原住民族及離島地區培育在地醫事人員的公費生甄試。錄取生就讀醫學、牙醫、護理、藥學等醫事學系，畢業後依「養成計畫公費生服務管理要點」回到原鄉或離島服務。承辦學校為高雄醫學大學；錄取生與申請入學、師資公費生保送的錄取生一起，由大學甄選入學委員會統一分發。以下為 115 學年度簡章重點。</p>
+
+    <div class="med">
+      <div class="card">
+        <h3 class="card-t">報名資格</h3>
+        <dl class="facts">
+          <dt>原住民籍</dt><dd>具「原住民身分法」所定原住民身分</dd>
+          <dt>離島籍</dt><dd>澎湖、金門、連江：連續設籍 6 年以上且在當地受高中（含）以下教育滿 6 年，父母或祖父母、外祖父母之一自出生起在該離島設籍未中斷；蘭嶼、綠島、琉球另有規定（在臺東縣或屏東縣受教育滿 6 年等）</dd>
+          <dt>偏鄉籍</dt><dd>自出生起設籍於健保署公告的醫療資源缺乏地區或高度偏遠地區鄉鎮區，並在當地受高中（含）以下教育滿 6 年</dd>
+          <dt>年齡</dt><dd>民國 88 年 7 月 31 日以後出生</dd>
+          <dt>學歷</dt><dd>高中職應屆或已畢業，或具同等學力</dd>
+          <dt>學測門檻</dt><dd>須參加 115 學年度學測，<strong>英文、自然達後標</strong>；錄取醫學系、牙醫學系須<strong>英文、自然達均標</strong></dd>
+          <dt>不得報考</dt><dd>本計畫在學公費生；曾獲本計畫分發者 3 年內；102 學年度起曾經「離島地區學生保送」甄試公告錄取者</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3 class="card-t">甄試方式與成績計算</h3>
+        <dl class="facts">
+          <dt>報名</dt><dd>免報名費；網路報名、選填志願（依校系名額，<strong>至多 8 校系</strong>）並上傳審查資料</dd>
+          <dt>審查資料</dt><dd>身分證、全戶戶籍謄本、在地受教育 6 年證明（離島、偏鄉籍）、學測成績單、自傳 800 字內（報考動機、生涯規劃或讀書計畫）、社團或競賽等表現資料</dd>
+          <dt>第一階段</dt><dd>學測檢定：英文、自然後標（報考國防醫學大學另須體檢合格）</dd>
+          <dt>第二階段</dt><dd>面試，地點在高雄醫學大學；任一階段缺考不予錄取</dd>
+          <dt>總成績</dt><dd><strong>學測 70%</strong>（國文×1.00、英文×1.50、數學A×1.25、自然×1.50）＋<strong>面試 30%</strong></dd>
+          <dt>同分參酌</dt><dd>① 學測國英數A自級分總和　② 面試　③ 學測自然　④ 學測英文</dd>
+          <dt>名額流用</dt><dd>同一學系綠島鄉籍與蘭嶼鄉籍正取不足額時可互相流用，但須優先回原流用名額的地區服務</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="med">
+      <div class="card">
+        <h3 class="card-t">115 學年度時程</h3>
+        <ol class="steps" aria-label="115 學年度時程">
+          <li><time>1/26</time><span>公告簡章</span></li>
+          <li><time>2/25～3/11</time><span>網路報名、選填志願、上傳審查資料（3/11 下午 5 時截止）</span></li>
+          <li><time>3/16</time><span>資格審查，需補件者當天以電子郵件補件</span></li>
+          <li><time>3/20</time><span>公告面試名單、下載准考證</span></li>
+          <li><time>4/12</time><span>面試（高雄醫學大學）</span></li>
+          <li><time>4/27</time><span>查詢成績；4/29 中午前可申請複查</span></li>
+          <li><time>5/14</time><span>公告正、備取名單</span></li>
+          <li><time>6/4～6/5</time><span>到大學甄選入學委員會登記就讀志願序</span></li>
+          <li><time>6/11</time><span>公告統一分發結果；6/11～6/14 可網路聲明放棄</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3 class="card-t">權利與義務</h3>
+        <ul class="notes">
+          <li>服務年限與修業年限相同；第 5 期（111～115 年入學）<strong>醫學系服務 10 年</strong>，保障在醫學中心接受專科醫師訓練，受訓或進修期間最多 2 年可計入年資。</li>
+          <li>在學期間自行退學、受退學處分、休學未如期復學，或轉入非醫事相關科系，須<strong>終止並繳還已受領的公費</strong>；罹患重大傷病等經衛福部核准者可免繳還。</li>
+          <li>以離島生資格入學者不得轉校（系），也不得再依「離島地區學生保送」辦法申請保送。</li>
+          <li>報考國防醫學大學者另有體格標準（身高、BMI、刺青限制等），須於 114/11/3～115/3/31 至指定醫院體檢，入學後須接受入伍訓練並住校。</li>
+          <li>畢業後的訓練與服務依衛福部「養成計畫公費生服務管理要點」辦理。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tool-bar">
+      <div class="seg" role="tablist" aria-label="籍屬身分" id="med-seg"></div>
+      <span class="count" id="med-count"></span>
+    </div>
+    <div class="tbl-wrap"><table class="med-table">
+      <thead><tr><th>校系代碼</th><th>學校</th><th>學系</th><th>修業年限</th><th>籍屬身分</th><th class="num">名額</th><th>歷年分發最低標準</th></tr></thead>
+      <tbody id="med-body"></tbody>
+    </table></div>
+    <p class="src">歷年分發最低標準取自大學甄選入學委員會統一分發結果（校系代碼為「D_」＋簡章代碼，如 D_A011）：「正取」表示只分發到正取生、「備N」表示遞補到備取第 N 名、「無」表示沒有錄取生分發入學。往年以相同學校、學系與籍屬對應，括號內為當年代碼。</p>
+    <p class="src">校系代碼為本計畫專用（第 1 碼學校、第 2～3 碼學系、第 4 碼籍屬：1 原住民、2 澎湖縣、3 金門縣、4 連江縣、6 綠島鄉、7 蘭嶼鄉、8 偏鄉），與其他管道的校系代碼不同。資料來源：衛生福利部 115 學年度原住民族及離島地區醫事人員養成計畫公費生學士班甄試入學招生簡章。</p>
+    <div class="linkrow">
+      <a href="https://dep.mohw.gov.tw/DONAHC/cp-4123-85258-104.html" target="_blank" rel="noopener">衛福部護理及健康照護司：完整公告與簡章<span class="ext" aria-hidden="true">↗</span></a>
+      <a href="https://mohw.gov.tw/cp-16-85259-1.html" target="_blank" rel="noopener">衛福部新聞稿：115 學年度招生公告<span class="ext" aria-hidden="true">↗</span></a>
+      <a href="https://enr.kmu.edu.tw" target="_blank" rel="noopener">高雄醫學大學招生入學資訊網（報名、准考證、成績查詢）<span class="ext" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="block" id="links">
+    <h2>相關資源</h2>
+    <div class="linkrow">
+      <a href="https://indigenous.moe.gov.tw/aboriginal" target="_blank" rel="noopener">教育部原力網（原住民專班）<span class="ext" aria-hidden="true">↗</span></a>
+      <a href="https://www.cip.gov.tw/" target="_blank" rel="noopener">原住民族委員會<span class="ext" aria-hidden="true">↗</span></a>
+      <a href="https://www.ilrdf.org.tw/" target="_blank" rel="noopener">原住民族語言研究發展基金會（族語認證）<span class="ext" aria-hidden="true">↗</span></a>
+      <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0020031" target="_blank" rel="noopener">原住民學生升學保障及原住民公費留學辦法<span class="ext" aria-hidden="true">↗</span></a>
+      <a href="https://www.cac.edu.tw/" target="_blank" rel="noopener">大學甄選入學委員會<span class="ext" aria-hidden="true">↗</span></a>
+      <a href="https://www.uac.edu.tw/" target="_blank" rel="noopener">大學考試入學分發委員會<span class="ext" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="block" id="teacher">
+    <h2>離島地區及原住民高級中等學校應屆畢業生升學國(市)立師範及教育大學聯合保送甄試 <small>師資培育公費生（簡稱離原聯保）</small></h2>
+    <p class="intro">由各原住民鄉鎮與離島地區的教育主管機關依師資需求提報名額，保送原住民與離島高中應屆畢業生就讀師範及教育大學。錄取生是<strong>師資培育公費生</strong>，畢業並取得教師證書後，分發回原保送地區的國中小服務。承辦學校為國立臺南大學。</p>
+    <div class="med">
+      <div class="card">
+        <dl class="facts">
+          <dt>115 名額</dt><dd>原住民 16 名（14 個保送校系）、離島 15 名；招生學校為臺灣師大、臺北教大、臺北市大、臺中教大、臺南大學、屏東大學、臺東大學、東華大學</dd>
+          <dt>原住民資格</dt><dd>具原住民身分、已取得<strong>中級以上族語認證</strong>的應屆畢業生；全程就讀高中（普通科、學術學程、藝術才能班或體育班），高一、高二每學期學業平均及格</dd>
+          <dt>錄取順序</dt><dd>先錄取族語別、戶籍地、身分別（山地／平地）都與保送校系相同的<strong>甲種</strong>考生；乙種（身分別不同）、丙種（戶籍地不同）、丁種（僅族語別相同）、戊種依序列入備取</dd>
+          <dt>甄試方式</dt><dd>採計學測成績（音樂、體育系另加術科），先依各校系檢定標準篩選，再依採計方式計算總成績；成績總和為零級分或術科缺考不得選填</dd>
+          <dt>權利義務</dt><dd>不得保留入學資格；畢業前須修畢原住民族之民族教育次專長、取得<strong>中高級以上族語認證</strong>、部落服務實習 8 週；未服務期滿須追繳公費</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <ol class="steps" aria-label="115 學年度時程">
+          <li><time>114/12/1～12/8</time><span>向就讀高中提出資格審查申請（報名費 110 元，中低收入戶 44 元，低收入戶免繳）</span></li>
+          <li><time>115/2/26</time><span>學測成績通知</span></li>
+          <li><time>115/3/25</time><span>補繳族語認證合格證書截止（限報考 114 年度第二次族語認證者）</span></li>
+          <li><time>115/4/1 前</time><span>公告資格符合名單</span></li>
+          <li><time>115/4/13～4/17</time><span>由高中集體上網選填保送校系</span></li>
+          <li><time>115/5/6 前</time><span>公告正、備取名單</span></li>
+          <li><time>115/6/4～6/5</time><span>與申請入學、醫事人員養成計畫錄取生一起，到甄選委員會登記就讀志願序</span></li>
+          <li><time>115/6/11</time><span>公告統一分發結果</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="tool-bar">
+      <div class="seg" role="tablist" aria-label="保送類別">
+        <button type="button" id="jr-ind" class="on" role="tab" aria-selected="true">原住民（16 名）</button>
+        <button type="button" id="jr-isl" role="tab" aria-selected="false">離島（15 名）</button>
+      </div>
+      <span class="count" id="jr-count"></span>
+    </div>
+    <div class="tbl-wrap"><table class="jr-table">
+      <thead><tr><th>保送代碼</th><th>學校／學系</th><th id="jr-h-lang">族語別</th><th>保送縣市</th><th class="num">名額</th><th>學測檢定</th><th>採計方式</th><th>同分參酌（前 3 項）</th><th>歷年分發最低標準</th></tr></thead>
+      <tbody id="jr-body"></tbody>
+    </table></div>
+    <p class="src">歷年分發最低標準取自大學甄選入學委員會統一分發結果：「正取」表示只分發到正取生、「備N」表示遞補到備取第 N 名、「無」表示沒有錄取生分發入學。每年需求名額不同，往年以相同族語別與縣市（保送代碼前 2 碼）、學校與學系對應，括號內為當年的保送代碼。</p>
+    <p class="src">保送代碼為本管道專用（如 AAC01），與繁星推薦、申請入學、分發入學的校系代碼不同，因此不列入選擇庫；歷年資料也另外以本表最右欄呈現。點選各列可看需求專長與分發學校。資料來源：<a href="https://admissions.nutn.edu.tw/jracoia/pdf/Brochure115.pdf" target="_blank" rel="noopener">115 學年度離原聯保簡章<span class="ext" aria-hidden="true">↗</span></a>、<a href="https://admissions.nutn.edu.tw/jracoia/" target="_blank" rel="noopener">聯保會網站<span class="ext" aria-hidden="true">↗</span></a></p>
+  </section>
+
+  <footer>外加名額資料取自 115 學年度大學甄選入學委員會校系分則與大學分發入學招生簡章；各項規定、名額與時程以當學年度官方簡章公告為準。</footer>
+</main>
+
+<script src="data.js?v=20261009"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+// ---------- 白天／夜間（與主網頁共用設定） ----------
+function currentTheme(){
+  const t = document.documentElement.dataset.theme;
+  if (t === "light" || t === "dark") return t;
+  return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+function applyTheme(t, explicit){
+  if (explicit) document.documentElement.dataset.theme = t;
+  $("theme-label").textContent = t === "dark" ? "白天" : "夜間";
+  $("theme-btn").setAttribute("aria-label", t === "dark" ? "切換為白天模式" : "切換為夜間模式");
+}
+(function(){
+  const saved = store.get("theme");
+  if (saved === "light" || saved === "dark") applyTheme(saved, true); else applyTheme(currentTheme(), false);
+  $("theme-btn").addEventListener("click", () => { const n = currentTheme() === "dark" ? "light" : "dark"; applyTheme(n, true); store.set("theme", n); });
+})();
+
+// ---------- 選擇庫（與主網頁共用瀏覽器暫存） ----------
+const pins = {star: [], apply: [], dist: [], tech: []};
+(function(){ const saved = store.get("pins"); if (saved) for (const k of Object.keys(pins)) if (Array.isArray(saved[k])) pins[k] = saved[k]; })();
+function updatePinCount(){ $("pin-count").textContent = Object.values(pins).reduce((n, a) => n + a.length, 0); }
+function pinBtn(m, code){
+  const on = pins[m].includes(code);
+  return `<button type="button" class="pin${on ? " on" : ""}" data-pin="${m}:${code}" aria-pressed="${on}">${on ? "★ 已加入" : "☆ 加入"}</button>`;
+}
+function togglePin(m, code){
+  // 寫入前重讀一次，避免覆蓋在主網頁另一個分頁新增的項目
+  const saved = store.get("pins");
+  if (saved) for (const k of Object.keys(pins)) if (Array.isArray(saved[k])) pins[k] = saved[k];
+  pins[m] = pins[m].includes(code) ? pins[m].filter(c => c !== code) : [...pins[m], code];
+  store.set("pins", pins); updatePinCount();
+}
+updatePinCount();
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pin]");
+  if (!b) return;
+  const [m, code] = b.dataset.pin.split(":");
+  togglePin(m, code);
+  b.outerHTML = pinBtn(m, code);
+});
+
+// ---------- 原住民外加名額 ----------
+const num = v => /^\d+$/.test(String(v ?? "")) ? +v : 0;
+const CH = {
+  apply: (window.APPLY || []).map(r => ({c: r.c, s: r.s, d: r.d, q: r.q, ind: num(r.ind)})),
+  dist: (window.DIST || []).map(r => ({c: r.c, s: r.s, d: r.d, q: r.q, ind: num(r.ind)})),
+};
+const sum = a => a.reduce((n, r) => n + r.ind, 0);
+$("st-apply").textContent = sum(CH.apply).toLocaleString();
+$("st-apply-n").textContent = CH.apply.filter(r => r.ind).length.toLocaleString();
+$("st-dist").textContent = sum(CH.dist).toLocaleString();
+$("st-dist-n").textContent = CH.dist.filter(r => r.ind).length.toLocaleString();
+
+let ch = "apply", shown = 50;
+function fillSchools(){
+  const schools = [...new Set(CH[ch].map(r => r.s))];
+  $("q-sch").innerHTML = '<option value="">全部學校</option>' + schools.map(s => `<option>${esc(s)}</option>`).join("");
+}
+function renderQuota(reset = true){
+  if (reset) shown = 50;
+  const kw = $("q-kw").value.trim(), sch = $("q-sch").value, only = $("q-only").checked;
+  let rows = CH[ch].filter(r => (!sch || r.s === sch) && (!kw || (r.s + r.d + r.c).includes(kw)) && (!only || r.ind));
+  if ($("q-sort").value === "desc") rows = [...rows].sort((a, b) => b.ind - a.ind || a.c.localeCompare(b.c));
+  $("q-count").innerHTML = `共 <b>${rows.length.toLocaleString()}</b> 個${ch === "apply" ? "校系" : "學系"}，原住民外加名額合計 <b>${sum(rows).toLocaleString()}</b> 名`;
+  $("q-body").innerHTML = rows.slice(0, shown).map(r => `<tr><td>${esc(r.c)}</td><td>${esc(r.s)}</td><td>${esc(r.d)}</td><td class="num">${esc(r.q)}</td><td class="num">${r.ind ? `<b>${r.ind}</b>` : "無"}</td><td>${pinBtn(ch, r.c)}</td></tr>`).join("")
+    || '<tr><td colspan="6">沒有符合條件的校系。</td></tr>';
+  $("q-more").hidden = rows.length <= shown;
+  $("q-more").textContent = `顯示更多（還有 ${rows.length - shown} 筆）`;
+}
+function setCh(c){
+  ch = c;
+  ["apply", "dist"].forEach(k => { $("q-" + k).classList.toggle("on", k === c); $("q-" + k).setAttribute("aria-selected", k === c); });
+  fillSchools(); renderQuota();
+}
+$("q-apply").addEventListener("click", () => setCh("apply"));
+$("q-dist").addEventListener("click", () => setCh("dist"));
+["q-kw", "q-sch", "q-sort", "q-only"].forEach(id => $(id).addEventListener("input", () => renderQuota()));
+$("q-more").addEventListener("click", () => { shown += 50; renderQuota(false); });
+$("q-only").checked = true;
+setCh("apply");
+
+// ---------- 原住民專班（教育部原力網，學士班） ----------
+const PROGRAMS = [
+  ["國立高雄師範大學", "藝術產業學士原住民專班", "https://c.nknu.edu.tw/iu/"],
+  ["國立高雄師範大學", "語言與文化學士原住民專班", "https://c.nknu.edu.tw/uo/"],
+  ["國立高雄師範大學", "運動競技與產業學士原住民專班", "https://c.nknu.edu.tw/tsi/default.aspx"],
+  ["國立暨南國際大學", "高齡健康與長期照顧管理學士學位學程原住民族專班", "https://ltc.ncnu.edu.tw/"],
+  ["國立暨南國際大學", "原住民文化產業與社會工作學士學位學程原住民族專班", "https://indigenous.ncnu.edu.tw/"],
+  ["國立暨南國際大學", "護理學系原住民族專班", "https://exam.ncnu.edu.tw/6AboClass.html"],
+  ["國立屏東大學", "文化發展學士學位學程原住民專班", "https://indigenous.nptu.edu.tw/index.php"],
+  ["中原大學", "設計學院設計學士原住民專班", "https://indigenous.moe.gov.tw/aboriginal"],
+  ["世新大學", "新聞傳播學院全媒體原住民專班", "https://cjc.shu.edu.tw/%E5%85%A8%E5%AA%92%E9%AB%94%E5%8E%9F%E4%BD%8F%E6%B0%91%E5%B0%88%E7%8F%AD/"],
+  ["國立中山大學", "國際跨領域學士學位學程原住民專班", "https://iii.nsysu.edu.tw/app/home.php"],
+  ["國立宜蘭大學", "生物資源學院原住民專班", "https://piecb.niu.edu.tw/"],
+  ["國立東華大學", "法律系原住民專班", "https://law.ndhu.edu.tw/p/412-1115-19958.php?Lang=zh-tw"],
+  ["國立彰化師範大學", "高齡健康促進與照護管理原住民專班", "https://coe.ncue.edu.tw/p/412-1033-1648.php?Lang=zh-tw"],
+  ["國立臺東大學", "高齡健康與照護管理原住民專班", "https://shcm.nttu.edu.tw/"],
+  ["國立臺東大學", "幼兒教育學系原住民專班", "https://ndcde.nttu.edu.tw/p/412-1036-9222.php?Lang=zh-tw"],
+  ["國立聯合大學", "原住民學士學位學程專班", "https://indigenous.nuu.edu.tw/"],
+  ["國立體育大學", "體育學院體育推廣原住民專班", "https://ipsp.ntsu.edu.tw/"],
+  ["國立體育大學", "競技運動原住民專班", "https://ists.ntsu.edu.tw/"],
+  ["靜宜大學", "犯罪防治學士學位學程原住民專班", "https://cpis.pu.edu.tw/"],
+  ["靜宜大學", "健康照護社會工作學士學位學程原住民專班", "https://hcsw.pu.edu.tw/"],
+  ["嶺東科技大學", "財務金融系（原住民專班）", "https://fin.ltu.edu.tw/"],
+  ["嶺東科技大學", "流行設計系（原住民專班）", "https://fsd.ltu.edu.tw/"],
+];
+const bySchool = {};
+PROGRAMS.forEach(([s, n, u]) => (bySchool[s] ||= []).push([n, u]));
+$("prog-list").innerHTML = Object.entries(bySchool).map(([s, list]) => `<div class="card prog"><h3>${esc(s)}</h3><ul>${
+  list.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}<span class="ext" aria-hidden="true">↗</span></a></li>`).join("")}</ul></div>`).join("");
+
+// ---------- 離原聯保（師資培育公費生保送甄試） ----------
+const JR = window.JRACOIA || [];
+let jrKind = "原住民";
+// 歷年分發最低標準：正取＝只分發正取生、備N＝遞補到備取第 N 名、無＝沒有錄取生分發入學
+function jrHist(r){
+  const h = r.h || {};
+  const ys = Object.keys(h).sort((a, b) => b - a);
+  if (!ys.length) return '<span class="note">尚無資料</span>';
+  return ys.map(y => h[y].map(x => {
+    const cls = x.s === "正取" ? "ok" : /^備/.test(x.s) ? "warn" : "";
+    const other = x.c !== r.c ? `<span class="note">（${esc(x.c)}）</span>` : "";
+    return `<div class="jr-y"><b>${y}</b> <span class="hchip ${cls}">${esc(x.s)}</span>${other}</div>`;
+  }).join("")).join("");
+}
+function renderJR(){
+  const rows = JR.filter(r => r.k === jrKind);
+  $("jr-count").textContent = `${rows.length} 個保送校系，名額合計 ${rows.reduce((a, r) => a + (+r.q || 0), 0)} 名`;
+  $("jr-h-lang").textContent = jrKind === "原住民" ? "族語別／身分別" : "身分別";
+  $("jr-body").innerHTML = rows.map(r => {
+    const std = Object.entries(r.std).map(([s, v]) => `${s} ${v}`).join("、") || "無";
+    const w = Object.entries(r.w).map(([s, v]) => `${s}×${v}`).join("、") +
+      (r.sk ? `<br>術科：${esc(r.sk)}（佔 ${esc(r.skp)}）` : "") + (r.p ? `<br><span class="note">學測佔 ${esc(r.p)}</span>` : "");
+    return `<tr class="jr-row" tabindex="0"><td>${esc(r.c)}</td><td><b>${esc(r.s)}</b><br>${esc(r.d)}</td>
+      <td>${jrKind === "原住民" ? `${esc(r.lang)}<br><span class="note">${esc(r.id)}</span>` : esc(r.id)}</td>
+      <td>${esc(r.area)}</td><td class="num"><b>${esc(r.q)}</b></td><td>${esc(std)}</td><td>${w}</td>
+      <td><ol class="jr-tie">${r.tie.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join("")}</ol></td>
+      <td class="jr-hist">${jrHist(r)}</td></tr>
+      <tr class="jr-need" hidden><td colspan="9"><b>需求專長與分發：</b>${esc(r.need)}${r.tie.length > 3 ? `<br><b>同分參酌完整順序：</b>${r.tie.map((t, i) => `${i + 1}. ${esc(t)}`).join("　")}` : ""}</td></tr>`;
+  }).join("");
+}
+function setJR(k){
+  jrKind = k;
+  [["jr-ind", "原住民"], ["jr-isl", "離島"]].forEach(([id, v]) => { $(id).classList.toggle("on", v === k); $(id).setAttribute("aria-selected", v === k); });
+  renderJR();
+}
+$("jr-ind").addEventListener("click", () => setJR("原住民"));
+$("jr-isl").addEventListener("click", () => setJR("離島"));
+$("jr-body").addEventListener("click", e => {
+  const tr = e.target.closest(".jr-row");
+  if (tr) tr.nextElementSibling.hidden = !tr.nextElementSibling.hidden;
+});
+$("jr-body").addEventListener("keydown", e => {
+  const tr = e.target.closest(".jr-row");
+  if (tr && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); tr.nextElementSibling.hidden = !tr.nextElementSibling.hidden; }
+});
+setJR("原住民");
+
+// ---------- 醫事人員養成計畫名額（簡章「招生系別、修業年限及名額」表） ----------
+const MEDQ = window.MED || [];
+const MED_IDS = ["全部", "原住民", "澎湖縣", "金門縣", "連江縣", "綠島鄉", "蘭嶼鄉", "偏鄉"];
+let medId = "原住民";
+function renderMed(){
+  const rows = MEDQ.filter(r => medId === "全部" || r.id === medId);
+  const total = rows.reduce((a, r) => a + (+r.q || 0), 0);
+  $("med-count").textContent = `${new Set(rows.map(r => r.s)).size} 所學校、${rows.length} 個校系名額，合計 ${total} 名`;
+  $("med-seg").innerHTML = MED_IDS.filter(k => k === "全部" || MEDQ.some(r => r.id === k)).map(k => {
+    const n = MEDQ.filter(r => k === "全部" || r.id === k).reduce((a, r) => a + (+r.q || 0), 0);
+    return `<button type="button" class="${k === medId ? "on" : ""}" data-id="${k}" role="tab" aria-selected="${k === medId}">${k}（${n}）</button>`;
+  }).join("");
+  $("med-body").innerHTML = rows.map(r => `<tr><td>${esc(r.c)}</td><td>${esc(r.s)}</td><td>${esc(r.d)}</td><td>${esc(r.yr)}</td>
+    <td>${esc(r.id)}</td><td class="num"><b>${esc(r.q)}</b></td><td class="jr-hist">${jrHist(r)}</td></tr>`).join("")
+    + `<tr><td colspan="5"><b>合計</b></td><td class="num"><b>${total}</b></td><td></td></tr>`;
+}
+$("med-seg").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b){ medId = b.dataset.id; renderMed(); } });
+renderMed();
+</script>
+</body>
+</html>

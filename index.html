@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>115 志願選擇庫</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+/* 版面：頂部導覽＋單欄工作區；比較頁為首欄固定的橫向對照表。色彩取自准考證藍與五標綠／紅判定 */
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2331; --muted:#5f6b7d; --line:#e1e5eb;
+  --accent:#1f4fb8; --accent-soft:#e7edfa; --star:#b35f00; --star-soft:#fbefdf;
+  --ok:#1c7442; --ok-soft:#e3f3e8; --bad:#b1261b; --bad-soft:#fcebe9; --warn:#855600; --warn-soft:#fdf3d8;
+  --on-accent:#ffffff;
+  --tech:#7a3fa8; --tech-soft:#f2eafa;
+  --font-body:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  --font-display:"Noto Serif TC","Noto Sans TC","PMingLiU",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --card:#1a2029; --ink:#e6eaf0; --muted:#9aa5b5; --line:#2b3340;
+  --accent:#86a8ff; --accent-soft:#1e2a45; --star:#f0a54a; --star-soft:#3a2a15;
+  --ok:#64d092; --ok-soft:#173424; --bad:#ff8f84; --bad-soft:#3b1d1b; --warn:#f2c86b; --warn-soft:#3a2f14;
+  --on-accent:#0d1422; color-scheme:dark;
+  --tech:#c79bf0; --tech-soft:#2d2140;
+}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --card:#1a2029; --ink:#e6eaf0; --muted:#9aa5b5; --line:#2b3340;
+  --accent:#86a8ff; --accent-soft:#1e2a45; --star:#f0a54a; --star-soft:#3a2a15;
+  --ok:#64d092; --ok-soft:#173424; --bad:#ff8f84; --bad-soft:#3b1d1b; --warn:#f2c86b; --warn-soft:#3a2f14;
+  --on-accent:#0d1422; color-scheme:dark;
+  --tech:#c79bf0; --tech-soft:#2d2140;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font-body)}
+h1,h2,.hero h2{font-family:var(--font-display);text-wrap:balance}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 16px}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;cursor:pointer}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{padding:6px 12px;border-radius:8px;color:var(--muted);text-decoration:none}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.theme-btn:hover{border-color:var(--accent)}
+.theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme-ico{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:inset -5px -2px 0 0 var(--bg)}
+:root[data-theme="dark"] .theme-ico{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.wrap{max-width:1180px;margin:0 auto}
+main{padding:20px 16px 60px}
+.hero{text-align:center;padding:36px 0 22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-kicker{margin:0;font-size:13px;letter-spacing:.12em;color:var(--muted)}
+.hero-title{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,5vw,44px);line-height:1.25;letter-spacing:.04em;color:var(--ink);text-wrap:balance}
+.hero-br{display:none}
+.hero-lead{margin:4px 0 0;font-size:clamp(17px,2.4vw,21px);font-weight:500;color:var(--accent)}
+.hero-ind{font-size:14px;text-decoration:none;padding:5px 14px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
+.hero-ind:hover{text-decoration:underline}
+.hero-src{margin:6px 0 0;max-width:68ch;font-size:13px;line-height:1.7;color:var(--muted)}
+.hero-count{margin:0;font-size:13px;color:var(--muted)}
+.hero-count b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:600px){.hero-br{display:inline}}
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.entry{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.entry:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.entry .tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;margin-bottom:10px}
+.entry.star .tag{background:var(--star-soft);color:var(--star)}
+.entry.apply .tag{background:var(--accent-soft);color:var(--accent)}
+.entry.dist .tag{background:var(--ok-soft);color:var(--ok)}
+.entry.tech .tag{background:var(--tech-soft);color:var(--tech)}
+.subj-checks{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.subj-checks label{white-space:nowrap}
+.entry h3{margin:0 0 8px;font-size:22px}
+.entry p{margin:0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:16px}
+.scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.field select,.field input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
+.lvl{font-size:12px;margin-top:4px;min-height:18px}
+.field input[type=checkbox]{width:auto;padding:0;margin:0 4px 0 0;vertical-align:middle}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.checks{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.std-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.std-table th,.std-table td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.std-table th{background:var(--bg);font-weight:600}
+.std-table td.hit{background:var(--ok-soft);color:var(--ok);font-weight:700}
+details.ref summary{cursor:pointer;color:var(--muted);font-size:14px}
+.summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.summary b{font-size:22px}
+.summary span{color:var(--muted);font-size:14px}
+.btn{padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row .top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;cursor:pointer}
+.row .name{flex:1 1 260px;min-width:0}
+.row .name b{font-size:15px}
+.row .name small{color:var(--muted);margin-left:6px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.pill{padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.stds{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+.stds span{padding:1px 7px;border-radius:6px;border:1px solid var(--line)}
+.stds span.ok{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.stds span.bad{border-color:transparent;background:var(--bad-soft);color:var(--bad)}
+.more{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.row.open .more{display:block}
+.more ol{margin:4px 0 8px;padding-left:22px}
+.more table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}
+.more td,.more th{border:1px solid var(--line);padding:3px 8px;text-align:center}
+.note{font-size:13px;color:var(--muted)}
+.pager{display:flex;justify-content:center;margin-top:14px}
+.hidden{display:none}
+.btn:focus-visible,.pin:focus-visible,nav a:focus-visible,.entry:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pin{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.pin.on{background:var(--star-soft);border-color:transparent;color:var(--star);font-weight:600}
+nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--star);color:var(--on-accent);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ctabs button{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;padding:6px 14px;cursor:pointer;font-family:inherit;font-size:14px}
+.ctabs button.on{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.cmp{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.cmp th,.cmp td{padding:7px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top;text-align:left;min-width:170px;max-width:260px}
+.cmp th[scope=row]{position:sticky;left:0;z-index:1;background:var(--bg);color:var(--muted);font-weight:500;min-width:108px;max-width:130px;white-space:nowrap}
+.cmp thead th{background:var(--card);font-size:14px;color:var(--ink)}
+.cmp thead th[scope=row]{z-index:2}
+.cmp td.ok{background:var(--ok-soft);color:var(--ok)}
+.cmp td.bad{background:var(--bad-soft);color:var(--bad)}
+.cmp td.warn{background:var(--warn-soft);color:var(--warn)}
+.cmp td .hy{display:none}
+.cmp td .hyear + .hyear{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.cmp td .hline{font-size:12px}
+.verdict{display:inline-block;font-weight:700;font-size:12px;margin-bottom:4px}
+.my-scores{font-size:13px;line-height:1.8;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 10px}
+.print-only{display:none}
+.print-head{justify-content:space-between;gap:12px;font-size:14px;margin-bottom:8px}
+/* 列印（GitHub Pages 等一般瀏覽器）：只印選擇庫比較，A4 橫式、淺色 */
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#ffffff;--card:#ffffff;--ink:#111111;--muted:#555555;--line:#bbbbbb;
+    --ok:#1c7442;--ok-soft:#e3f3e8;--bad:#b1261b;--bad-soft:#fcebe9;--warn:#855600;--warn-soft:#fdf3d8;--accent:#1f4fb8;color-scheme:light}
+  body{background:#fff;font-size:11px}
+  header,#home,#query,.ctabs,.cmp-ind,#compare > .summary,#clear-confirm,.cmp .x,#print-btn,#clear-tab,#sync-note,#print-msg{display:none!important}
+  main{padding:0}
+  .print-only{display:flex}
+  .cmp-wrap{overflow:visible;border:0}
+  .cmp{font-size:10px;width:100%}
+  .cmp th,.cmp td{min-width:0;max-width:none;padding:4px 6px}
+  .cmp th[scope=row]{position:static}
+  .cmp tr{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.cmp .num{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+.cmp ol{margin:0;padding-left:18px}
+.cmp .x{float:right;border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0 0 0 8px}
+.empty{padding:28px 18px;text-align:center;color:var(--muted)}
+.cmp-ind{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:10px 16px;border-radius:12px;background:var(--ok-soft);color:var(--ok);text-decoration:none;font-size:14px}
+.cmp-ind b{display:block;font-size:15px}
+.cmp-ind:hover b{text-decoration:underline}
+.cmp-ind:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.sync{font-size:12px;color:var(--muted)}
+/* 升大學管道介紹：依時程排列的時間軸＋特殊管道卡片 */
+.routes{margin-top:44px;display:flex;flex-direction:column;gap:18px}
+.routes-head h2{font-size:24px;margin:0 0 6px}
+.routes-head p{margin:0;color:var(--muted);max-width:62ch}
+.routes-sub{font-size:16px;margin:10px 0 0;display:flex;align-items:baseline;gap:10px}
+.routes-sub span{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.08em}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:104px 1fr;gap:0 18px;position:relative;--c:var(--accent);--cs:var(--accent-soft)}
+.step.special{--c:var(--muted);--cs:var(--bg)}
+.step.star{--c:var(--star);--cs:var(--star-soft)}
+.step.dist{--c:var(--ok);--cs:var(--ok-soft)}
+.when{text-align:right;font-size:12px;color:var(--muted);padding-top:16px;line-height:1.5;position:relative}
+.when b{display:block;font-size:15px;color:var(--c);font-variant-numeric:tabular-nums}
+.step::before{content:"";position:absolute;left:113px;top:0;bottom:0;width:2px;background:var(--line)}
+.step:first-child::before{top:22px}
+.step:last-child::before{bottom:auto;height:22px}
+.step::after{content:"";position:absolute;left:107px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--c)}
+.step-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px 14px;min-width:0}
+.step-card h4{margin:0 0 10px;font-size:18px;font-family:var(--font-display);color:var(--c)}
+.step-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.step-card dt{color:var(--muted);white-space:nowrap}
+.step-card dd{margin:0;min-width:0}
+.go{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:8px;background:var(--cs);color:var(--c);text-decoration:none;font-size:14px;font-weight:500}
+.go:hover{text-decoration:underline}
+.go-ind{--c:var(--ok);--cs:var(--ok-soft);align-self:flex-start;margin:auto 0 0}
+.go-tech{--c:var(--tech);--cs:var(--tech-soft);align-self:flex-start;margin:0 0 12px}
+.go:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.extra-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.xroute{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px;min-width:0}
+.xroute h4{margin:0;font-size:16px}
+.xroute .xtag{margin:2px 0 8px;font-size:12px;color:var(--muted)}
+.xroute p{margin:0}
+.xroute ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.routes-foot{margin:0}
+@media (max-width:600px){
+  .step{grid-template-columns:1fr}
+  .step::before,.step::after{display:none}
+  .when{text-align:left;padding:0 0 4px;display:flex;gap:8px;align-items:baseline}
+  .when br{display:none}
+  .when b{display:inline}
+  .step-card{margin:0 0 12px;border-top:3px solid var(--c)}
+  .step-card dl{grid-template-columns:1fr;gap:2px}
+  .step-card dd{margin-bottom:6px}
+}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px}
+.links-t{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-right:2px}
+.links a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:3px 9px;background:var(--bg)}
+.links a:hover{border-color:var(--accent);text-decoration:underline}
+.links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.links .ext{margin-left:3px;font-size:11px}
+.xroute{display:flex;flex-direction:column}
+.xroute .links{margin-top:auto;padding-top:10px}
+.xroute > ul,.xroute > p:not(.xtag){margin-bottom:12px}
+/* 查詢結果：左側志願篩選、右側歷年錄取結果 */
+.row-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,34%);gap:14px}
+.row-main{min-width:0}
+.hist{border-left:1px dashed var(--line);padding-left:14px;font-size:13px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.hist-t{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.hyear{display:flex;flex-direction:column;gap:4px}
+.hy{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.hline{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;line-height:1.5}
+.hline b{font-weight:600;margin-right:2px}
+.hnum{font-size:15px;font-variant-numeric:tabular-nums}
+.hchip{display:inline-block;padding:0 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:12px;white-space:nowrap}
+.hchip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.hchip.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.hchip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+@media (max-width:760px){.row-grid{grid-template-columns:1fr}.hist{border-left:0;border-top:1px dashed var(--line);padding:10px 0 0}}
+@media (prefers-reduced-motion:reduce){.entry{transition:none}}
+@media (max-width:600px){header{padding-block:10px} header .wrap{gap:6px 10px} header h1{font-size:16px;flex:1} nav{order:3;width:100%;margin-left:0;flex-wrap:wrap;gap:2px} nav a{padding:4px 8px;font-size:14px} .theme-btn{padding:3px 10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 onclick="go('')">115 學測五標志願篩選</h1>
+  <nav><a href="#star" id="nav-star">繁星推薦</a><a href="#apply" id="nav-apply">個人申請</a><a href="#dist" id="nav-dist">分發入學</a><a href="#tech" id="nav-tech">四技申請</a><a href="indigenous.html" id="nav-ind">原民專區</a><a href="#compare" id="nav-compare">選擇庫<span class="badge" id="pin-count">0</span></a></nav>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="切換白天／夜間模式"><span class="theme-ico" aria-hidden="true"></span><span id="theme-label">夜間</span></button>
+</div></header>
+
+<main class="wrap">
+  <!-- 首頁 -->
+  <section id="home">
+    <div class="hero">
+      <p class="hero-kicker">115 學年度 · 繁星推薦 · 個人申請 · 分發入學 · 四技申請</p>
+      <h2 class="hero-title">台灣高中學生升大學<br class="hero-br">進路校系分析</h2>
+      <p class="hero-lead">輸入學測成績，找出符合檢定標準的校系</p>
+      <a class="hero-ind" href="indigenous.html">原住民族學生升學專區：升學保障、原住民專班、醫事人員養成計畫 →</a>
+      <p class="hero-src">資料來源：大學甄選入學委員會 115 學年度校系分則、115 學年度大學分發入學招生簡章、115 學年度四技申請入學招生資料；五標採 115 學年度學測成績標準</p>
+      <p class="hero-count" id="view-count" hidden>自 2026.10.16 起累計瀏覽 <b id="view-count-n">0</b> 次</p>
+    </div>
+    <div class="entries">
+      <a class="entry star" href="#star"><span class="tag">1,664 校系</span><h3>繁星推薦</h3><p>依學測／英聽檢定標準與「在校學業成績全校排名百分比」篩選，並列出分發比序項目。</p></a>
+      <a class="entry apply" href="#apply"><span class="tag">2,206 校系</span><h3>個人申請</h3><p>依第一階段學測／英聽檢定標準篩選，並列出篩選倍率、採計方式與指定項目。</p></a>
+      <a class="entry dist" href="#dist"><span class="tag">1,764 學系</span><h3>分發入學</h3><p>依學測／英聽檢定標準與分科測驗應考科目篩選，並列出採計科目、加權倍率與同分參酌順序。</p></a>
+      <a class="entry tech" href="#tech"><span class="tag">593 系組</span><h3>四技申請</h3><p>普通高中生以學測成績申請科技大學，依採計科目計算學測加權平均，並列出複試人數與評分比例。</p></a>
+    </div>
+    <!-- 升大學管道介紹 -->
+    <section class="routes" aria-labelledby="routes-title">
+      <div class="routes-head">
+        <h2 id="routes-title">高中生升大學管道</h2>
+        <p>普通高中學生升大學有四大主流管道，依時程由早到晚進行；另有跨體系與特定專案管道，對應不同需求。</p>
+      </div>
+
+      <h3 class="routes-sub">四大主流管道 <span>依時程排列</span></h3>
+      <ol class="timeline">
+        <li class="step special">
+          <div class="when">高三上<br><b>10～12 月</b></div>
+          <div class="step-card">
+            <h4>特殊選才</h4>
+            <dl>
+              <dt>採計方式</dt><dd>不看學測與分科測驗成績，純看書面資料審查（作品集、競賽證明）、面試或實作測驗。</dd>
+              <dt>優點</dt><dd>最早放榜，能展現特定學科或領域的專長。</dd>
+              <dt>適合對象</dt><dd>具備單科天賦、重大競賽獲獎經歷、特殊專長、實驗教育資歷或特殊境遇的學生。</dd>
+            </dl>
+            <div class="links"><span class="links-t">官方網站</span><a href="https://nsdua.moe.edu.tw/" target="_blank" rel="noopener">大學多元入學升學網（各校特殊選才簡章）<span class="ext" aria-hidden="true">↗</span></a><a href="https://www.jbcrc.edu.tw/diverse-admissions/special-talent-admissions/" target="_blank" rel="noopener">大學招生委員會聯合會－特殊選才專區<span class="ext" aria-hidden="true">↗</span></a></div>
+          </div>
+        </li>
+        <li class="step star">
+          <div class="when">學測放榜後<br><b>約 3 月</b></div>
+          <div class="step-card">
+            <h4>繁星推薦</h4>
+            <dl>
+              <dt>採計方式</dt><dd>高中前五學期在校成績百分比（校排）＋學測成績（作為最低檢定門檻）。</dd>
+              <dt>資格限制</dt><dd>需全程就讀同一所高中，且無轉學。</dd>
+              <dt>優點</dt><dd>免比二階學習歷程檔案與面試（第八類醫牙學群除外），落實區域均衡政策。</dd>
+              <dt>適合對象</dt><dd>高中三年在校成績穩定且名列前茅（如校排前 1%～20%）者。</dd>
+            </dl>
+            <a class="go" href="#star">查詢繁星推薦校系 →</a>
+            <div class="links"><span class="links-t">官方網站</span><a href="https://www.cac.edu.tw/" target="_blank" rel="noopener">大學甄選入學委員會（繁星推薦簡章、校系分則）<span class="ext" aria-hidden="true">↗</span></a></div>
+          </div>
+        </li>
+        <li class="step apply">
+          <div class="when">個人申請<br><b>約 3～6 月</b></div>
+          <div class="step-card">
+            <h4>申請入學</h4>
+            <dl>
+              <dt>第一階段</dt><dd>學測成績篩選（最多採計 4 科）。</dd>
+              <dt>第二階段</dt><dd>學習歷程檔案（課程學習成果、多元表現）、面試、筆試或術科實作。</dd>
+              <dt>志願上限</dt><dd>最多可選填 6 個大學校系。</dd>
+              <dt>適合對象</dt><dd>學測成績平穩、對特定科系有明確興趣，且平時有積累多元表現與作品的學生。</dd>
+            </dl>
+            <a class="go" href="#apply">查詢個人申請校系 →</a>
+            <div class="links"><span class="links-t">官方網站</span><a href="https://www.cac.edu.tw/" target="_blank" rel="noopener">大學甄選入學委員會（申請入學簡章、校系分則、歷年篩選標準）<span class="ext" aria-hidden="true">↗</span></a></div>
+          </div>
+        </li>
+        <li class="step dist">
+          <div class="when">考試分發<br><b>約 7～8 月</b></div>
+          <div class="step-card">
+            <h4>分發入學</h4>
+            <dl>
+              <dt>採計方式</dt><dd>分科測驗（數甲、數乙、物、化、生、歷、地、公）及學測成績組合，採計 3～5 科。</dd>
+              <dt>志願上限</dt><dd>最多可選填 100 個志願。</dd>
+              <dt>適合對象</dt><dd>擅長筆試、學測失常，或傾向「一考定勝負」、不想準備二階學習歷程與面試者。</dd>
+            </dl>
+            <a class="go" href="#dist">查詢分發入學學系 →</a>
+            <div class="links"><span class="links-t">官方網站</span><a href="https://www.uac.edu.tw/" target="_blank" rel="noopener">大學考試入學分發委員會（分發簡章、採計科目、歷年錄取分數）<span class="ext" aria-hidden="true">↗</span></a></div>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="routes-sub">跨體系與特定專案管道</h3>
+      <div class="extra-routes">
+        <article class="xroute">
+          <h4>四技申請</h4>
+          <p class="xtag">普通高中生申請科技大學</p>
+          <p>持學測成績申請科技大學，最多填報 6 個志願。第一階段看學測成績，第二階段參加複試與資料審查。</p>
+            <a class="go go-tech" href="#tech">查詢四技申請系組 →</a>
+            <div class="links"><span class="links-t">官方網站</span><a href="https://www.jctv.ntut.edu.tw/caac/" target="_blank" rel="noopener">科技校院日間部四年制申請入學聯合招生委員會<span class="ext" aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="xroute">
+          <h4>軍警院校招生</h4>
+          <p class="xtag">國防軍校／警察大學／警察專科學校</p>
+          <ul>
+            <li><b>國防軍校</b>：採計學測成績，配合體檢、智力測驗及面試。</li>
+            <li><b>警察大學／警察專科學校</b>：多採獨立招生考試（筆試與體能測驗），或採計學測搭配面試。</li>
+          </ul>
+            <div class="links"><span class="links-t">官方網站</span><a href="https://rdrc.mnd.gov.tw/" target="_blank" rel="noopener">國軍人才招募中心（軍校正期班簡章、體檢規定）<span class="ext" aria-hidden="true">↗</span></a><a href="https://www.cpu.edu.tw/p/422-1000-1005.php?Lang=zh-tw" target="_blank" rel="noopener">中央警察大學 招生資訊<span class="ext" aria-hidden="true">↗</span></a><a href="https://www.tpa.edu.tw/" target="_blank" rel="noopener">臺灣警察專科學校（首頁「招生資訊」）<span class="ext" aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="xroute">
+          <h4>運動績優生</h4>
+          <p class="xtag">甄審、甄試與獨招</p>
+          <p>專為具運動優秀表現或國家級賽事獲獎證明的學生設定，可透過免試甄審、甄試（國英數筆試＋術科）或各校運動獨招申請。</p>
+            <div class="links"><span class="links-t">官方網站</span><a href="https://lulu.ntus.edu.tw/" target="_blank" rel="noopener">中等以上學校運動績優學生升學輔導網<span class="ext" aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="xroute">
+          <h4>原住民族學生升學</h4>
+          <p class="xtag">升學保障、原住民專班、醫事人員養成計畫</p>
+          <p>原住民學生參加大學入學可享加分優待（10%，取得族語認證者 35%）與 2% 外加名額；另有各校原住民專班單獨招生，以及衛福部「原住民族及離島地區醫事人員養成計畫」公費生甄試。</p>
+          <a class="go go-ind" href="indigenous.html">進入原住民族學生升學專區 →</a>
+        </article>
+        <article class="xroute">
+          <h4>青年儲蓄帳戶</h4>
+          <p class="xtag">青年教育與就業儲蓄帳戶方案</p>
+          <p>參加方案並完成職場或體驗學習 2～3 年者，可透過專案管道免考學測（採體驗報告與面試），申請一般大學或科技大學。</p>
+            <div class="links"><span class="links-t">官方網站</span><a href="https://ycnp.yda.gov.tw/" target="_blank" rel="noopener">青年署 青年生涯領航計畫<span class="ext" aria-hidden="true">↗</span></a><a href="https://www.edu.tw/1013/" target="_blank" rel="noopener">教育部 青年教育與就業儲蓄帳戶方案<span class="ext" aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+      <p class="note routes-foot">招生簡章與校系分則每學年度更新，進入官方網站後請點選當年度專區下載；各管道實際時程與規定以當學年度簡章公告為準。</p>
+    </section>
+  </section>
+
+  <!-- 查詢頁（兩種管道共用） -->
+  <section id="query" class="hidden">
+    <div class="card">
+      <h3 id="q-title">輸入學測成績</h3>
+      <div class="scores" id="scores"></div>
+      <div id="dist-field" class="hidden" style="margin-top:14px">
+        <div class="field"><label>學測原始分數（選填，依 115 學年度學測轉換分科 60 級分對照表換算；填了會自動帶入上方 15 級分）</label></div>
+        <div class="scores" id="raw-scores"></div>
+        <div class="field" style="margin-top:14px"><label>分科測驗應考科目與成績（勾選有考的科目；分科填 60 級分，術科填百分制分數，選填）</label></div>
+        <div class="scores" id="ast-subjs"></div>
+        <div class="checks" style="margin-top:8px"><label><input type="checkbox" id="need-all" checked> 只列出採計科目我都有應考的學系（學測科目依上方成績判斷）</label></div>
+      </div>
+      <div class="filters">
+        <div class="field" id="rank-field"><label>在校學業成績全校排名百分比（前 ?%）</label><input id="rank" type="number" min="0" max="100" step="0.1" placeholder="例如 15"></div>
+        <div class="field"><label>關鍵字（學校／校系）</label><input id="kw" placeholder="例如 資訊、臺灣大學"></div>
+        <div class="field"><label id="grp-label">學群類別</label><select id="grp"><option value="">全部</option></select></div>
+        <div class="field"><label>學校</label><select id="sch"><option value="">全部學校</option></select></div>
+        <div class="field hidden" id="sort-field"><label for="sort">排序</label><select id="sort">
+          <option value="">預設（依志願代碼）</option>
+          <option value="avg-desc">學測加權平均：高 → 低</option>
+          <option value="avg-asc">學測加權平均：低 → 高</option>
+          <option value="quota-desc">招生名額：多 → 少</option>
+          <option value="ratio-desc">複試錄取機會：預計複試人數 ÷ 招生名額 高 → 低</option>
+        </select></div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="show-all"> 同時顯示未符合的校系</label>
+        <label><input type="checkbox" id="hide-skill"> 排除需術科考試</label>
+        <label id="apcs-wrap"><input type="checkbox" id="hide-apcs"> <span id="apcs-label">排除需 APCS 的校系</span></label>
+      </div>
+      <details class="ref" style="margin-top:12px"><summary>115 學年度學測五標對照（綠色為你的成績達到的標準）</summary><table class="std-table" id="std-table"></table>
+        <p class="note">英聽分級：A 級 ＞ B 級 ＞ C 級 ＞ F 級。成績欄留空代表「未考／不採計」，遇到有該科檢定的校系視為未通過。<br>數學A 與 數學B 同時設檢定時，視為「擇一通過即可」。</p>
+      </details>
+    </div>
+
+    <div class="summary"><b id="count">0</b><span id="count-note"></span><span style="flex:1"></span><button class="btn" id="reset">清除成績</button></div>
+    <div class="list" id="list"></div>
+    <div class="pager"><button class="btn primary hidden" id="more-btn">顯示更多</button></div>
+  </section>
+
+  <!-- 選擇庫比較頁 -->
+  <section id="compare" class="hidden">
+    <div class="summary"><b>選擇庫</b><span>把各管道加入的校系並排比較；符合與否依你目前輸入的成績即時判斷。</span></div>
+    <a class="cmp-ind" href="indigenous.html"><span><b>原住民族學生升學專區</b>升學保障（加分 10%／35%）、原住民外加名額查詢、原住民專班、醫事人員養成計畫</span><span aria-hidden="true">→</span></a>
+    <div class="ctabs" id="ctabs"></div>
+    <div id="print-area">
+      <div class="print-only print-head"><b>台灣高中學生升大學進路校系分析｜選擇庫比較</b><span id="print-meta"></span></div>
+      <p class="my-scores" id="my-scores"></p>
+      <div id="cmp-body"></div>
+    </div>
+    <div class="summary" style="margin-top:12px"><span class="sync" id="sync-note"></span><span style="flex:1"></span>
+      <span class="note" id="print-msg" role="status"></span>
+      <button class="btn primary" id="print-btn" type="button">列印／存成 PDF</button>
+      <button class="btn" id="clear-tab">清空此管道</button></div>
+    <div class="card hidden" id="clear-confirm" style="margin-top:8px">
+      <span id="clear-msg"></span>
+      <div class="checks"><button class="btn primary" id="clear-yes">確定清空</button><button class="btn" id="clear-no">取消</button></div>
+    </div>
+  </section>
+</main>
+
+<script src="data.js?v=20261009"></script>
+<script>
+const SUBJ = ["國文","英文","數學A","數學B","社會","自然"];
+const LEVELS = ["頂標","前標","均標","後標","底標"];
+const FIVE = { // 115 學年度學測各科五項成績標準
+  "國文":[13,12,10,9,7], "英文":[13,11,8,5,3], "數學A":[12,10,8,5,4],
+  "數學B":[11,9,5,3,2], "社會":[13,12,10,8,7], "自然":[13,12,9,7,5]
+};
+const LISTEN_RANK = {"A級":4,"B級":3,"C級":2,"F級":1};
+const GAP = {"國文":5.106, "英文":6.09733, "數學A":5.72333, "數學B":6.214, "社會":7.80133, "自然":7.90533}; // 115 學測級距
+const RAW_MAX = {"國文":100, "英文":100, "數學A":100, "數學B":100, "社會":144, "自然":128};
+const AST = ["數學甲","數學乙","物理","化學","生物","歷史","地理","公民與社會","音樂(術科)","美術(術科)","體育(術科)"];
+const PAGE = 60;
+let mode = "star", shown = PAGE;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+// ---------- 成績輸入 ----------
+function buildScoreInputs(){
+  let h = "";
+  for (const s of SUBJ){
+    let opts = '<option value="">未考</option>';
+    for (let i = 15; i >= 0; i--) opts += `<option value="${i}">${i} 級分</option>`;
+    h += `<div class="field"><label>${s}</label><select data-subj="${s}">${opts}</select><div class="lvl" id="lvl-${s}"></div></div>`;
+  }
+  h += `<div class="field"><label>英聽</label><select data-subj="英聽"><option value="">未考</option><option>A級</option><option>B級</option><option>C級</option><option>F級</option></select><div class="lvl"></div></div>`;
+  $("scores").innerHTML = h;
+  const saved = store.get("scores") || {};
+  document.querySelectorAll("[data-subj]").forEach(el => {
+    if (saved[el.dataset.subj] != null) el.value = saved[el.dataset.subj];
+    el.addEventListener("change", () => { saveScores(); refresh(); });
+  });
+  const r = store.get("rank"); if (r != null) $("rank").value = r;
+  // 學測原始分數 → 60 級分（15 級分自動同步）
+  const savedRaw = store.get("raw") || {};
+  $("raw-scores").innerHTML = SUBJ.map(s => `<div class="field"><label>${s}（滿分 ${RAW_MAX[s]}）</label>
+    <input type="number" data-raw="${s}" min="0" max="${RAW_MAX[s]}" step="0.01" placeholder="原始分數" value="${esc(savedRaw[s] ?? "")}">
+    <div class="lvl" id="raw60-${s}"></div></div>`).join("");
+  document.querySelectorAll("[data-raw]").forEach(el => el.addEventListener("input", () => {
+    const s = el.dataset.raw, lv = to60(s, el.value);
+    if (lv != null) document.querySelector(`[data-subj="${s}"]`).value = String(Math.ceil(lv / 4));
+    store.set("raw", getRaw()); saveScores(); refresh();
+  }));
+  // 手動改 15 級分時，清掉不一致的原始分數
+  document.querySelectorAll("[data-subj]").forEach(el => el.addEventListener("change", () => {
+    const raw = document.querySelector(`[data-raw="${el.dataset.subj}"]`);
+    const lv = raw ? to60(el.dataset.subj, raw.value) : null;
+    if (raw && lv != null && String(Math.ceil(lv / 4)) !== el.value){ raw.value = ""; store.set("raw", getRaw()); refresh(); }
+  }));
+  const savedAst = store.get("ast") || [], savedAstScore = store.get("astScore") || {};
+  $("ast-subjs").innerHTML = AST.map(s => `<div class="field"><label><input type="checkbox" data-ast="${s}" ${savedAst.includes(s) ? "checked" : ""}> ${s}</label>
+    <input type="number" data-ast-score="${s}" min="0" max="${s.includes("術科") ? 100 : 60}" step="${s.includes("術科") ? 0.01 : 1}" placeholder="${s.includes("術科") ? "百分制" : "60 級分"}" value="${esc(savedAstScore[s] ?? "")}"></div>`).join("");
+  $("ast-subjs").addEventListener("input", e => {
+    const inp = e.target.closest("[data-ast-score]");
+    if (inp && inp.value !== "") document.querySelector(`[data-ast="${inp.dataset.astScore}"]`).checked = true;
+    store.set("ast", getAst()); store.set("astScore", getAstScore()); refresh();
+  });
+}
+function getAst(){ return [...document.querySelectorAll("[data-ast]:checked")].map(el => el.dataset.ast); }
+function getRaw(){ const o = {}; document.querySelectorAll("[data-raw]").forEach(el => { if (el.value !== "") o[el.dataset.raw] = el.value; }); return o; }
+function getAstScore(){ const o = {}; document.querySelectorAll("[data-ast-score]").forEach(el => { if (el.value !== "") o[el.dataset.astScore] = el.value; }); return o; }
+
+// 115 學年度學測原始分數 → 分科 60 級分：第 L 級分門檻 =(L-1)×級距÷4（與對照表逐格相符）
+function to60(subj, raw){
+  if (raw === "" || raw == null || isNaN(+raw)) return null;
+  const step = GAP[subj] / 4;
+  for (let L = 60; L >= 1; L--){
+    if (+raw >= Math.round((L - 1) * step * 1e5) / 1e5) return L;
+  }
+  return 0;
+}
+// 學測科目的 60 級分：有原始分數用精確值，只有 15 級分則回傳範圍 [4N-3, 4N]
+function score60(subj, sc, raw){
+  const lv = to60(subj, raw[subj]);
+  if (lv != null) return [lv, lv];
+  if (sc[subj] === "" || sc[subj] == null) return null;
+  const n = +sc[subj];
+  return n === 0 ? [0, 0] : [4 * n - 3, 4 * n];
+}
+function getScores(){
+  const o = {};
+  document.querySelectorAll("[data-subj]").forEach(el => { o[el.dataset.subj] = el.value; });
+  return o;
+}
+function saveScores(){ store.set("scores", getScores()); store.set("rank", $("rank").value); }
+
+function levelOf(subj, score){ // 回傳達到的最高標準 index（0=頂標），未達底標回傳 5
+  if (score === "" || score == null) return -1;
+  const t = FIVE[subj]; const n = +score;
+  for (let i = 0; i < 5; i++) if (n >= t[i]) return i;
+  return 5;
+}
+function renderStdTable(sc){
+  let h = "<tr><th>考科</th>" + LEVELS.map(l => `<th>${l}</th>`).join("") + "<th>你的成績</th></tr>";
+  for (const s of SUBJ){
+    const lv = levelOf(s, sc[s]);
+    h += `<tr><td>${s}</td>` + FIVE[s].map((v,i) => `<td class="${lv === i ? "hit" : ""}">${v}</td>`).join("") +
+         `<td>${sc[s] === "" ? "—" : sc[s]}</td></tr>`;
+    const el = $("lvl-" + s);
+    if (el) el.innerHTML = lv < 0 ? "" : lv === 5 ? '<span style="color:var(--bad)">未達底標</span>' : `<span style="color:var(--ok)">達 ${LEVELS[lv]}</span>`;
+  }
+  $("std-table").innerHTML = h;
+}
+
+// 單科是否通過檢定
+function passStd(subj, stdText, sc){
+  if (!stdText) return true;
+  if (subj === "英聽"){
+    const need = LISTEN_RANK[stdText]; const got = LISTEN_RANK[sc["英聽"]] || 0;
+    return need ? got >= need : true;
+  }
+  const idx = LEVELS.indexOf(stdText);
+  if (idx < 0 || !FIVE[subj]) return true;
+  if (sc[subj] === "") return false;
+  return +sc[subj] >= FIVE[subj][idx];
+}
+// 回傳 {ok, detail:[[科目,標準,通過]]}；數學A/B 同時設檢定時擇一通過
+function checkStds(stds, sc){
+  const detail = stds.map(([s,t]) => [s, t, passStd(s, t, sc)]);
+  const mA = detail.find(d => d[0] === "數學A"), mB = detail.find(d => d[0] === "數學B");
+  let ok = true;
+  for (const d of detail){
+    if (d[2]) continue;
+    if ((d[0] === "數學A" && mB && mB[2]) || (d[0] === "數學B" && mA && mA[2])) continue;
+    ok = false;
+  }
+  return {ok, detail};
+}
+
+// ---------- 各管道的資料轉換 ----------
+function starRow(r, sc, rank){
+  const stds = Object.entries(r.std);
+  const chk = checkStds(stds, sc);
+  const rankOk = rank === "" || r.rk == null || +rank <= r.rk;
+  return {ok: chk.ok && rankOk, chk, rankOk};
+}
+function applyRow(r, sc){
+  const stds = r.sub.filter(s => s[1] && (SUBJ.includes(s[0]) || s[0] === "英聽")).map(s => [s[0], s[1]]);
+  return {ok: checkStds(stds, sc).ok, chk: checkStds(stds, sc)};
+}
+// 分發入學：每個檢定條件是一組「或」的選項，任一符合即可；採計科目需有應考
+// 同時計算加權總分：學測用 60 級分（原始分數精確換算，或由 15 級分推得範圍）、分科 60 級分、術科百分制
+function distRow(r, sc, ast, needAll, raw, astScore){
+  const conds = r.std.map(alts => ({alts, ok: alts.some(([s,t]) => passStd(s, t, sc))}));
+  const missing = [], lacking = [];
+  let lo = 0, hi = 0, estimated = false;
+  const parts = [];
+  for (const [name, w] of r.sub){
+    const m = name.match(/^(.+?)\((學測|分科|術科)\)$/);
+    if (!m) continue;
+    const wt = parseFloat(w) || 1;
+    let range = null;
+    if (m[2] === "學測"){
+      range = score60(m[1], sc, raw);
+      if (!range) missing.push(name);
+      else if (range[0] !== range[1]) estimated = true;
+    } else {
+      const key = m[2] === "術科" ? name : m[1];
+      if (!ast.includes(key)) missing.push(name);
+      else if (astScore[key] != null && astScore[key] !== "") range = [+astScore[key], +astScore[key]];
+      else lacking.push(name);
+    }
+    if (range){ lo += range[0] * wt; hi += range[1] * wt; parts.push([name, range, wt]); }
+  }
+  const total = missing.length || lacking.length ? null : [Math.round(lo * 100) / 100, Math.round(hi * 100) / 100];
+  const stdOk = conds.every(c => c.ok);
+  return {ok: stdOk && (!needAll || missing.length === 0), conds, missing, lacking, stdOk, total, estimated, parts};
+}
+function distChips(res){
+  return res.conds.map(c => `<span class="${c.ok ? "ok" : "bad"}">${esc(c.alts.map(([s,t]) => `${s} ${t}`).join(" 或 "))}</span>`).join("")
+    || '<span>無學測檢定</span>';
+}
+function renderDist(r, res){
+  const flags = [];
+  if (r.sub.some(x => x[0].includes("術科"))) flags.push('<span class="pill warn">需術科</span>');
+  if (res.missing.length) flags.push(`<span class="pill bad">未應考：${esc(res.missing.join("、"))}</span>`);
+  if (res.total) flags.push(`<span class="pill ok">加權總分 ${res.total[0] === res.total[1] ? res.total[0] : res.total[0] + "～" + res.total[1]}${res.estimated ? "（估）" : ""}</span>`);
+  else if (!res.missing.length && res.lacking.length) flags.push(`<span class="pill">待填：${esc(res.lacking.join("、"))} 成績</span>`);
+  const part = Object.fromEntries(res.parts.map(([n, rg]) => [n, rg]));
+  const subRows = r.sub.map(s => {
+    const rg = part[s[0]];
+    const val = rg ? (rg[0] === rg[1] ? rg[0] : rg[0] + "～" + rg[1]) : "--";
+    return `<tr><td>${esc(s[0])}</td><td>×${esc(s[1])}</td><td>${esc(s[2] || "--")}</td><td>${val}</td></tr>`;
+  }).join("");
+  return `<div class="row"><div class="top">
+    <div class="name"><b>${esc(r.s)} ${esc(r.d)}</b><small>${r.c}</small>
+      <div class="stds">${distChips(res)}</div>
+      <div class="stds">${r.sub.map(s => `<span>${esc(s[0])} ×${esc(s[1])}</span>`).join("")}</div></div>
+    <div class="meta">${pinBtn("dist", r.c)}<span class="pill ${res.ok ? "ok" : "bad"}">${res.ok ? "符合" : "未符合"}</span>
+      <span class="pill">名額 ${esc(r.q)}</span>${flags.join("")}</div>
+  </div><div class="more">
+    <table><tr><th>採計科目</th><th>加權倍率</th><th>同分參酌順序</th><th>你的成績</th></tr>${subRows}</table>
+    ${res.estimated ? '<div class="note">學測科目只填了 15 級分，60 級分以 4N−3～4N 範圍估算；填入學測原始分數可得精確加權總分。</div>' : ""}
+    <div>原民外加 ${esc(r.ind || "--")}　其他各類外加 ${esc(r.oth || "--")}</div>
+    ${r.note ? `<div class="note" style="margin-top:6px">${esc(r.note)}</div>` : ""}
+  </div></div>`;
+}
+
+// 四技申請：沒有五標檢定，第一階段依學測採計科目的加權平均成績篩選
+function techRow(r, sc){
+  const subs = Object.entries(r.w);
+  const missing = subs.filter(([s]) => sc[s] === "" || sc[s] == null).map(([s]) => s);
+  let sum = 0, wsum = 0;
+  for (const [s, w] of subs){ if (!missing.includes(s)){ sum += (+sc[s]) * parseFloat(w); wsum += parseFloat(w); } }
+  const avg = !missing.length && wsum ? Math.round(sum / wsum * 100) / 100 : null;
+  return {ok: !missing.length, missing, avg, total: !missing.length ? Math.round(sum * 100) / 100 : null};
+}
+function renderTech(r, res){
+  const flags = [];
+  if (r.apcs) flags.push(`<span class="pill warn">APCS 超額篩選</span>`);
+  if (res.missing.length) flags.push(`<span class="pill bad">未應考：${esc(res.missing.join("、"))}</span>`);
+  if (res.avg != null) flags.push(`<span class="pill ok">學測加權平均 ${res.avg}</span>`);
+  const w = Object.entries(r.w).map(([s, x]) => `<span class="${res.missing.includes(s) ? "bad" : "ok"}">${s} ×${esc(x)}</span>`).join("");
+  return `<div class="row"><div class="top">
+    <div class="name"><b>${esc(r.s)} ${esc(r.d)}</b><small>${r.c}</small>
+      <div class="stds">${w}</div></div>
+    <div class="meta">${pinBtn("tech", r.c)}<span class="pill ${res.ok ? "ok" : "bad"}">${res.ok ? "可申請" : "缺考科"}</span>
+      <span class="pill">${esc(r.reg)}</span><span class="pill">名額 ${esc(r.q)}</span><span class="pill">預計複試 ${esc(r.ex)}</span>${flags.join("")}</div>
+  </div><div class="more">
+    <table><tr><th>順序</th><th>同分參酌項目</th><th>佔總成績比例</th></tr>${r.tie.map((t, i) => `<tr><td>${i + 1}</td><td>${esc(t[0])}</td><td>${t[1] ? esc(t[1]) + "%" : "--"}</td></tr>`).join("")}</table>
+    <div>第二階段評分項目：${esc(r.s2.join("、"))}</div>
+    <div>該校可選填系組數：${esc(r.lim)}　第二階段複試費：${esc(r.fee)} 元　複試日期：${esc(r.date || "不須到校")}　公告錄取：${esc(r.ann)}</div>
+    ${r.apcs ? `<div>APCS 超額篩選：${esc(r.apcs)}</div>` : ""}
+    ${r.url ? `<div><a href="${esc(r.url)}" target="_blank" rel="noopener">系組網站 ↗</a></div>` : ""}
+  </div></div>`;
+}
+
+// ---------- 歷年錄取結果（右側欄） ----------
+// 資料在 window.HIST，依年度由新到舊；只做參考比對，不影響左側的志願篩選判定
+const HISTORY = window.HIST || {star: {}, apply: {}, dist: {}};
+const ABBR_SUBJ = [["數學A", "數學A"], ["數學B", "數學B"], ["數A", "數學A"], ["數B", "數學B"], ["國文", "國文"], ["英文", "英文"],
+  ["社會", "社會"], ["自然", "自然"], ["國", "國文"], ["英", "英文"], ["社", "社會"], ["自", "自然"]];
+// 「國英數B社52」「(國文+英文)27」「數學A14」→ {subs:[...], v:52}；APCS、術科等無法計算的回傳 subs:null
+function parseSieve(t){
+  const m = String(t).match(/^(.*?)(\d+(?:\.\d+)?)$/);
+  if (!m) return null;
+  let name = m[1].replace(/[()（）]/g, "");
+  const subs = [];
+  const parts = name.includes("+") ? name.split("+") : [name];
+  for (let p of parts){
+    const whole = ABBR_SUBJ.find(([k]) => k === p);
+    if (whole && parts.length > 1){ subs.push(whole[1]); continue; }
+    while (p){
+      const hit = ABBR_SUBJ.find(([k]) => p.startsWith(k));
+      if (!hit) return {subs: null, v: +m[2]};
+      subs.push(hit[1]); p = p.slice(hit[0].length);
+    }
+  }
+  return {subs, v: +m[2]};
+}
+function sieveMine(t, sc){
+  const p = parseSieve(t);
+  if (!p || !p.subs) return null;
+  if (p.subs.some(s => sc[s] === "" || sc[s] == null)) return null;
+  const mine = p.subs.reduce((a, s) => a + (+sc[s]), 0);
+  return {mine, ok: mine >= p.v};
+}
+const yearsOf = h => Object.keys(h || {}).sort((a, b) => b - a);
+const chip = (txt, cls = "") => `<span class="hchip ${cls}">${txt}</span>`;
+
+function histStar(r, only){
+  const h = HISTORY.star[r.c];
+  if (!h) return "";
+  const rank = $("rank").value.trim();
+  return yearsOf(h).filter(y => !only || y === only).map(y => h[y].map(e => {
+    const label = [e.ins && `《${esc(e.ins)}》`, e.k === "外加" && "外加名額"].filter(Boolean).join(" ");
+    const verb = e.g8 ? "通過篩選" : "錄取";
+    const rounds = [[1, e.n1], [2, e.n2]].filter(([, n]) => n).map(([k, n]) => {
+      const std = e.it.map(([it, a, b]) => [it, k === 1 ? a : b]).filter(([, v]) => v);
+      const first = std[0];
+      let cmp = "";
+      if (first && first[0] === "在校學業" && rank !== "" && /%$/.test(first[1])){
+        cmp = +rank <= parseFloat(first[1]) ? chip(`你 前${rank}%`, "ok") : chip(`你 前${rank}%`, "bad");
+      }
+      return `<div class="hline"><b>第${k === 1 ? "一" : "二"}輪 ${esc(n)} 人</b>${std.map(([it, v]) => `${esc(it)} ${esc(v)}`).join("、") || "—"} ${cmp}</div>`;
+    }).join("");
+    return `<div class="hyear"><div class="hy">${y}${label ? " " + label : ""}</div>
+      <div class="hline">名額 ${esc(e.q)}，${verb} ${esc(e.n)} 人</div>${rounds || '<div class="hline note">無分發比序資料</div>'}</div>`;
+  }).join("")).join("");
+}
+
+function histApply(r, sc, only){
+  const h = HISTORY.apply[r.c];
+  if (!h) return "";
+  return yearsOf(h).filter(y => !only || y === only).map(y => {
+    const {sv, en} = h[y];
+    const sieve = sv.map(s => {
+      const tag = [s.maj && `《${esc(s.maj)}》`, s.sex !== "無" && s.sex].filter(Boolean).join(" ");
+      const seq = s.seq.map((t, i) => {
+        const m = sieveMine(t, sc);
+        return chip(`${i + 1}. ${esc(t)}${m ? `（你 ${m.mine}）` : ""}`, m ? (m.ok ? "ok" : "bad") : "");
+      }).join("");
+      return `<div class="hline"><b>篩選${tag ? " " + tag : ""}</b>${seq || "未列最低級分"}${s.same ? chip("同級分超額篩選", "") : ""}</div>`;
+    }).join("");
+    const ent = en.length ? `<div class="hline"><b>分發最低標準</b>${en.map(e => chip(`${esc(e.t)}${e.sk ? "《" + esc(e.sk) + "》" : ""}：${esc(e.s)}`,
+      e.s === "正取" ? "ok" : /^備/.test(e.s) ? "warn" : "")).join("")}</div>` : "";
+    return `<div class="hyear"><div class="hy">${y}</div>${sieve}${ent}</div>`;
+  }).join("");
+}
+
+function histDist(r, res, only){
+  const h = HISTORY.dist[r.c];
+  if (!h) return "";
+  return yearsOf(h).filter(y => !only || y === only).map(y => {
+    const e = h[y];
+    let cmp = "";
+    if (e.s && res && res.total){
+      const [lo, hi] = res.total, cut = +e.s;
+      const txt = lo === hi ? `你 ${lo}` : `你 ${lo}～${hi}`;
+      cmp = chip(txt, lo >= cut ? "ok" : hi >= cut ? "warn" : "bad");
+    }
+    const sp = Object.entries(e.sp || {}).map(([k, v]) => `${k} ${esc(v)}`).join("、");
+    return `<div class="hyear"><div class="hy">${y}</div>
+      ${e.q ? `<div class="hline note">招生名額 ${esc(e.q)}${+e.rf ? `（含其他管道回流 ${esc(e.rf)}）` : ""}</div>` : ""}
+      <div class="hline">錄取 ${esc(e.n)} 人${e.s ? `，最低 <b class="hnum">${esc(e.s)}</b>` : "（未錄取）"} ${cmp}</div>
+      ${e.ts ? `<div class="hline note">同分參酌：${esc(e.ts)} ${esc(e.tv)}</div>` : ""}
+      ${sp ? `<div class="hline note">${sp}</div>` : ""}</div>`;
+  }).join("");
+}
+
+// 四技申請：第一階段最低篩選標準為百分制（加權平均級分 ÷ 15 × 100），換算回級分並與你的加權平均比較
+function histTech(r, res, only){
+  const h = (HISTORY.tech || {})[r.c];
+  if (!h) return "";
+  const mine = res && res.avg != null ? Math.round(res.avg / 15 * 10000) / 100 : null;
+  return yearsOf(h).filter(y => !only || y === only).map(y => {
+    const e = h[y];
+    const lv = e.s ? Math.round(+e.s * 15 / 100 * 100) / 100 : null;
+    const cmp = e.s && mine != null ? chip(`你 ${mine}`, mine >= +e.s ? "ok" : "bad") : "";
+    const apcs = e.a ? `<div class="hline note">APCS 超額篩選：最低 ${esc(e.a)} 級，標準加權成績 ${esc(e.aw || "--")}</div>` : "";
+    return `<div class="hyear"><div class="hy">${y}</div>
+      <div class="hline">第一階段最低 <b class="hnum">${esc(e.s || "--")}</b>${lv != null ? `<span class="note">（加權平均約 ${lv} 級分）</span>` : ""} ${cmp}</div>${apcs}</div>`;
+  }).join("");
+}
+
+function histPanel(m, r, res, sc){
+  const body = m === "star" ? histStar(r) : m === "apply" ? histApply(r, sc) : m === "dist" ? histDist(r, res) : m === "tech" ? histTech(r, res) : "";
+  return `<aside class="hist"><div class="hist-t">歷年錄取結果</div>${body || '<div class="hline note">尚無歷年資料</div>'}</aside>`;
+}
+// 把原本的列包成「左：志願篩選結果、右：歷年錄取結果」
+function withHist(html, m, r, res, sc){
+  const open = '<div class="row">';
+  if (!html.startsWith(open)) return html;
+  return `<div class="row"><div class="row-grid"><div class="row-main">${html.slice(open.length, -6)}</div>${histPanel(m, r, res, sc)}</div></div>`;
+}
+// 選擇庫：某一年度你的成績相對於當年錄取標準
+function histYear(m, r, res, sc, y){
+  return m === "star" ? histStar(r, y) : m === "apply" ? histApply(r, sc, y) : m === "dist" ? histDist(r, res, y) : histTech(r, res, y);
+}
+function histVerdict(m, r, res, sc, y){
+  const h = (HISTORY[m] || {})[r.c];
+  if (!h || !h[y]) return "";
+  if (m === "star"){
+    const rank = $("rank").value.trim();
+    if (rank === "") return "";
+    const e = h[y].find(x => x.k === "一般") || h[y][0];
+    // 第一輪或第二輪的「在校學業」錄取百分比，你的排名在任一輪之內就算有利
+    const cuts = [1, 2].map(k => e.it[0] && e.it[0][0] === "在校學業" ? e.it[0][k] : "").filter(v => /%$/.test(v)).map(parseFloat);
+    if (!cuts.length) return "";
+    return +rank <= Math.max(...cuts) ? "ok" : "bad";
+  }
+  if (m === "apply"){
+    const seq = (h[y].sv[0] || {}).seq || [];
+    const marks = seq.map(t => sieveMine(t, sc)).filter(Boolean);
+    if (!marks.length) return "";
+    if (!marks[0].ok) return "bad";                 // 第一順序就低於最低級分：不利
+    return marks.every(x => x.ok) ? "ok" : "warn";  // 第一順序過、後面有不足：邊緣（同級分時才會比到）
+  }
+  if (m === "dist"){
+    const e = h[y];
+    if (!e.s || !res || !res.total) return "";
+    const [lo, hi] = res.total, cut = +e.s;
+    return lo >= cut ? "ok" : hi >= cut ? "warn" : "bad";
+  }
+  if (m === "tech"){
+    const e = h[y];
+    if (!e.s || !res || res.avg == null) return "";
+    return res.avg / 15 * 100 >= +e.s ? "ok" : "bad";
+  }
+  return "";
+}
+const VERDICT_TXT = {ok: "有利", warn: "邊緣", bad: "不利"};
+
+// 選擇庫比較表用的一行摘要
+function histBrief(m, r, res){
+  const y = k => yearsOf((HISTORY[m] || {})[r.c])[0];
+  if (m === "dist"){ const h = HISTORY.dist[r.c]; if (!h) return "--"; const e = h[y()]; return `${y()}：最低 ${e.s || "未錄取"}（${e.n} 人）`; }
+  if (m === "star"){ const h = HISTORY.star[r.c]; if (!h) return "--"; const e = h[y()].find(x => x.k === "一般") || h[y()][0];
+    const f = e.it.find(([, a]) => a); return `${y()}：錄取 ${e.n}/${e.q}${f ? `，第一輪 ${f[0]} ${f[1]}` : ""}`; }
+  if (m === "tech"){ const h = (HISTORY.tech || {})[r.c]; if (!h) return "--"; const e = h[y()]; return `${y()}：第一階段最低 ${e.s || "--"}${e.a ? `（APCS ${e.a} 級）` : ""}`; }
+  if (m === "apply"){ const h = HISTORY.apply[r.c]; if (!h) return "--"; const d = h[y()];
+    const s = d.sv[0], e = d.en.find(x => x.t === "招生"); return `${y()}：${s && s.seq.length ? "篩選 " + s.seq.join("、") : "未列篩選級分"}${e ? `；分發 ${e.s}` : ""}`; }
+  return "--";
+}
+
+function weighted(r, sc){ // 個人申請：依學測成績採計方式計算加權級分（僅供參考）
+  let sum = 0, used = false;
+  for (const [s,, , w] of r.sub){
+    if (!w || !SUBJ.includes(s) || sc[s] === "") continue;
+    sum += (+sc[s]) * parseFloat(w); used = true;
+  }
+  return used ? Math.round(sum * 100) / 100 : null;
+}
+
+// 單科判定的顯示狀態：數學A／B 擇一通過時，未通過的那一科不標紅
+function stdState(detail, s){
+  const d = detail.find(x => x[0] === s);
+  if (!d) return null;
+  if (d[2]) return "ok";
+  const other = s === "數學A" ? "數學B" : s === "數學B" ? "數學A" : null;
+  const o = other && detail.find(x => x[0] === other);
+  return o && o[2] ? "" : "bad";
+}
+function stdChips(chk){
+  return chk.detail.map(([s,t]) => `<span class="${stdState(chk.detail, s)}">${s} ${esc(t)}</span>`).join("") || '<span>無學測檢定</span>';
+}
+
+function renderStar(r, res){
+  const flags = [];
+  if (r.rk != null) flags.push(`<span class="pill ${res.rankOk ? "" : "bad"}">在校排名 前${r.rk}%</span>`);
+  if (r.sk) flags.push('<span class="pill warn">需術科</span>');
+  if (r.iv) flags.push(`<span class="pill warn">第二階段 ${esc(r.iv)}</span>`);
+  return `<div class="row"><div class="top">
+    <div class="name"><b>${esc(r.s)} ${esc(r.d)}</b><small>${r.c}</small>
+      <div class="stds">${stdChips(res.chk)}</div></div>
+    <div class="meta">${pinBtn("star", r.c)}<span class="pill ${res.ok ? "ok" : "bad"}">${res.ok ? "符合" : "未符合"}</span>
+      <span class="pill">${esc(r.g)}</span><span class="pill">名額 ${esc(r.q)}</span><span class="pill">可填 ${esc(r.ch)} 志願</span>${flags.join("")}</div>
+  </div><div class="more">
+    <b>分發比序項目</b><ol>${r.dist.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+    ${r.eq && r.eq !== "無" ? `<div>外加名額 ${esc(r.eq)}（可填 ${esc(r.ech)} 志願）</div>` : ""}
+    ${r.sk ? `<div>術科檢定：${esc(r.sk)}</div>` : ""}
+  </div></div>`;
+}
+
+function renderApply(r, res, sc){
+  const w = weighted(r, sc);
+  const flags = [];
+  if (r.sk) flags.push('<span class="pill warn">需術科</span>');
+  if (r.apcs) flags.push(`<span class="pill warn">需 APCS（${esc(r.apcs)}）</span>`);
+  const subRows = r.sub.map(s => `<tr><td>${esc(s[0])}</td><td>${esc(s[1] || "--")}</td><td>${esc(s[2] || "--")}</td><td>${s[3] ? "×" + esc(s[3]) : "--"}</td></tr>`).join("");
+  return `<div class="row"><div class="top">
+    <div class="name"><b>${esc(r.s)} ${esc(r.d)}</b><small>${r.c}</small>
+      <div class="stds">${stdChips(res.chk)}</div></div>
+    <div class="meta">${pinBtn("apply", r.c)}<span class="pill ${res.ok ? "ok" : "bad"}">${res.ok ? "符合" : "未符合"}</span>
+      <span class="pill">名額 ${esc(r.q)}</span><span class="pill">預計甄試 ${esc(r.ex)}</span>
+      ${w != null ? `<span class="pill">加權級分 ${w}</span>` : ""}${flags.join("")}</div>
+  </div><div class="more">
+    <table><tr><th>科目</th><th>檢定</th><th>篩選倍率</th><th>學測採計</th></tr>${subRows}</table>
+    <div>學測成績佔甄選總成績：${esc(r.p1 || "--")}</div>
+    <div>指定項目：${esc(r.it.join("、") || "--")}</div>
+    <div>同級分超額篩選：${esc(r.tie.map((t,i) => (i+1) + "." + t).join(" ") || "--")}</div>
+    <div>甄試日期：${esc(r.date || "--")}　甄試費：${esc(r.fee || "--")}</div>
+  </div></div>`;
+}
+
+// ---------- 篩選與列表 ----------
+function refresh(resetPage = true){
+  if (resetPage) shown = PAGE;
+  const sc = getScores(), rank = $("rank").value.trim();
+  renderStdTable(sc);
+  const data = dataOf(mode);
+  const kw = $("kw").value.trim(), grp = $("grp").value, sch = $("sch").value;
+  const showAll = $("show-all").checked, hideSkill = $("hide-skill").checked, hideApcs = $("hide-apcs").checked;
+  const ast = getAst(), needAll = $("need-all").checked, raw = getRaw(), astScore = getAstScore();
+  for (const sj of SUBJ){
+    const el = $("raw60-" + sj), lv = to60(sj, raw[sj]);
+    if (el) el.innerHTML = lv == null ? "" : `<span style="color:var(--ok)">→ 60 級分 ${lv}（15 級分 ${Math.ceil(lv / 4)}）</span>`;
+  }
+  const out = [];
+  let okCount = 0;
+  for (const r of data){
+    if (mode !== "dist" && grp && (mode === "star" ? r.g : mode === "tech" ? r.reg : r.cat) !== grp) continue;
+    if (sch && r.s !== sch) continue;
+    if (kw && !(r.s + r.d + r.c).includes(kw)) continue;
+    if (hideSkill && (mode === "dist" ? r.sub.some(x => x[0].includes("術科")) : r.sk)) continue;
+    if ((mode === "apply" || mode === "tech") && hideApcs && r.apcs) continue;
+    const res = mode === "star" ? starRow(r, sc, rank) : mode === "apply" ? applyRow(r, sc) : mode === "tech" ? techRow(r, sc) : distRow(r, sc, ast, needAll, raw, astScore);
+    if (res.ok) okCount++;
+    if (res.ok || showAll) out.push([r, res]);
+  }
+  $("count").textContent = okCount.toLocaleString();
+  $("count-note").textContent = `個校系符合條件${showAll ? `（共列出 ${out.length} 筆）` : ""}` +
+    (mode === "dist" && needAll && !ast.length ? "　← 請先勾選分科測驗應考科目（每個學系都至少採計 1 科分科）" : "");
+  // 四技申請排序：沒有加權平均（缺考科）的系組一律排在最後
+  const sortBy = mode === "tech" ? $("sort").value : "";
+  if (sortBy){
+    const key = ([r, res]) => sortBy.startsWith("avg") ? res.avg : sortBy === "quota-desc" ? +r.q : (+r.ex) / (+r.q || 1);
+    const dir = sortBy.endsWith("asc") ? 1 : -1;
+    out.sort((a, b) => {
+      const ka = key(a), kb = key(b);
+      if (ka == null && kb == null) return 0;
+      if (ka == null) return 1;
+      if (kb == null) return -1;
+      return (ka - kb) * dir || a[0].c.localeCompare(b[0].c);
+    });
+  }
+  const slice = out.slice(0, shown);
+  $("list").innerHTML = slice.map(([r,res]) => withHist(mode === "star" ? renderStar(r, res) : mode === "apply" ? renderApply(r, res, sc) : mode === "tech" ? renderTech(r, res) : renderDist(r, res), mode, r, res, sc)).join("")
+    || '<div class="card note">沒有符合條件的校系，試著調整篩選條件。</div>';
+  $("more-btn").classList.toggle("hidden", out.length <= shown);
+  $("more-btn").textContent = `顯示更多（還有 ${out.length - shown} 筆）`;
+}
+
+function dataOf(m){ return m === "star" ? STAR : m === "apply" ? APPLY : m === "tech" ? TECH : DIST; }
+function setupFilters(){
+  const data = dataOf(mode);
+  const groups = mode === "dist" ? [] : [...new Set(data.map(r => mode === "star" ? r.g : mode === "tech" ? r.reg : r.cat))].filter(Boolean);
+  if (mode === "star"){ const order = "一二三四五六七八"; groups.sort((a,b) => order.indexOf(a[1]) - order.indexOf(b[1])); }
+  $("grp-label").textContent = mode === "star" ? "學群類別" : mode === "tech" ? "學校區位" : "校系類別";
+  $("grp").innerHTML = '<option value="">全部</option>' + groups.map(g => `<option>${esc(g)}</option>`).join("");
+  const schools = [...new Set(data.map(r => r.s))];
+  $("sch").innerHTML = '<option value="">全部學校</option>' + schools.map(s => `<option>${esc(s)}</option>`).join("");
+  $("kw").value = "";
+}
+
+function go(h){ location.hash = h; }
+function route(){
+  const h = location.hash.replace("#", "");
+  const isQuery = h === "star" || h === "apply" || h === "dist" || h === "tech";
+  const isCmp = h === "compare";
+  $("home").classList.toggle("hidden", isQuery || isCmp);
+  $("query").classList.toggle("hidden", !isQuery);
+  $("compare").classList.toggle("hidden", !isCmp);
+  ["star","apply","dist","tech","compare"].forEach(k => $("nav-" + k).classList.toggle("on", h === k));
+  if (isCmp){ renderCompare(); window.scrollTo(0, 0); return; }
+  if (!isQuery) return;
+  mode = h;
+  $("q-title").textContent = {star: "繁星推薦｜輸入學測成績與在校排名", apply: "個人申請｜輸入學測成績",
+    dist: "分發入學｜輸入學測成績與分科測驗應考科目", tech: "四技申請｜輸入學測成績"}[mode];
+  $("rank-field").classList.toggle("hidden", mode !== "star");
+  $("apcs-wrap").classList.toggle("hidden", mode !== "apply" && mode !== "tech");
+  $("sort-field").classList.toggle("hidden", mode !== "tech");
+  $("apcs-label").textContent = mode === "tech" ? "排除採計 APCS 超額篩選的系組" : "排除需 APCS 的校系";
+  $("dist-field").classList.toggle("hidden", mode !== "dist");
+  $("grp").parentElement.classList.toggle("hidden", mode === "dist");
+  setupFilters();
+  refresh();
+  window.scrollTo(0, 0);
+}
+
+// ---------- 選擇庫 ----------
+// 瀏覽器暫存一定會用；已登入且可寫入的檢視者，另外同步到這份網頁的個人私有資料（換裝置也看得到）
+const CH_NAME = {star: "繁星推薦", apply: "個人申請", dist: "分發入學", tech: "四技申請"};
+let pins = {star: [], apply: [], dist: [], tech: []};
+let cloud = null, cloudTimer = null, cloudBusy = false, cloudDirty = false;
+(function loadLocalPins(){
+  const saved = store.get("pins");
+  if (saved) for (const k of Object.keys(pins)) if (Array.isArray(saved[k])) pins[k] = saved[k];
+})();
+function isPinned(m, code){ return pins[m].includes(code); }
+function pinBtn(m, code){
+  const on = isPinned(m, code);
+  return `<button class="pin${on ? " on" : ""}" data-pin="${m}:${code}" aria-pressed="${on}">${on ? "★ 已加入選擇庫" : "☆ 加入選擇庫"}</button>`;
+}
+function togglePin(m, code){
+  pins[m] = isPinned(m, code) ? pins[m].filter(c => c !== code) : [...pins[m], code];
+  savePins();
+}
+function savePins(){
+  store.set("pins", pins);
+  updatePinCount();
+  if (cloud){ cloudDirty = true; clearTimeout(cloudTimer); cloudTimer = setTimeout(pushCloud, 800); }
+}
+function updatePinCount(){ $("pin-count").textContent = Object.values(pins).reduce((n, a) => n + a.length, 0); }
+async function pushCloud(){
+  if (!cloud || cloudBusy) return;
+  cloudBusy = true; cloudDirty = false;
+  try { await cloud.ref.set({...pins}); setSync("已同步到你的帳號，換裝置也看得到。"); }
+  catch(e){ cloud = null; setSync("這次只存在這台裝置的瀏覽器。"); }
+  cloudBusy = false;
+  if (cloudDirty) pushCloud();
+}
+function setSync(t){ $("sync-note").textContent = t; }
+async function initCloud(){
+  setSync("選擇庫存在這台裝置的瀏覽器。");
+  try {
+    if (!window.claude?.use) return;
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!db || !user) return;
+    const uid = await user.id();
+    if (!uid) return;
+    const ref = db.doc("data/users/" + uid + "/shortlist");
+    const snap = await ref.get();
+    let merged = false;
+    if (snap.exists){
+      const d = snap.data() || {};
+      for (const k of Object.keys(pins)){
+        const remote = Array.isArray(d[k]) ? d[k] : [];
+        const union = [...new Set([...remote, ...pins[k]])];
+        if (union.length !== remote.length) merged = true;
+        pins[k] = union;
+      }
+    } else merged = Object.values(pins).some(a => a.length);
+    cloud = {ref};
+    store.set("pins", pins); updatePinCount();
+    setSync("已同步到你的帳號，換裝置也看得到。");
+    if (merged) pushCloud();
+    if (!$("compare").classList.contains("hidden")) renderCompare(); else if (!$("query").classList.contains("hidden")) refresh(false);
+  } catch(e){ cloud = null; }
+}
+
+// 比較頁上方：這次比對所依據的成績（列印時一併印出）
+function renderMyScores(){
+  const sc = getScores();
+  const parts = SUBJ.map(s => `${s} ${sc[s] === "" ? "未考" : sc[s] + " 級分"}`);
+  parts.push(`英聽 ${sc["英聽"] || "未考"}`);
+  const extra = [];
+  const rank = $("rank").value.trim();
+  if (cmpTab === "star") extra.push(`在校學業成績 ${rank ? "前 " + rank + "%" : "未填"}`);
+  if (cmpTab === "dist"){
+    const raw = getRaw(), ast = getAst(), as = getAstScore();
+    const rw = Object.entries(raw).map(([k, v]) => `${k} ${v}`);
+    if (rw.length) extra.push(`學測原始分數：${rw.join("、")}`);
+    extra.push(`分科／術科：${ast.length ? ast.map(k => `${k}${as[k] != null ? " " + as[k] : "（未填分數）"}`).join("、") : "未勾選"}`);
+  }
+  $("my-scores").innerHTML = `<b>你的成績</b>　${parts.join("　")}${extra.length ? "<br>" + extra.join("　") : ""}`;
+}
+
+let cmpTab = null;
+function renderCompare(){
+  const tabs = Object.keys(CH_NAME);
+  if (!cmpTab) cmpTab = tabs.find(t => pins[t].length) || "star";
+  $("ctabs").innerHTML = tabs.map(t => `<button class="${t === cmpTab ? "on" : ""}" data-tab="${t}">${CH_NAME[t]}（${pins[t].length}）</button>`).join("");
+  $("clear-tab").classList.toggle("hidden", !pins[cmpTab].length);
+  $("print-btn").classList.toggle("hidden", !pins[cmpTab].length);
+  $("print-msg").textContent = "";
+  $("clear-confirm").classList.add("hidden");
+  const byCode = Object.fromEntries(dataOf(cmpTab).map(r => [r.c, r]));
+  const rows = pins[cmpTab].map(c => byCode[c]).filter(Boolean);
+  if (!rows.length){
+    $("my-scores").innerHTML = "";
+    $("cmp-body").innerHTML = `<div class="card empty">${CH_NAME[cmpTab]}的選擇庫還是空的。<br>到 <a href="#${cmpTab}">${CH_NAME[cmpTab]}</a> 查詢結果中按「☆ 加入選擇庫」，就會出現在這裡並排比較。</div>`;
+    return;
+  }
+  const sc = getScores();
+  const cols = rows.map(r => ({r, res: cmpTab === "star" ? starRow(r, sc, $("rank").value.trim())
+    : cmpTab === "apply" ? applyRow(r, sc) : cmpTab === "tech" ? techRow(r, sc) : distRow(r, sc, getAst(), $("need-all").checked, getRaw(), getAstScore())}));
+  const line = (label, fn) => `<tr><th scope="row">${label}</th>${cols.map(fn).join("")}</tr>`;
+  const cell = (html, cls = "") => `<td class="${cls}">${html}</td>`;
+  const ol = arr => arr.length ? `<ol>${arr.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : "--";
+  let body = line("判定", ({res}) => cell(res.ok ? "符合" : "未符合", res.ok ? "ok" : "bad"));
+  // 近三年錄取結果：每一年一列，整格依你的成績相對當年標準上色
+  const years = [...new Set(cols.flatMap(({r}) => yearsOf((HISTORY[cmpTab] || {})[r.c])))].sort((a, b) => b - a).slice(0, 3);
+  if (years.length){
+    body += line(`近 ${years.length} 年綜合`, ({r, res}) => {
+      const v = years.map(y => histVerdict(cmpTab, r, res, sc, y)).filter(Boolean);
+      if (!v.length) return cell(yearsOf((HISTORY[cmpTab] || {})[r.c]).length ? "無法比較（成績未填或缺考）" : "尚無歷年資料");
+      const ok = v.filter(x => x === "ok").length;
+      return cell(`<b>${v.length} 年中 ${ok} 年有利</b>${v.includes("warn") ? `<br><span class="note">${v.filter(x => x === "warn").length} 年在邊緣</span>` : ""}`,
+        ok === v.length ? "ok" : ok === 0 && !v.includes("warn") ? "bad" : "warn");
+    });
+    for (const y of years){
+      body += line(`${y} 錄取結果`, ({r, res}) => {
+        const html = histYear(cmpTab, r, res, sc, y);
+        const v = histVerdict(cmpTab, r, res, sc, y);
+        return cell(html ? `${v ? `<span class="verdict">${VERDICT_TXT[v]}</span>` : ""}${html}` : '<span class="note">當年無對應校系</span>', v);
+      });
+    }
+  }
+  if (cmpTab === "star"){
+    body += line("學群類別", ({r}) => cell(esc(r.g)));
+    body += line("招生名額", ({r}) => cell(`<span class="num">${esc(r.q)}</span>`));
+    body += line("可填志願數", ({r}) => cell(esc(r.ch)));
+    const rank = $("rank").value.trim();
+    body += line("在校排名標準", ({r, res}) => cell(r.rk != null ? `前 ${r.rk}%` : "--", r.rk != null && rank !== "" ? (res.rankOk ? "ok" : "bad") : ""));
+    for (const s of [...SUBJ, "英聽"]){
+      if (!cols.some(({r}) => r.std[s])) continue;
+      body += line(s + " 檢定", ({res}) => {
+        const d = res.chk.detail.find(x => x[0] === s);
+        return d ? cell(esc(d[1]), stdState(res.chk.detail, s)) : cell("--");
+      });
+    }
+    const n = Math.max(...cols.map(({r}) => r.dist.length));
+    for (let i = 0; i < n; i++) body += line(`分發比序 ${i + 1}`, ({r}) => cell(esc(r.dist[i] || "")));
+    if (cols.some(({r}) => r.sk)) body += line("術科檢定", ({r}) => cell(esc(r.sk || "--")));
+    if (cols.some(({r}) => r.iv)) body += line("第二階段", ({r}) => cell(esc(r.iv || "--")));
+  } else if (cmpTab === "apply"){
+    body += line("校系類別", ({r}) => cell(esc(r.cat)));
+    body += line("招生名額", ({r}) => cell(`<span class="num">${esc(r.q)}</span>`));
+    body += line("預計甄試人數", ({r}) => cell(esc(r.ex)));
+    body += line("原住民外加名額", ({r}) => cell(esc(r.ind || "--")));
+    body += line("加權級分（參考）", ({r}) => { const w = weighted(r, sc); return cell(w != null ? `<span class="num">${w}</span>` : "--"); });
+    const names = [...new Set(cols.flatMap(({r}) => r.sub.map(x => x[0])))];
+    for (const s of names){
+      body += line(esc(s), ({r, res}) => {
+        const x = r.sub.find(y => y[0] === s);
+        if (!x) return cell("--");
+        const d = res.chk.detail.find(y => y[0] === s);
+        const txt = [x[1] ? "檢定 " + esc(x[1]) : "", x[2] ? "倍率 " + esc(x[2]) : "", x[3] ? "採計 ×" + esc(x[3]) : ""].filter(Boolean).join("<br>") || "--";
+        return cell(txt, d ? stdState(res.chk.detail, s) : "");
+      });
+    }
+    body += line("學測佔總成績", ({r}) => cell(esc(r.p1 || "--")));
+    body += line("指定項目", ({r}) => cell(ol(r.it)));
+    body += line("超額篩選", ({r}) => cell(ol(r.tie)));
+    body += line("甄試日期", ({r}) => cell(esc(r.date || "--")));
+    body += line("甄試費", ({r}) => cell(esc(r.fee || "--")));
+    if (cols.some(({r}) => r.apcs || r.sk)) body += line("特殊條件", ({r}) => cell(esc([r.sk ? "需術科" : "", r.apcs ? "APCS：" + r.apcs : ""].filter(Boolean).join("；") || "--")));
+  } else if (cmpTab === "tech"){
+    body += line("學校區位", ({r}) => cell(esc(r.reg)));
+    body += line("招生名額", ({r}) => cell(`<span class="num">${esc(r.q)}</span>`));
+    body += line("預計複試人數", ({r}) => cell(esc(r.ex)));
+    body += line("學測加權平均", ({res}) => cell(res.avg != null ? `<span class="num">${res.avg}</span>` : "缺考：" + esc(res.missing.join("、"))));
+    for (const s of SUBJ){
+      if (!cols.some(({r}) => r.w[s])) continue;
+      body += line(s + " 權重", ({r, res}) => r.w[s] ? cell("×" + esc(r.w[s]), res.missing.includes(s) ? "bad" : "ok") : cell("--"));
+    }
+    const n = Math.max(...cols.map(({r}) => r.tie.length));
+    for (let i = 0; i < n; i++) body += line(`同分參酌 ${i + 1}`, ({r}) => { const t = r.tie[i]; return cell(t ? esc(t[0]) + (t[1] ? `<br><span class="note">佔 ${esc(t[1])}%</span>` : "") : ""); });
+    body += line("第二階段項目", ({r}) => cell(esc(r.s2.join("、"))));
+    body += line("該校可選填數", ({r}) => cell(esc(r.lim)));
+    body += line("複試日期", ({r}) => cell(esc(r.date || "不須到校")));
+    body += line("複試費", ({r}) => cell(esc(r.fee) + " 元"));
+    body += line("公告錄取", ({r}) => cell(esc(r.ann)));
+    if (cols.some(({r}) => r.apcs)) body += line("APCS 超額篩選", ({r}) => cell(esc(r.apcs || "--")));
+  } else {
+    body += line("核定名額", ({r}) => cell(`<span class="num">${esc(r.q)}</span>`));
+    body += line("加權總分", ({res}) => cell(res.total
+      ? `<span class="num">${res.total[0] === res.total[1] ? res.total[0] : res.total[0] + "～" + res.total[1]}</span>${res.estimated ? "（估）" : ""}`
+      : res.missing.length ? "缺考：" + esc(res.missing.join("、")) : res.lacking.length ? "待填：" + esc(res.lacking.join("、")) : "--"));
+    body += line("學測檢定", ({res}) => cell(res.conds.length
+      ? res.conds.map(c => `<div style="color:var(${c.ok ? "--ok" : "--bad"})">${esc(c.alts.map(([s,t]) => s + " " + t).join(" 或 "))}</div>`).join("") : "無"));
+    const n = Math.max(...cols.map(({r}) => r.sub.length));
+    for (let i = 0; i < n; i++) body += line(`採計科目 ${i + 1}`, ({r, res}) => {
+      const x = r.sub[i];
+      if (!x) return cell("");
+      return cell(`${esc(x[0])} ×${esc(x[1])}<br><span class="note">同分參酌 ${esc(x[2] || "--")}</span>`, res.missing.includes(x[0]) ? "bad" : "");
+    });
+    body += line("外加名額", ({r}) => cell(`原民 ${esc(r.ind || "--")}／其他 ${esc(r.oth || "--")}`));
+  }
+  const head = `<tr><th scope="row">校系</th>${cols.map(({r}) => `<th scope="col"><button class="x" data-unpin="${cmpTab}:${r.c}" aria-label="移出選擇庫">×</button>${esc(r.s)}<br>${esc(r.d)} <span class="note">${r.c}</span></th>`).join("")}</tr>`;
+  $("cmp-body").innerHTML = `<div class="cmp-wrap"><table class="cmp"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+    <p class="note">綠色＝依你目前輸入的成績符合或達到當年標準（有利），紅色＝未符合、缺考或低於當年標準（不利），黃色＝剛好在邊緣。成績請到各管道頁面輸入，這裡會自動套用。歷年結果僅供參考，實際錄取以當年度招生結果為準。</p>`;
+  renderMyScores();
+}
+
+// ---------- 白天／夜間模式 ----------
+// 第一次開啟跟隨系統設定；按下按鈕後記住選擇
+function currentTheme(){
+  const t = document.documentElement.dataset.theme;
+  if (t === "light" || t === "dark") return t;
+  return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+function applyTheme(t, explicit){
+  if (explicit) document.documentElement.dataset.theme = t;
+  $("theme-label").textContent = t === "dark" ? "白天" : "夜間";
+  $("theme-btn").setAttribute("aria-label", t === "dark" ? "切換為白天模式" : "切換為夜間模式");
+  $("theme-btn").title = t === "dark" ? "切換為白天模式" : "切換為夜間模式";
+}
+(function initTheme(){
+  const saved = store.get("theme");
+  if (saved === "light" || saved === "dark") applyTheme(saved, true);
+  else applyTheme(currentTheme(), false);
+  // 未手動選擇時，系統切換深淺色也跟著更新按鈕文字
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => applyTheme(currentTheme(), false));
+  $("theme-btn").addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    applyTheme(next, true); store.set("theme", next);
+  });
+})();
+
+buildScoreInputs();
+updatePinCount();
+["kw","grp","sch","sort","show-all","hide-skill","hide-apcs","need-all"].forEach(id => $(id).addEventListener("input", () => refresh()));
+$("rank").addEventListener("input", () => { saveScores(); refresh(); });
+$("reset").addEventListener("click", () => {
+  document.querySelectorAll("[data-subj]").forEach(el => el.value = "");
+  document.querySelectorAll("[data-raw],[data-ast-score]").forEach(el => el.value = "");
+  store.set("raw", {}); store.set("astScore", {});
+  $("rank").value = ""; saveScores(); refresh();
+});
+$("more-btn").addEventListener("click", () => { shown += PAGE; refresh(false); });
+$("list").addEventListener("click", e => {
+  const pin = e.target.closest("[data-pin]");
+  if (pin){
+    const [m, code] = pin.dataset.pin.split(":");
+    togglePin(m, code);
+    pin.outerHTML = pinBtn(m, code);
+    return;
+  }
+  const top = e.target.closest(".top");
+  if (top) top.closest(".row").classList.toggle("open");
+});
+$("ctabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b){ cmpTab = b.dataset.tab; renderCompare(); } });
+$("cmp-body").addEventListener("click", e => {
+  const b = e.target.closest("[data-unpin]");
+  if (b){ const [m, code] = b.dataset.unpin.split(":"); togglePin(m, code); renderCompare(); }
+});
+// 列印／存成 PDF：一般瀏覽器用 window.print()；claude.ai 檢視環境不能開列印對話框，
+// 改在頁面內用 html2canvas + jsPDF 產生 PDF，再交給 downloads 讓使用者存檔
+function loadScript(src){
+  return new Promise((ok, fail) => {
+    if (document.querySelector(`script[src="${src}"]`)) return ok();
+    const el = document.createElement("script");
+    el.src = src; el.onload = () => ok(); el.onerror = () => fail(new Error("load " + src));
+    document.head.appendChild(el);
+  });
+}
+async function makePdf(){
+  await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+  await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  const root = document.documentElement, prevTheme = root.dataset.theme;
+  root.dataset.theme = "light";                       // PDF 一律用淺色
+  const src = $("print-area");
+  const box = document.createElement("div");          // 展開成完整寬度（不要橫向捲軸）再截圖
+  box.style.cssText = "position:fixed;left:-100000px;top:0;background:#fff;padding:16px;width:max-content;max-width:2600px";
+  const clone = src.cloneNode(true);
+  clone.querySelectorAll(".print-only").forEach(el => el.style.display = "flex");
+  clone.querySelectorAll(".x").forEach(el => el.remove());
+  clone.querySelectorAll(".cmp-wrap").forEach(el => { el.style.overflow = "visible"; });
+  clone.querySelectorAll(".cmp th[scope=row]").forEach(el => { el.style.position = "static"; });
+  box.appendChild(clone);
+  document.body.appendChild(box);
+  try {
+    const canvas = await html2canvas(box, {scale: 2, backgroundColor: "#ffffff", useCORS: true});
+    const {jsPDF} = window.jspdf;
+    const pdf = new jsPDF({orientation: "landscape", unit: "mm", format: "a4"});
+    const pw = 297 - 20, ph = 210 - 20;               // A4 橫式扣掉 10mm 邊界
+    const pxPerMm = canvas.width / pw;
+    const pagePx = Math.floor(ph * pxPerMm);
+    for (let y = 0, i = 0; y < canvas.height; y += pagePx, i++){
+      const h = Math.min(pagePx, canvas.height - y);
+      const part = document.createElement("canvas");
+      part.width = canvas.width; part.height = h;
+      part.getContext("2d").drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
+      if (i) pdf.addPage();
+      pdf.addImage(part.toDataURL("image/jpeg", 0.92), "JPEG", 10, 10, pw, h / pxPerMm);
+    }
+    return pdf.output("blob");
+  } finally {
+    box.remove();
+    if (prevTheme) root.dataset.theme = prevTheme; else delete root.dataset.theme;
+  }
+}
+$("print-btn").addEventListener("click", async () => {
+  const d = new Date();
+  const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  $("print-meta").textContent = `${CH_NAME[cmpTab]}　${pins[cmpTab].length} 個校系　列印日期 ${stamp}`;
+  if (!pins[cmpTab].length){ $("print-msg").textContent = "這個管道的選擇庫是空的，先加入校系再列印。"; return; }
+  const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+  if (!dl){ window.print(); return; }                 // 一般瀏覽器：叫出列印對話框，可選「另存為 PDF」
+  const btn = $("print-btn");
+  btn.disabled = true; $("print-msg").textContent = "正在產生 PDF…";
+  try {
+    const blob = await makePdf();
+    await dl.save({filename: `選擇庫比較_${CH_NAME[cmpTab]}_${stamp}.pdf`, data: blob});
+    $("print-msg").textContent = "已存成 PDF。";
+  } catch (e){
+    $("print-msg").textContent = e && e.code === "declined" ? "已取消存檔。"
+      : e && e.code ? "這裡無法存檔，請改用 GitHub Pages 網址列印。" : "產生 PDF 失敗，請稍後再試。";
+  } finally { btn.disabled = false; }
+});
+
+$("clear-tab").addEventListener("click", () => {
+  $("clear-msg").textContent = `要把${CH_NAME[cmpTab]}選擇庫裡的 ${pins[cmpTab].length} 個校系全部移除嗎？`;
+  $("clear-confirm").classList.remove("hidden");
+});
+$("clear-no").addEventListener("click", () => $("clear-confirm").classList.add("hidden"));
+$("clear-yes").addEventListener("click", () => { pins[cmpTab] = []; savePins(); renderCompare(); });
+window.addEventListener("hashchange", route);
+route();
+initCloud();
+
+// 瀏覽計數：每次載入頁面 +1（切換頁籤不重複計），累計值存在外部服務，網站更新不會歸零；
+// 本機開啟（file:// 或 localhost）只讀取、不計數。連不上服務時整行不顯示，不影響頁面。
+(function(){
+  const box = $("view-count"), num = $("view-count-n");
+  if (!box) return;
+  const local = location.protocol === "file:" || ["", "localhost", "127.0.0.1"].includes(location.hostname);
+  const url = "https://abacus.jasoncameron.dev/" + (local ? "get" : "hit") + "/dfleoyang-hlhs-115uac/index-views";
+  fetch(url, {cache: "no-store"})
+    .then(r => r.ok ? r.json() : r.status === 404 ? {value: 0} : Promise.reject())
+    .then(d => { num.textContent = Number(d.value).toLocaleString("en-US"); box.hidden = false; })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>

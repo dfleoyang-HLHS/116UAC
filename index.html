@@ -397,15 +397,17 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
         <div class="field"><label>關鍵字（學校／校系）</label><input id="kw" placeholder="例如 資訊、臺灣大學"></div>
         <div class="field"><label id="grp-label">學群類別</label><select id="grp"><option value="">全部</option></select></div>
         <div class="field"><label>學校</label><select id="sch"><option value="">全部學校</option></select></div>
-        <div class="field hidden" id="sort-field"><label for="sort">排序</label><select id="sort">
-          <option value="">預設（依志願代碼）</option>
-          <option value="avg-desc">學測加權平均：高 → 低</option>
-          <option value="avg-asc">學測加權平均：低 → 高</option>
-          <option value="quota-desc">招生名額：多 → 少</option>
-          <option value="ratio-desc">複試錄取機會：預計複試人數 ÷ 招生名額 高 → 低</option>
+        <div class="field" id="sort-field"><label for="sort">排序</label><select id="sort">
+          <option value="chance">有機會的排前面（歷年對照）</option>
+          <option value="">依志願代碼</option>
+          <option value="avg-desc" data-tech>學測加權平均：高 → 低</option>
+          <option value="avg-asc" data-tech>學測加權平均：低 → 高</option>
+          <option value="quota-desc" data-tech>招生名額：多 → 少</option>
+          <option value="ratio-desc" data-tech>複試錄取機會：預計複試人數 ÷ 招生名額 高 → 低</option>
         </select></div>
       </div>
       <div class="checks">
+        <label><input type="checkbox" id="only-good"> <b>只看穩／可試</b></label>
         <label><input type="checkbox" id="show-all"> 同時顯示未過門檻的校系</label>
         <label><input type="checkbox" id="hide-skill"> 排除需術科考試</label>
         <label id="apcs-wrap"><input type="checkbox" id="hide-apcs"> <span id="apcs-label">排除需 APCS 的校系</span></label>
@@ -416,7 +418,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
     </div>
 
     <div class="summary"><b id="count">0</b><span id="count-note"></span><span style="flex:1"></span><button class="btn" id="reset">清除成績</button></div>
-    <p class="note chance-note" id="chance-note" style="margin:0 0 10px">標籤說明：<b>過門檻</b>＝達到今年簡章的檢定標準；<b>穩／可試／衝／機會低</b>＝依你的成績對照近年錄取標準（需填寫成績；繁星需填校排），僅供參考，不保證錄取；116 學年度的錄取標準要放榜後才有。</p>
+    <p class="note chance-note" id="chance-note" style="margin:0 0 10px">標籤說明：<b>過門檻</b>＝達到今年簡章的檢定標準；<b>穩／可試／衝／機會低</b>＝依你的成績對照近年錄取標準（需填寫成績；繁星需填校排），僅供參考，不保證錄取；116 學年度的錄取標準要放榜後才有。清單預設把有機會的排前面（可用「排序」改回依志願代碼）；無歷年資料可對照的校系排在「機會低」之前。</p>
     <div class="list" id="list"></div>
     <div class="pager"><button class="btn primary hidden" id="more-btn">顯示更多</button></div>
   </section>
@@ -845,6 +847,18 @@ function chance(m, r, res, sc){
   const label = ok === n ? ["穩", "ok"] : ok * 2 >= n ? ["可試", "ok"] : ok || warn ? ["衝", "warn"] : ["機會低", "bad"];
   return {label: label[0], cls: label[1], ok, n, text: `近 ${n} 年中 ${ok} 年有利${warn ? `、${warn} 年在邊緣` : ""}`};
 }
+const isGood = c => !!c && (c.label === "穩" || c.label === "可試");
+function chanceRank(res){
+  if (!res.ok) return 5;
+  return res.chance ? {"穩": 0, "可試": 1, "衝": 2, "機會低": 4}[res.chance.label] : 3;
+}
+// 「只看穩／可試」沒有結果時的提示：各管道做歷年對照需要的資料
+const GOOD_HINT = {
+  star: "繁星推薦需要填寫學測成績與在校排名百分比，才能和歷年錄取結果對照。",
+  apply: "個人申請需要填寫學測成績，才能和歷年篩選級分對照。",
+  dist: "分發入學需要能算出加權總分：請勾選分科應考科目並填寫分科成績，學測採計科目也要有成績（填原始分數較精確）。",
+  tech: "四技申請需要填寫學測成績，才能和歷年第一階段最低標準對照。"
+};
 function chancePill(m, r, res, sc){
   const c = chance(m, r, res, sc || getScores());
   return c ? `<span class="pill chance ${c.cls}" title="${c.text}；依歷年錄取標準對照，僅供參考">${c.label}<small>${c.ok}/${c.n} 年</small></span>` : "";
@@ -935,6 +949,7 @@ function refresh(resetPage = true){
     const el = $("raw60-" + sj), lv = to60(sj, raw[sj]);
     if (el) el.innerHTML = lv == null ? "" : `<span style="color:var(--ok)">→ 60 級分 ${lv}（15 級分 ${Math.ceil(lv / 4)}）</span>`;
   }
+  const onlyGood = $("only-good").checked, sortBy = $("sort").value;
   const out = [];
   let okCount = 0;
   for (const r of data){
@@ -945,14 +960,24 @@ function refresh(resetPage = true){
     if ((mode === "apply" || mode === "tech") && hideApcs && r.apcs) continue;
     const res = mode === "star" ? starRow(r, sc, rank) : mode === "apply" ? applyRow(r, sc) : mode === "tech" ? techRow(r, sc) : distRow(r, sc, ast, needAll, raw, astScore);
     if (res.ok) okCount++;
-    if (res.ok || showAll) out.push([r, res]);
+    if (!res.ok && !showAll) continue;
+    if (onlyGood || sortBy === "chance") res.chance = chance(mode, r, res, sc);
+    if (onlyGood && !isGood(res.chance)) continue;
+    out.push([r, res]);
   }
-  $("count").textContent = okCount.toLocaleString();
-  $("count-note").textContent = `個校系過門檻${showAll ? `（共列出 ${out.length} 筆）` : ""}` +
-    (mode === "dist" && needAll && !ast.length ? "　← 請先勾選分科測驗應考科目（每個學系都至少採計 1 科分科）" : "");
-  // 四技申請排序：沒有加權平均（缺考科）的系組一律排在最後
-  const sortBy = mode === "tech" ? $("sort").value : "";
-  if (sortBy){
+  $("count").textContent = (onlyGood ? out.length : okCount).toLocaleString();
+  $("count-note").textContent = (onlyGood ? `個校系為穩／可試（過門檻共 ${okCount.toLocaleString()} 個）`
+      : `個校系過門檻${showAll ? `（共列出 ${out.length} 筆）` : ""}`) +
+    (mode === "dist" && needAll && !ast.length ? "　← 請先勾選分科測驗應考科目（每個學系都至少採計 1 科分科）"
+      : mode === "star" && rank === "" && (onlyGood || sortBy === "chance") ? "　← 填寫在校排名百分比後，才能判斷哪些校系有機會" : "");
+  // 排序。「有機會的排前面」：穩 → 可試 → 衝 → 無歷年資料可對照 → 機會低 → 未過門檻；同一標籤內有利年度比例高、可對照年數多者在前，其餘維持志願代碼順序
+  // 其他選項只有四技申請使用：沒有加權平均（缺考科）的系組一律排在最後
+  if (sortBy === "chance"){
+    out.sort((a, b) => {
+      const x = a[1].chance, y = b[1].chance;
+      return chanceRank(a[1]) - chanceRank(b[1]) || (x && y ? y.ok / y.n - x.ok / x.n || y.n - x.n : 0);
+    });
+  } else if (sortBy){
     const key = ([r, res]) => sortBy.startsWith("avg") ? res.avg : sortBy === "quota-desc" ? +r.q : (+r.ex) / (+r.q || 1);
     const dir = sortBy.endsWith("asc") ? 1 : -1;
     out.sort((a, b) => {
@@ -967,6 +992,7 @@ function refresh(resetPage = true){
   $("list").innerHTML = slice.map(([r,res]) => withHist(mode === "star" ? renderStar(r, res) : mode === "apply" ? renderApply(r, res, sc) : mode === "tech" ? renderTech(r, res) : renderDist(r, res), mode, r, res, sc)).join("")
     || (mode === "dist" && needAll && !ast.length
       ? '<div class="card note"><b>還沒勾選分科測驗應考科目。</b>分發入學每個學系都至少採計 1 科分科測驗，請先到上方「分科測驗應考科目與成績」勾選你要考的科目（例如數學甲、物理、化學…）；若想先看全部學系，可取消「只列出採計科目我都有應考的學系」。<br><button type="button" class="btn" id="goto-ast" style="margin-top:8px">前往勾選分科科目</button></div>'
+      : onlyGood ? `<div class="card note"><b>目前沒有標籤為「穩／可試」的校系。</b>${GOOD_HINT[mode]}也可以取消「只看穩／可試」查看全部過門檻的校系。</div>`
       : '<div class="card note">沒有符合條件的校系，試著調整篩選條件。</div>');
   const g = $("goto-ast");
   if (g) g.onclick = () => { const f = $("dist-field"); f.scrollIntoView({behavior: "smooth", block: "start"}); };
@@ -1003,7 +1029,8 @@ function route(){
     dist: "分發入學｜輸入學測成績與分科測驗應考科目", tech: "四技申請｜輸入學測成績"}[mode];
   $("rank-field").classList.toggle("hidden", mode !== "star");
   $("apcs-wrap").classList.toggle("hidden", mode !== "apply" && mode !== "tech");
-  $("sort-field").classList.toggle("hidden", mode !== "tech");
+  $("sort").querySelectorAll("[data-tech]").forEach(o => o.hidden = o.disabled = mode !== "tech");
+  if ($("sort").selectedOptions[0].disabled) $("sort").value = "chance";
   $("apcs-label").textContent = mode === "tech" ? "排除採計 APCS 超額篩選的系組" : "排除需 APCS 的校系";
   $("dist-field").classList.toggle("hidden", mode !== "dist");
   $("grp").parentElement.classList.toggle("hidden", mode === "dist");
@@ -1246,7 +1273,7 @@ function applyTheme(t, explicit){
 
 buildScoreInputs();
 updatePinCount();
-["kw","grp","sch","sort","show-all","hide-skill","hide-apcs","need-all"].forEach(id => $(id).addEventListener("input", () => refresh()));
+["kw","grp","sch","sort","only-good","show-all","hide-skill","hide-apcs","need-all"].forEach(id => $(id).addEventListener("input", () => refresh()));
 $("rank").addEventListener("input", () => { saveScores(); refresh(); });
 $("reset").addEventListener("click", () => {
   document.querySelectorAll("[data-subj]").forEach(el => el.value = "");

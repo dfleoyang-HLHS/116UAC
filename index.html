@@ -53,13 +53,19 @@ main{padding:20px 16px 60px}
 .hero-lead{margin:4px 0 0;font-size:clamp(17px,2.4vw,21px);font-weight:500;color:var(--accent)}
 .hero-ind{font-size:14px;text-decoration:none;padding:5px 14px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
 .hero-ind:hover{text-decoration:underline}
+.data-note{width:100%;max-width:68ch;text-align:left}
+.data-note summary{cursor:pointer;list-style:none;padding:7px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:600;line-height:1.6}
+.data-note summary::-webkit-details-marker{display:none}
+.data-note summary::after{content:" ▾";font-weight:400}
+.data-note[open] summary::after{content:" ▴"}
+.data-note-body{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .hero-src{margin:6px 0 0;max-width:68ch;font-size:13px;line-height:1.7;color:var(--muted)}
 .std-notice{margin:6px 0 0;max-width:68ch;padding:8px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;line-height:1.7;text-align:left}
 .std-notice b{font-weight:700}
 .card .std-notice{max-width:none;margin:0 0 12px}
 .hero-count{margin:0;font-size:13px;color:var(--muted)}
 .hero-count b{color:var(--ink);font-variant-numeric:tabular-nums}
-@media (max-width:600px){.hero-br{display:inline}}
+@media (max-width:600px){.hero-br{display:inline}.hero{padding:22px 0 14px;gap:8px}.entries{margin-top:14px}}
 .entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
 .entry{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
 .entry:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
@@ -102,6 +108,8 @@ details.ref summary{cursor:pointer;color:var(--muted);font-size:14px}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
 .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.chance{font-weight:700}
+.pill.chance small{font-weight:400;margin-left:4px;font-size:11px}
 .stds{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;font-size:12px}
 .stds span{padding:1px 7px;border-radius:6px;border:1px solid var(--line)}
 .stds span.ok{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
@@ -249,9 +257,14 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <h2 class="hero-title">台灣高中學生升大學<br class="hero-br">進路校系分析</h2>
       <p class="hero-lead">輸入學測成績，找出符合檢定標準的校系</p>
       <a class="hero-ind" href="indigenous.html">原住民族學生升學專區：升學保障、原住民專班、醫事人員養成計畫 →</a>
-      <p class="hero-src">資料來源：大學甄選入學委員會校系分則、大學分發入學招生簡章、技專校院招生委員會聯合會四技申請入學招生資料（繁星推薦、個人申請、分發入學已更新為 116 學年度；四技申請於 116 學年度資料公告後更新）</p>
-      <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，本站「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
-      <p class="std-notice" id="old-notice-home" role="note" hidden></p>
+      <details class="data-note" id="data-note">
+        <summary id="data-note-sum">資料年度說明：學測五標暫用 115 年資料</summary>
+        <div class="data-note-body">
+        <p class="hero-src">資料來源：大學甄選入學委員會校系分則、大學分發入學招生簡章、技專校院招生委員會聯合會四技申請入學招生資料（繁星推薦、個人申請、分發入學已更新為 116 學年度；四技申請於 116 學年度資料公告後更新）</p>
+        <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，本站「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
+        <p class="std-notice" id="old-notice-home" role="note" hidden></p>
+        </div>
+      </details>
       <p class="hero-count" id="view-count" hidden>自 2026.11.30 起累計瀏覽 <b id="view-count-n">0</b> 次</p>
     </div>
     <div class="entries">
@@ -393,7 +406,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
         </select></div>
       </div>
       <div class="checks">
-        <label><input type="checkbox" id="show-all"> 同時顯示未符合的校系</label>
+        <label><input type="checkbox" id="show-all"> 同時顯示未過門檻的校系</label>
         <label><input type="checkbox" id="hide-skill"> 排除需術科考試</label>
         <label id="apcs-wrap"><input type="checkbox" id="hide-apcs"> <span id="apcs-label">排除需 APCS 的校系</span></label>
       </div>
@@ -403,13 +416,14 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
     </div>
 
     <div class="summary"><b id="count">0</b><span id="count-note"></span><span style="flex:1"></span><button class="btn" id="reset">清除成績</button></div>
+    <p class="note chance-note" id="chance-note" style="margin:0 0 10px">標籤說明：<b>過門檻</b>＝達到今年簡章的檢定標準；<b>穩／可試／衝／機會低</b>＝依你的成績對照近年錄取標準（需填寫成績；繁星需填校排），僅供參考，不保證錄取；116 學年度的錄取標準要放榜後才有。</p>
     <div class="list" id="list"></div>
     <div class="pager"><button class="btn primary hidden" id="more-btn">顯示更多</button></div>
   </section>
 
   <!-- 選擇庫比較頁 -->
   <section id="compare" class="hidden">
-    <div class="summary"><b>選擇庫</b><span>把各管道加入的校系並排比較；符合與否依你目前輸入的成績即時判斷。</span></div>
+    <div class="summary"><b>選擇庫</b><span>把各管道加入的校系並排比較；「過門檻」與否依你目前輸入的成績即時判斷。</span></div>
     <a class="cmp-ind" href="indigenous.html"><span><b>原住民族學生升學專區</b>升學保障（加分 10%／35%）、原住民外加名額查詢、原住民專班、醫事人員養成計畫</span><span aria-hidden="true">→</span></a>
     <div class="ctabs" id="ctabs"></div>
     <div id="print-area">
@@ -605,7 +619,7 @@ function distChips(res){
   return res.conds.map(c => `<span class="${c.ok ? "ok" : "bad"}">${esc(c.alts.map(([s,t]) => `${s} ${t}`).join(" 或 "))}</span>`).join("")
     || '<span>無學測檢定</span>';
 }
-function renderDist(r, res){
+function renderDist(r, res, sc = getScores()){
   const flags = [];
   if (r.sub.some(x => x[0].includes("術科"))) flags.push('<span class="pill warn">需術科</span>');
   if (res.missing.length) flags.push(`<span class="pill bad">未應考：${esc(res.missing.join("、"))}</span>`);
@@ -621,7 +635,7 @@ function renderDist(r, res){
     <div class="name"><b>${esc(r.s)} ${esc(r.d)}</b><small>${r.c}</small>
       <div class="stds">${distChips(res)}</div>
       <div class="stds">${r.sub.map(s => `<span>${esc(s[0])} ×${esc(s[1])}</span>`).join("")}</div></div>
-    <div class="meta">${pinBtn("dist", r.c)}<span class="pill ${res.ok ? "ok" : "bad"}">${res.ok ? "符合" : "未符合"}</span>
+    <div class="meta">${pinBtn("dist", r.c)}${passPill(res)}${chancePill("dist", r, res, sc)}
       <span class="pill">名額 ${esc(r.q)}</span>${flags.join("")}</div>
   </div><div class="more">
     <table><tr><th>採計科目</th><th>加權倍率</th><th>同分參酌順序</th><th>你的成績</th></tr>${subRows}</table>
@@ -649,7 +663,7 @@ function renderTech(r, res){
   return `<div class="row"><div class="top">
     <div class="name"><b>${esc(r.s)} ${esc(r.d)}</b><small>${r.c}</small>
       <div class="stds">${w}</div></div>
-    <div class="meta">${pinBtn("tech", r.c)}<span class="pill ${res.ok ? "ok" : "bad"}">${res.ok ? "可申請" : "缺考科"}</span>
+    <div class="meta">${pinBtn("tech", r.c)}<span class="pill ${res.ok ? "ok" : "bad"}">${res.ok ? "可申請" : "缺考科"}</span>${chancePill("tech", r, res, getScores())}
       <span class="pill">${esc(r.reg)}</span><span class="pill">名額 ${esc(r.q)}</span><span class="pill">預計複試 ${esc(r.ex)}</span>${flags.join("")}</div>
   </div><div class="more">
     <table><tr><th>順序</th><th>同分參酌項目</th><th>佔總成績比例</th></tr>${r.tie.map((t, i) => `<tr><td>${i + 1}</td><td>${esc(t[0])}</td><td>${t[1] ? esc(t[1]) + "%" : "--"}</td></tr>`).join("")}</table>
@@ -816,6 +830,26 @@ function histVerdict(m, r, res, sc, y){
 }
 const VERDICT_TXT = {ok: "有利", warn: "邊緣", bad: "不利"};
 
+// 「過門檻」只代表達到今年簡章的檢定標準；是否有機會，要看歷年錄取標準
+function passPill(res){
+  return `<span class="pill ${res.ok ? "ok" : "bad"}" title="依今年簡章的檢定標準判斷，不代表一定有機會錄取">${res.ok ? "過門檻" : "未過門檻"}</span>`;
+}
+// 歷年對照標籤：依近幾年的錄取標準，你的成績有幾年達到
+//   穩＝每年都有利；可試＝至少一半年度有利；衝＝少數年度有利或在邊緣；機會低＝每年都不利
+function chance(m, r, res, sc){
+  const h = (HISTORY[m] || {})[r.c];
+  if (!h || !res || !res.ok) return null;
+  const vs = yearsOf(h).map(y => histVerdict(m, r, res, sc, y)).filter(Boolean);
+  if (!vs.length) return null;
+  const ok = vs.filter(v => v === "ok").length, warn = vs.filter(v => v === "warn").length, n = vs.length;
+  const label = ok === n ? ["穩", "ok"] : ok * 2 >= n ? ["可試", "ok"] : ok || warn ? ["衝", "warn"] : ["機會低", "bad"];
+  return {label: label[0], cls: label[1], ok, n, text: `近 ${n} 年中 ${ok} 年有利${warn ? `、${warn} 年在邊緣` : ""}`};
+}
+function chancePill(m, r, res, sc){
+  const c = chance(m, r, res, sc || getScores());
+  return c ? `<span class="pill chance ${c.cls}" title="${c.text}；依歷年錄取標準對照，僅供參考">${c.label}<small>${c.ok}/${c.n} 年</small></span>` : "";
+}
+
 // 選擇庫比較表用的一行摘要
 function histBrief(m, r, res){
   const y = k => yearsOf((HISTORY[m] || {})[r.c])[0];
@@ -850,7 +884,7 @@ function stdChips(chk){
   return chk.detail.map(([s,t]) => `<span class="${stdState(chk.detail, s)}">${s} ${esc(t)}</span>`).join("") || '<span>無學測檢定</span>';
 }
 
-function renderStar(r, res){
+function renderStar(r, res, sc = getScores()){
   const flags = [];
   if (r.rk != null) flags.push(`<span class="pill ${res.rankOk ? "" : "bad"}">在校排名 前${r.rk}%</span>`);
   if (r.sk) flags.push('<span class="pill warn">需術科</span>');
@@ -858,7 +892,7 @@ function renderStar(r, res){
   return `<div class="row"><div class="top">
     <div class="name"><b>${esc(r.s)} ${esc(r.d)}</b><small>${r.c}</small>
       <div class="stds">${stdChips(res.chk)}</div></div>
-    <div class="meta">${pinBtn("star", r.c)}<span class="pill ${res.ok ? "ok" : "bad"}">${res.ok ? "符合" : "未符合"}</span>
+    <div class="meta">${pinBtn("star", r.c)}${passPill(res)}${chancePill("star", r, res, sc)}
       <span class="pill">${esc(r.g)}</span><span class="pill">名額 ${esc(r.q)}</span><span class="pill">可填 ${esc(r.ch)} 志願</span>${flags.join("")}</div>
   </div><div class="more">
     <b>分發比序項目</b><ol>${r.dist.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
@@ -876,7 +910,7 @@ function renderApply(r, res, sc){
   return `<div class="row"><div class="top">
     <div class="name"><b>${esc(r.s)} ${esc(r.d)}</b><small>${r.c}</small>
       <div class="stds">${stdChips(res.chk)}</div></div>
-    <div class="meta">${pinBtn("apply", r.c)}<span class="pill ${res.ok ? "ok" : "bad"}">${res.ok ? "符合" : "未符合"}</span>
+    <div class="meta">${pinBtn("apply", r.c)}${passPill(res)}${chancePill("apply", r, res, sc)}
       <span class="pill">名額 ${esc(r.q)}</span><span class="pill">預計甄試 ${esc(r.ex)}</span>
       ${w != null ? `<span class="pill">加權級分 ${w}</span>` : ""}${flags.join("")}</div>
   </div><div class="more">
@@ -914,7 +948,7 @@ function refresh(resetPage = true){
     if (res.ok || showAll) out.push([r, res]);
   }
   $("count").textContent = okCount.toLocaleString();
-  $("count-note").textContent = `個校系符合條件${showAll ? `（共列出 ${out.length} 筆）` : ""}` +
+  $("count-note").textContent = `個校系過門檻${showAll ? `（共列出 ${out.length} 筆）` : ""}` +
     (mode === "dist" && needAll && !ast.length ? "　← 請先勾選分科測驗應考科目（每個學系都至少採計 1 科分科）" : "");
   // 四技申請排序：沒有加權平均（缺考科）的系組一律排在最後
   const sortBy = mode === "tech" ? $("sort").value : "";
@@ -931,7 +965,11 @@ function refresh(resetPage = true){
   }
   const slice = out.slice(0, shown);
   $("list").innerHTML = slice.map(([r,res]) => withHist(mode === "star" ? renderStar(r, res) : mode === "apply" ? renderApply(r, res, sc) : mode === "tech" ? renderTech(r, res) : renderDist(r, res), mode, r, res, sc)).join("")
-    || '<div class="card note">沒有符合條件的校系，試著調整篩選條件。</div>';
+    || (mode === "dist" && needAll && !ast.length
+      ? '<div class="card note"><b>還沒勾選分科測驗應考科目。</b>分發入學每個學系都至少採計 1 科分科測驗，請先到上方「分科測驗應考科目與成績」勾選你要考的科目（例如數學甲、物理、化學…）；若想先看全部學系，可取消「只列出採計科目我都有應考的學系」。<br><button type="button" class="btn" id="goto-ast" style="margin-top:8px">前往勾選分科科目</button></div>'
+      : '<div class="card note">沒有符合條件的校系，試著調整篩選條件。</div>');
+  const g = $("goto-ast");
+  if (g) g.onclick = () => { const f = $("dist-field"); f.scrollIntoView({behavior: "smooth", block: "start"}); };
   $("more-btn").classList.toggle("hidden", out.length <= shown);
   $("more-btn").textContent = `顯示更多（還有 ${out.length - shown} 筆）`;
 }
@@ -980,6 +1018,7 @@ function oldTech(){ return !!(window.META && META.tech && META.tech < META.year)
   if (!oldTech()) return;
   const msg = "<b>資料年度提醒：</b>四技申請 " + META.year + " 學年度校系分則尚未公告（預計 2026.12.3 起提供），本頁校系、名額與複試資訊暫用 <b>" + META.tech + " 學年度</b>資料，僅供參考；公告後更新。";
   $("old-notice-home").innerHTML = msg; $("old-notice-home").hidden = false;
+  $("data-note-sum").textContent = "資料年度說明：學測五標、四技申請暫用 " + META.tech + " 年資料";
   $("old-notice-q").innerHTML = msg;
   $("tag-tech").textContent += "（" + META.tech + " 年資料）";
 })();
@@ -1084,7 +1123,7 @@ function renderCompare(){
   const line = (label, fn) => `<tr><th scope="row">${label}</th>${cols.map(fn).join("")}</tr>`;
   const cell = (html, cls = "") => `<td class="${cls}">${html}</td>`;
   const ol = arr => arr.length ? `<ol>${arr.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : "--";
-  let body = line("判定", ({res}) => cell(res.ok ? "符合" : "未符合", res.ok ? "ok" : "bad"));
+  let body = line("判定", ({res}) => cell(res.ok ? "過門檻" : "未過門檻", res.ok ? "ok" : "bad"));
   // 近三年錄取結果：每一年一列，整格依你的成績相對當年標準上色
   const years = [...new Set(cols.flatMap(({r}) => yearsOf((HISTORY[cmpTab] || {})[r.c])))].sort((a, b) => b - a).slice(0, 3);
   if (years.length){

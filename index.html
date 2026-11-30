@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>115 志願選擇庫</title>
+<title>116 志願選擇庫</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
 <style>
@@ -54,6 +54,9 @@ main{padding:20px 16px 60px}
 .hero-ind{font-size:14px;text-decoration:none;padding:5px 14px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
 .hero-ind:hover{text-decoration:underline}
 .hero-src{margin:6px 0 0;max-width:68ch;font-size:13px;line-height:1.7;color:var(--muted)}
+.std-notice{margin:6px 0 0;max-width:68ch;padding:8px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;line-height:1.7;text-align:left}
+.std-notice b{font-weight:700}
+.card .std-notice{max-width:none;margin:0 0 12px}
 .hero-count{margin:0;font-size:13px;color:var(--muted)}
 .hero-count b{color:var(--ink);font-variant-numeric:tabular-nums}
 @media (max-width:600px){.hero-br{display:inline}}
@@ -233,7 +236,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
 </head>
 <body>
 <header><div class="wrap">
-  <h1 onclick="go('')">115 學測五標志願篩選</h1>
+  <h1 onclick="go('')">116 學測五標志願篩選</h1>
   <nav><a href="#star" id="nav-star">繁星推薦</a><a href="#apply" id="nav-apply">個人申請</a><a href="#dist" id="nav-dist">分發入學</a><a href="#tech" id="nav-tech">四技申請</a><a href="indigenous.html" id="nav-ind">原民專區</a><a href="#compare" id="nav-compare">選擇庫<span class="badge" id="pin-count">0</span></a></nav>
   <button class="theme-btn" id="theme-btn" type="button" aria-label="切換白天／夜間模式"><span class="theme-ico" aria-hidden="true"></span><span id="theme-label">夜間</span></button>
 </div></header>
@@ -242,11 +245,12 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
   <!-- 首頁 -->
   <section id="home">
     <div class="hero">
-      <p class="hero-kicker">115 學年度 · 繁星推薦 · 個人申請 · 分發入學 · 四技申請</p>
+      <p class="hero-kicker">116 學年度（2027 年）· 繁星推薦 · 個人申請 · 分發入學 · 四技申請</p>
       <h2 class="hero-title">台灣高中學生升大學<br class="hero-br">進路校系分析</h2>
       <p class="hero-lead">輸入學測成績，找出符合檢定標準的校系</p>
       <a class="hero-ind" href="indigenous.html">原住民族學生升學專區：升學保障、原住民專班、醫事人員養成計畫 →</a>
-      <p class="hero-src">資料來源：大學甄選入學委員會 115 學年度校系分則、115 學年度大學分發入學招生簡章、115 學年度四技申請入學招生資料；五標採 115 學年度學測成績標準</p>
+      <p class="hero-src">資料來源：大學甄選入學委員會校系分則、大學分發入學招生簡章、技專校院招生委員會聯合會四技申請入學招生資料（116 學年度資料公告後更新，目前校系內容仍為 115 學年度）</p>
+      <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，本站「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
       <p class="hero-count" id="view-count" hidden>自 2026.11.30 起累計瀏覽 <b id="view-count-n">0</b> 次</p>
     </div>
     <div class="entries">
@@ -364,9 +368,10 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
   <section id="query" class="hidden">
     <div class="card">
       <h3 id="q-title">輸入學測成績</h3>
+      <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，下列「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
       <div class="scores" id="scores"></div>
       <div id="dist-field" class="hidden" style="margin-top:14px">
-        <div class="field"><label>學測原始分數（選填，依 115 學年度學測轉換分科 60 級分對照表換算；填了會自動帶入上方 15 級分）</label></div>
+        <div class="field"><label>學測原始分數（選填，暫依 115 學年度（2026 年）學測轉換分科 60 級分對照表換算，116 學測公布後更新；填了會自動帶入上方 15 級分）</label></div>
         <div class="scores" id="raw-scores"></div>
         <div class="field" style="margin-top:14px"><label>分科測驗應考科目與成績（勾選有考的科目；分科填 60 級分，術科填百分制分數，選填）</label></div>
         <div class="scores" id="ast-subjs"></div>
@@ -390,7 +395,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
         <label><input type="checkbox" id="hide-skill"> 排除需術科考試</label>
         <label id="apcs-wrap"><input type="checkbox" id="hide-apcs"> <span id="apcs-label">排除需 APCS 的校系</span></label>
       </div>
-      <details class="ref" style="margin-top:12px"><summary>115 學年度學測五標對照（綠色為你的成績達到的標準）</summary><table class="std-table" id="std-table"></table>
+      <details class="ref" style="margin-top:12px"><summary>學測五標對照（暫用 115 學年度（2026 年）資料，116 學測公布後更新；綠色為你的成績達到的標準）</summary><table class="std-table" id="std-table"></table>
         <p class="note">英聽分級：A 級 ＞ B 級 ＞ C 級 ＞ F 級。成績欄留空代表「未考／不採計」，遇到有該科檢定的校系視為未通過。<br>數學A 與 數學B 同時設檢定時，視為「擇一通過即可」。</p>
       </details>
     </div>
@@ -425,12 +430,12 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
 <script>
 const SUBJ = ["國文","英文","數學A","數學B","社會","自然"];
 const LEVELS = ["頂標","前標","均標","後標","底標"];
-const FIVE = { // 115 學年度學測各科五項成績標準
+const FIVE = { // 【暫用】115 學年度（2026 年）學測各科五項成績標準；116 學測（2027 年 1 月）成績公布後改為 116 的數值，並同步更新頁面上的「五標說明」
   "國文":[13,12,10,9,7], "英文":[13,11,8,5,3], "數學A":[12,10,8,5,4],
   "數學B":[11,9,5,3,2], "社會":[13,12,10,8,7], "自然":[13,12,9,7,5]
 };
 const LISTEN_RANK = {"A級":4,"B級":3,"C級":2,"F級":1};
-const GAP = {"國文":5.106, "英文":6.09733, "數學A":5.72333, "數學B":6.214, "社會":7.80133, "自然":7.90533}; // 115 學測級距
+const GAP = {"國文":5.106, "英文":6.09733, "數學A":5.72333, "數學B":6.214, "社會":7.80133, "自然":7.90533}; // 【暫用】115 學測級距；116 學測公布後更新
 const RAW_MAX = {"國文":100, "英文":100, "數學A":100, "數學B":100, "社會":144, "自然":128};
 const AST = ["數學甲","數學乙","物理","化學","生物","歷史","地理","公民與社會","音樂(術科)","美術(術科)","體育(術科)"];
 const PAGE = 60;
@@ -488,7 +493,7 @@ function getAst(){ return [...document.querySelectorAll("[data-ast]:checked")].m
 function getRaw(){ const o = {}; document.querySelectorAll("[data-raw]").forEach(el => { if (el.value !== "") o[el.dataset.raw] = el.value; }); return o; }
 function getAstScore(){ const o = {}; document.querySelectorAll("[data-ast-score]").forEach(el => { if (el.value !== "") o[el.dataset.astScore] = el.value; }); return o; }
 
-// 115 學年度學測原始分數 → 分科 60 級分：第 L 級分門檻 =(L-1)×級距÷4（與對照表逐格相符）
+// 【暫用 115 學年度】學測原始分數 → 分科 60 級分：第 L 級分門檻 =(L-1)×級距÷4（與對照表逐格相符）
 function to60(subj, raw){
   if (raw === "" || raw == null || isNaN(+raw)) return null;
   const step = GAP[subj] / 4;

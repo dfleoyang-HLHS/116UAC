@@ -247,7 +247,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <p class="hero-lead">輸入學測成績，找出符合檢定標準的校系</p>
       <a class="hero-ind" href="indigenous.html">原住民族學生升學專區：升學保障、原住民專班、醫事人員養成計畫 →</a>
       <p class="hero-src">資料來源：大學甄選入學委員會 115 學年度校系分則、115 學年度大學分發入學招生簡章、115 學年度四技申請入學招生資料；五標採 115 學年度學測成績標準</p>
-      <p class="hero-count" id="view-count" hidden>自 2026.10.16 起累計瀏覽 <b id="view-count-n">0</b> 次</p>
+      <p class="hero-count" id="view-count" hidden>自 2026.11.30 起累計瀏覽 <b id="view-count-n">0</b> 次</p>
     </div>
     <div class="entries">
       <a class="entry star" href="#star"><span class="tag">1,664 校系</span><h3>繁星推薦</h3><p>依學測／英聽檢定標準與「在校學業成績全校排名百分比」篩選，並列出分發比序項目。</p></a>
@@ -1295,7 +1295,7 @@ initCloud();
   const box = $("view-count"), num = $("view-count-n");
   if (!box) return;
   const local = location.protocol === "file:" || ["", "localhost", "127.0.0.1"].includes(location.hostname);
-  const url = "https://abacus.jasoncameron.dev/" + (local ? "get" : "hit") + "/dfleoyang-hlhs-115uac/index-views";
+  const url = "https://abacus.jasoncameron.dev/" + (local ? "get" : "hit") + "/dfleoyang-hlhs-116uac/index-views";
   fetch(url, {cache: "no-store"})
     .then(r => r.ok ? r.json() : r.status === 404 ? {value: 0} : Promise.reject())
     .then(d => { num.textContent = Number(d.value).toLocaleString("en-US"); box.hidden = false; })

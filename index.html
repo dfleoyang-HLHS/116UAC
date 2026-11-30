@@ -249,15 +249,16 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <h2 class="hero-title">台灣高中學生升大學<br class="hero-br">進路校系分析</h2>
       <p class="hero-lead">輸入學測成績，找出符合檢定標準的校系</p>
       <a class="hero-ind" href="indigenous.html">原住民族學生升學專區：升學保障、原住民專班、醫事人員養成計畫 →</a>
-      <p class="hero-src">資料來源：大學甄選入學委員會校系分則、大學分發入學招生簡章、技專校院招生委員會聯合會四技申請入學招生資料（116 學年度資料公告後更新，目前校系內容仍為 115 學年度）</p>
+      <p class="hero-src">資料來源：大學甄選入學委員會校系分則、大學分發入學招生簡章、技專校院招生委員會聯合會四技申請入學招生資料（繁星推薦、個人申請、分發入學已更新為 116 學年度；四技申請於 116 學年度資料公告後更新）</p>
       <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，本站「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
+      <p class="std-notice" id="old-notice-home" role="note" hidden></p>
       <p class="hero-count" id="view-count" hidden>自 2026.11.30 起累計瀏覽 <b id="view-count-n">0</b> 次</p>
     </div>
     <div class="entries">
-      <a class="entry star" href="#star"><span class="tag">1,664 校系</span><h3>繁星推薦</h3><p>依學測／英聽檢定標準與「在校學業成績全校排名百分比」篩選，並列出分發比序項目。</p></a>
-      <a class="entry apply" href="#apply"><span class="tag">2,206 校系</span><h3>個人申請</h3><p>依第一階段學測／英聽檢定標準篩選，並列出篩選倍率、採計方式與指定項目。</p></a>
-      <a class="entry dist" href="#dist"><span class="tag">1,764 學系</span><h3>分發入學</h3><p>依學測／英聽檢定標準與分科測驗應考科目篩選，並列出採計科目、加權倍率與同分參酌順序。</p></a>
-      <a class="entry tech" href="#tech"><span class="tag">593 系組</span><h3>四技申請</h3><p>普通高中生以學測成績申請科技大學，依採計科目計算學測加權平均，並列出複試人數與評分比例。</p></a>
+      <a class="entry star" href="#star"><span class="tag">1,660 校系</span><h3>繁星推薦</h3><p>依學測／英聽檢定標準與「在校學業成績全校排名百分比」篩選，並列出分發比序項目。</p></a>
+      <a class="entry apply" href="#apply"><span class="tag">2,240 校系</span><h3>個人申請</h3><p>依第一階段學測／英聽檢定標準篩選，並列出篩選倍率、採計方式與指定項目。</p></a>
+      <a class="entry dist" href="#dist"><span class="tag">1,777 學系</span><h3>分發入學</h3><p>依學測／英聽檢定標準與分科測驗應考科目篩選，並列出採計科目、加權倍率與同分參酌順序。</p></a>
+      <a class="entry tech" href="#tech"><span class="tag" id="tag-tech">593 系組</span><h3>四技申請</h3><p>普通高中生以學測成績申請科技大學，依採計科目計算學測加權平均，並列出複試人數與評分比例。</p></a>
     </div>
     <!-- 升大學管道介紹 -->
     <section class="routes" aria-labelledby="routes-title">
@@ -368,6 +369,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
   <section id="query" class="hidden">
     <div class="card">
       <h3 id="q-title">輸入學測成績</h3>
+      <p class="std-notice" id="old-notice-q" role="note" hidden></p>
       <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，下列「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
       <div class="scores" id="scores"></div>
       <div id="dist-field" class="hidden" style="margin-top:14px">
@@ -426,7 +428,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
   </section>
 </main>
 
-<script src="data.js?v=20261009"></script>
+<script src="data.js?v=20261130"></script>
 <script>
 const SUBJ = ["國文","英文","數學A","數學B","社會","自然"];
 const LEVELS = ["頂標","前標","均標","後標","底標"];
@@ -958,6 +960,7 @@ function route(){
   if (isCmp){ renderCompare(); window.scrollTo(0, 0); return; }
   if (!isQuery) return;
   mode = h;
+  $("old-notice-q").hidden = !(mode === "tech" && oldTech());
   $("q-title").textContent = {star: "繁星推薦｜輸入學測成績與在校排名", apply: "個人申請｜輸入學測成績",
     dist: "分發入學｜輸入學測成績與分科測驗應考科目", tech: "四技申請｜輸入學測成績"}[mode];
   $("rank-field").classList.toggle("hidden", mode !== "star");
@@ -970,6 +973,16 @@ function route(){
   refresh();
   window.scrollTo(0, 0);
 }
+
+// ---------- 各管道資料學年度提醒（window.META 由 build_data.py 產生） ----------
+function oldTech(){ return !!(window.META && META.tech && META.tech < META.year); }
+(function(){
+  if (!oldTech()) return;
+  const msg = "<b>資料年度提醒：</b>四技申請 " + META.year + " 學年度校系分則尚未公告（預計 2026.12.3 起提供），本頁校系、名額與複試資訊暫用 <b>" + META.tech + " 學年度</b>資料，僅供參考；公告後更新。";
+  $("old-notice-home").innerHTML = msg; $("old-notice-home").hidden = false;
+  $("old-notice-q").innerHTML = msg;
+  $("tag-tech").textContent += "（" + META.tech + " 年資料）";
+})();
 
 // ---------- 選擇庫 ----------
 // 瀏覽器暫存一定會用；已登入且可寫入的檢視者，另外同步到這份網頁的個人私有資料（換裝置也看得到）

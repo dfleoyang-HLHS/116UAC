@@ -1,4 +1,9 @@
-"""把 star115.db / apply115.db 整理成網頁用的 data.js（index.html 會載入）。"""
+"""把 star{YEAR}.db / apply{YEAR}.db 等整理成網頁用的 data.js（index.html 會載入）。
+
+用法：python build_data.py [學年度]（預設 116）。各管道若尚無該學年度資料，自動退回「不晚於該學年度的最新一年」，
+並把實際使用的學年度寫進 window.META，讓網頁能顯示「此管道仍為 N 學年度資料」的提醒。
+"""
+import sys
 import csv
 import difflib
 import json
@@ -7,6 +12,7 @@ import sqlite3
 from pathlib import Path
 
 HERE = Path(__file__).parent
+YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else 116
 SUBJ = ["國文", "英文", "數學A", "數學B", "社會", "自然", "英聽"]
 STAR_COLS = ["subj_chinese", "subj_english", "subj_math_a", "subj_math_b",
              "subj_social", "subj_science", "subj_english_listening"]
@@ -23,8 +29,9 @@ def pct_num(v):
 
 
 # ---------- 繁星推薦 ----------
-school_pct = json.loads((HERE / "star_school_pct.json").read_text(encoding="utf-8"))
-c = sqlite3.connect(HERE / "star115.db")
+pct_file = next((f for f in (HERE / f"star{YEAR}_school_pct.json", HERE / "star_school_pct.json") if f.exists()))
+school_pct = json.loads(pct_file.read_text(encoding="utf-8"))
+c = sqlite3.connect(HERE / f"star{YEAR}.db")
 c.row_factory = sqlite3.Row
 dist = {}
 for r in c.execute("SELECT code, item_text FROM distribution_items ORDER BY code, seq"):
@@ -48,7 +55,7 @@ for d in c.execute("SELECT * FROM departments ORDER BY code"):
     })
 
 # ---------- 個人申請 ----------
-a = sqlite3.connect(HERE / "apply115.db")
+a = sqlite3.connect(HERE / f"apply{YEAR}.db")
 a.row_factory = sqlite3.Row
 subs = {}
 for r in a.execute("SELECT * FROM subject_screening"):
@@ -77,7 +84,7 @@ for d in a.execute("SELECT * FROM departments ORDER BY code"):
         "tie": tie.get(d["code"], []), "ind": d["indigenous_extra_quota"],
     })
 
-# ---------- 分發入學（115 學年度簡章 CSV） ----------
+# ---------- 分發入學（簡章 CSV） ----------
 def parse_cond(text):
     """「數學A(均標) 或 數學B(均標)」→ [["數學A","均標"],["數學B","均標"]]（任一符合即可）"""
     alts = []
@@ -88,7 +95,7 @@ def parse_cond(text):
     return alts
 
 
-dist_rows = list(csv.reader(open(HERE / "115分發入學_校系分則.csv", encoding="utf-8-sig")))
+dist_rows = list(csv.reader(open(HERE / f"{YEAR}分發入學_校系分則.csv", encoding="utf-8-sig")))
 h = dist_rows[0]
 dist_out = []
 for x in dist_rows[1:]:
@@ -104,9 +111,20 @@ for x in dist_rows[1:]:
         "std": [c for c in conds if c], "sub": subs, "note": rec["選系說明"],
     })
 
-# ---------- 四技申請（115 學年度，build_caac.py 產生的 CSV） ----------
+# ---------- 四技申請（build_caac.py 產生的 CSV；該學年度尚未公告時退回最新一年） ----------
+def latest_year(suffix):
+    """不晚於 YEAR 的最新學年度（檔名開頭三位數字）；找不到回傳 None。"""
+    ys = set()
+    for p in HERE.glob(f"*{suffix}"):
+        m = re.match(r"(\d{3})", p.name)
+        if m and int(m.group(1)) <= YEAR:
+            ys.add(int(m.group(1)))
+    return max(ys) if ys else None
+
+
+TECH_YEAR = latest_year("四技申請_校系分則.csv")
 tech_out = []
-for rec in csv.DictReader(open(HERE / "115四技申請_校系分則.csv", encoding="utf-8-sig")):
+for rec in csv.DictReader(open(HERE / f"{TECH_YEAR}四技申請_校系分則.csv", encoding="utf-8-sig")):
     ties = [[rec[f"同分參酌{i}"], rec[f"同分參酌{i}佔總成績比例"]] for i in range(1, 8) if rec[f"同分參酌{i}"]]
     tech_out.append({
         "c": rec["志願代碼"], "s": rec["學校"], "d": rec["系組名稱"], "reg": rec["區位"],
@@ -221,9 +239,9 @@ print("\n".join(report))
 
 # ---------- 離原聯保（師資培育公費生保送甄試）：取最新學年度的校系分則，代碼自成一套，不與其他管道合併 ----------
 JR = []
-jr_years = years_of("離原聯保_校系分則.csv")
-if jr_years:
-    for x in csv.DictReader(open(HERE / f"{jr_years[0]}離原聯保_校系分則.csv", encoding="utf-8-sig")):
+JR_YEAR = latest_year("離原聯保_校系分則.csv")
+if JR_YEAR:
+    for x in csv.DictReader(open(HERE / f"{JR_YEAR}離原聯保_校系分則.csv", encoding="utf-8-sig")):
         JR.append({"y": x["學年度"], "k": x["類別"], "c": x["校系代碼"], "s": x["學校"], "d": x["學系"],
                    "lang": x["族語別"], "area": x["保送縣市"], "id": x["身分別"], "q": x["招生名額"],
                    "std": {s: x[f"檢定_{s}"] for s in SUBJ[:6] if x[f"檢定_{s}"] not in ("", "--")},
@@ -245,14 +263,14 @@ for y in years_of("離原聯保_分發標準.csv"):
         if m:
             hit += 1
             r.setdefault("h", {})[str(y)] = [{"c": x["簡章代碼"], "n": x["學系(組)名稱"], "s": x["分發最低標準"]} for x in m]
-    jr_hist_report.append(f"{y} 離原聯保：{len(res)} 個校系，對應到 115 年 {hit} 個保送名額")
+    jr_hist_report.append(f"{y} 離原聯保：{len(res)} 個校系，對應到 {YEAR} 年 {hit} 個保送名額")
 print("\n".join(jr_hist_report))
 
 # 醫事人員養成計畫（衛福部公費生）：最新學年度的校系名額；代碼自成一套
 MED = []
-med_years = years_of("醫事人員養成計畫_校系名額.csv")
-if med_years:
-    for x in csv.DictReader(open(HERE / f"{med_years[0]}醫事人員養成計畫_校系名額.csv", encoding="utf-8-sig")):
+MED_YEAR = latest_year("醫事人員養成計畫_校系名額.csv")
+if MED_YEAR:
+    for x in csv.DictReader(open(HERE / f"{MED_YEAR}醫事人員養成計畫_校系名額.csv", encoding="utf-8-sig")):
         MED.append({"y": x["學年度"], "s": x["學校"], "d": x["學系"], "yr": x["修業年限"], "id": x["籍屬身分"],
                     "c": x["校系代碼"], "q": x["招生名額"]})
 
@@ -272,10 +290,14 @@ for y in years_of("醫事人員養成計畫_分發標準.csv"):
         if m:
             hit += 1
             r.setdefault("h", {})[str(y)] = [{"c": x["簡章代碼"], "n": x["學系(組)名稱"], "s": x["分發最低標準"]} for x in m]
-    med_report.append(f"{y} 醫事人員養成計畫：{len(res)} 個校系，對應到 115 年 {hit} 個名額列")
+    med_report.append(f"{y} 醫事人員養成計畫：{len(res)} 個校系，對應到 {MED_YEAR} 年 {hit} 個名額列")
 print("\n".join(med_report))
 
-js = "window.MED=" + json.dumps(MED, ensure_ascii=False, separators=(",", ":")) + ";\n"
+# 各管道實際使用的學年度（網頁依此顯示「仍為舊年度資料」的提醒）
+META = {"year": YEAR, "star": YEAR, "apply": YEAR, "dist": YEAR, "tech": TECH_YEAR, "jr": JR_YEAR, "med": MED_YEAR,
+        "pct": int(re.match(r"star(\d+)_", pct_file.name).group(1)) if pct_file.name != "star_school_pct.json" else 115}
+js = "window.META=" + json.dumps(META, separators=(",", ":")) + ";\n"
+js += "window.MED=" + json.dumps(MED, ensure_ascii=False, separators=(",", ":")) + ";\n"
 js += "window.JRACOIA=" + json.dumps(JR, ensure_ascii=False, separators=(",", ":")) + ";\n"
 js += "window.HIST=" + json.dumps(HIST, ensure_ascii=False, separators=(",", ":")) + ";\n"
 js += "window.TECH=" + json.dumps(tech_out, ensure_ascii=False, separators=(",", ":")) + ";\n"

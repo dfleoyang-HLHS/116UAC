@@ -396,7 +396,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <div class="filters">
         <div class="field" id="rank-field"><label>在校學業成績全校排名百分比（前 ?%）</label><input id="rank" type="number" min="0" max="100" step="0.1" placeholder="例如 15"></div>
         <div class="field"><label>關鍵字（學校／校系）</label><input id="kw" placeholder="例如 資訊、臺灣大學"></div>
-        <div class="field"><label id="grp-label">學群類別</label><select id="grp"><option value="">全部</option></select></div>
+        <div class="field"><label id="grp-label">繁星學群類別</label><select id="grp"><option value="">全部</option></select></div>
         <div class="field"><label>學校</label><select id="sch"><option value="">全部學校</option></select></div>
         <div class="field" id="sort-field"><label for="sort">排序</label><select id="sort">
           <option value="chance">有機會的排前面（歷年對照）</option>
@@ -1034,7 +1034,7 @@ function setupFilters(){
   const data = dataOf(mode);
   const groups = mode === "dist" ? [] : [...new Set(data.map(r => mode === "star" ? r.g : mode === "tech" ? r.reg : r.cat))].filter(Boolean);
   if (mode === "star"){ const order = "一二三四五六七八"; groups.sort((a,b) => order.indexOf(a[1]) - order.indexOf(b[1])); }
-  $("grp-label").textContent = mode === "star" ? "學群類別" : mode === "tech" ? "學校區位" : "校系類別";
+  $("grp-label").textContent = mode === "star" ? "繁星學群類別" : mode === "tech" ? "學校區位" : "校系類別";
   $("grp").innerHTML = '<option value="">全部</option>' + groups.map(g => `<option>${esc(g)}</option>`).join("");
   const schools = [...new Set(data.map(r => r.s))];
   $("sch").innerHTML = '<option value="">全部學校</option>' + schools.map(s => `<option>${esc(s)}</option>`).join("");

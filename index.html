@@ -82,6 +82,7 @@ main{padding:20px 16px 60px}
 .card h3{margin:0 0 12px;font-size:16px}
 .scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.field .sub{display:block;font-size:12px;color:var(--muted);margin:4px 0 2px}
 .field select,.field input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
 .lvl{font-size:12px;margin-top:4px;min-height:18px}
 .field input[type=checkbox]{width:auto;padding:0;margin:0 4px 0 0;vertical-align:middle}
@@ -386,7 +387,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，下列「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
       <div class="scores" id="scores"></div>
       <div id="dist-field" class="hidden" style="margin-top:14px">
-        <div class="field"><label>學測原始分數（選填，暫依 115 學年度（2026 年）學測轉換分科 60 級分對照表換算，116 學測公布後更新；填了會自動帶入上方 15 級分）</label></div>
+        <div class="field"><label>學測 60 級分（選填）：有大考中心公布的 60 級分成績，直接填「自填 60 級分」欄；只有原始分數就填「原始分數」欄，暫依 115 學年度（2026 年）級距換算，116 學測公布後更新。兩欄都填時以自填值為準；都沒填則依上方 15 級分估算範圍。填寫後會自動帶入上方 15 級分。</label></div>
         <div class="scores" id="raw-scores"></div>
         <div class="field" style="margin-top:14px"><label>分科測驗應考科目與成績（勾選有考的科目；分科填 60 級分，術科填百分制分數，選填）</label></div>
         <div class="scores" id="ast-subjs"></div>
@@ -418,7 +419,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
     </div>
 
     <div class="summary"><b id="count">0</b><span id="count-note"></span><span style="flex:1"></span><button class="btn" id="reset">清除成績</button></div>
-    <p class="note chance-note" id="chance-note" style="margin:0 0 10px">標籤說明：<b>過門檻</b>＝達到今年簡章的檢定標準；<b>穩／可試／衝／機會低</b>＝依你的成績對照近年錄取標準（需填寫成績；繁星需填校排），僅供參考，不保證錄取；116 學年度的錄取標準要放榜後才有。清單預設把有機會的排前面（可用「排序」改回依志願代碼）；無歷年資料可對照的校系排在「機會低」之前。</p>
+    <p class="note chance-note" id="chance-note" style="margin:0 0 10px">標籤說明：<b>過門檻</b>＝達到今年簡章的檢定標準；<b>穩／可試／衝／機會低</b>＝依你的成績對照近年錄取標準（需填寫成績；繁星需填校排），僅供參考，不保證錄取；116 學年度的錄取標準要放榜後才有。分發入學只對照採計科目與加權倍率都和今年相同的年度，沒有可對照年度的學系不給標籤。清單預設把有機會的排前面（可用「排序」改回依志願代碼）；無歷年資料可對照的校系排在「機會低」之前。</p>
     <div class="list" id="list"></div>
     <div class="pager"><button class="btn primary hidden" id="more-btn">顯示更多</button></div>
   </section>
@@ -444,7 +445,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
   </section>
 </main>
 
-<script src="data.js?v=20261130"></script>
+<script src="data.js?v=20261201"></script>
 <script>
 const SUBJ = ["國文","英文","數學A","數學B","社會","自然"];
 const LEVELS = ["頂標","前標","均標","後標","底標"];
@@ -482,21 +483,29 @@ function buildScoreInputs(){
     el.addEventListener("change", () => { saveScores(); refresh(); });
   });
   const r = store.get("rank"); if (r != null) $("rank").value = r;
-  // 學測原始分數 → 60 級分（15 級分自動同步）
-  const savedRaw = store.get("raw") || {};
-  $("raw-scores").innerHTML = SUBJ.map(s => `<div class="field"><label>${s}（滿分 ${RAW_MAX[s]}）</label>
-    <input type="number" data-raw="${s}" min="0" max="${RAW_MAX[s]}" step="0.01" placeholder="原始分數" value="${esc(savedRaw[s] ?? "")}">
+  // 學測 60 級分：原始分數換算或學生自填（15 級分自動同步，兩者都有時以自填值為準）
+  const savedRaw = store.get("raw") || {}, saved60 = store.get("s60") || {};
+  $("raw-scores").innerHTML = SUBJ.map(s => `<div class="field"><label><b>${s}</b></label>
+    <span class="sub">原始分數（滿分 ${RAW_MAX[s]}）</span>
+    <input type="number" data-raw="${s}" min="0" max="${RAW_MAX[s]}" step="0.01" aria-label="${s}原始分數" value="${esc(savedRaw[s] ?? "")}">
+    <span class="sub">自填 60 級分</span>
+    <input type="number" data-s60="${s}" min="0" max="60" step="1" aria-label="${s}自填 60 級分" value="${esc(saved60[s] ?? "")}">
     <div class="lvl" id="raw60-${s}"></div></div>`).join("");
-  document.querySelectorAll("[data-raw]").forEach(el => el.addEventListener("input", () => {
-    const s = el.dataset.raw, lv = to60(s, el.value);
+  document.querySelectorAll("[data-raw],[data-s60]").forEach(el => el.addEventListener("input", () => {
+    const s = el.dataset.raw || el.dataset.s60;
+    const lv = own60(getS60()[s]) ?? to60(s, getRaw()[s]);
     if (lv != null) document.querySelector(`[data-subj="${s}"]`).value = String(Math.ceil(lv / 4));
-    store.set("raw", getRaw()); saveScores(); refresh();
+    store.set("raw", getRaw()); store.set("s60", getS60()); saveScores(); refresh();
   }));
-  // 手動改 15 級分時，清掉不一致的原始分數
+  // 手動改 15 級分時，清掉不一致的原始分數與自填 60 級分
   document.querySelectorAll("[data-subj]").forEach(el => el.addEventListener("change", () => {
-    const raw = document.querySelector(`[data-raw="${el.dataset.subj}"]`);
-    const lv = raw ? to60(el.dataset.subj, raw.value) : null;
-    if (raw && lv != null && String(Math.ceil(lv / 4)) !== el.value){ raw.value = ""; store.set("raw", getRaw()); refresh(); }
+    const s = el.dataset.subj;
+    let cleared = false;
+    for (const [sel, conv] of [[`[data-raw="${s}"]`, v => to60(s, v)], [`[data-s60="${s}"]`, own60]]){
+      const inp = document.querySelector(sel), lv = inp ? conv(inp.value) : null;
+      if (lv != null && String(Math.ceil(lv / 4)) !== el.value){ inp.value = ""; cleared = true; }
+    }
+    if (cleared){ store.set("raw", getRaw()); store.set("s60", getS60()); refresh(); }
   }));
   const savedAst = store.get("ast") || [], savedAstScore = store.get("astScore") || {};
   $("ast-subjs").innerHTML = AST.map(s => `<div class="field"><label><input type="checkbox" data-ast="${s}" ${savedAst.includes(s) ? "checked" : ""}> ${s}</label>
@@ -509,19 +518,25 @@ function buildScoreInputs(){
 }
 function getAst(){ return [...document.querySelectorAll("[data-ast]:checked")].map(el => el.dataset.ast); }
 function getRaw(){ const o = {}; document.querySelectorAll("[data-raw]").forEach(el => { if (el.value !== "") o[el.dataset.raw] = el.value; }); return o; }
+function getS60(){ const o = {}; document.querySelectorAll("[data-s60]").forEach(el => { if (el.value !== "") o[el.dataset.s60] = el.value; }); return o; }
 function getAstScore(){ const o = {}; document.querySelectorAll("[data-ast-score]").forEach(el => { if (el.value !== "") o[el.dataset.astScore] = el.value; }); return o; }
 
-// 【暫用 115 學年度】學測原始分數 → 分科 60 級分：第 L 級分門檻 =(L-1)×級距÷4（與對照表逐格相符）
+// 【暫用 115 學年度】學測原始分數 → 分科 60 級分
+// 第 L 級分：(L-1)×級距÷4 ＜ 原始分數 ≤ L×級距÷4；剛好在分界上算較低一級，0 分為 0 級分
 function to60(subj, raw){
   if (raw === "" || raw == null || isNaN(+raw)) return null;
   const step = GAP[subj] / 4;
   for (let L = 60; L >= 1; L--){
-    if (+raw >= Math.round((L - 1) * step * 1e5) / 1e5) return L;
+    if (Math.round(+raw * 1e5) > Math.round((L - 1) * step * 1e5)) return L;
   }
   return 0;
 }
-// 學測科目的 60 級分：有原始分數用精確值，只有 15 級分則回傳範圍 [4N-3, 4N]
-function score60(subj, sc, raw){
+// 學生自填的 60 級分：只接受 0～60 的整數
+function own60(v){ return v != null && /^\d+$/.test(v) && +v <= 60 ? +v : null; }
+// 學測科目的 60 級分：自填值優先，其次原始分數換算；只有 15 級分則回傳範圍 [4N-3, 4N]
+function score60(subj, sc, raw, own){
+  const mine = own60(own[subj]);
+  if (mine != null) return [mine, mine];
   const lv = to60(subj, raw[subj]);
   if (lv != null) return [lv, lv];
   if (sc[subj] === "" || sc[subj] == null) return null;
@@ -590,8 +605,8 @@ function applyRow(r, sc){
   return {ok: checkStds(stds, sc).ok, chk: checkStds(stds, sc)};
 }
 // 分發入學：每個檢定條件是一組「或」的選項，任一符合即可；採計科目需有應考
-// 同時計算加權總分：學測用 60 級分（原始分數精確換算，或由 15 級分推得範圍）、分科 60 級分、術科百分制
-function distRow(r, sc, ast, needAll, raw, astScore){
+// 同時計算加權總分：學測用 60 級分（自填值、原始分數換算，或由 15 級分推得範圍）、分科 60 級分、術科百分制
+function distRow(r, sc, ast, needAll, raw, astScore, own = {}){
   const conds = r.std.map(alts => ({alts, ok: alts.some(([s,t]) => passStd(s, t, sc))}));
   const missing = [], lacking = [];
   let lo = 0, hi = 0, estimated = false;
@@ -602,7 +617,7 @@ function distRow(r, sc, ast, needAll, raw, astScore){
     const wt = parseFloat(w) || 1;
     let range = null;
     if (m[2] === "學測"){
-      range = score60(m[1], sc, raw);
+      range = score60(m[1], sc, raw, own);
       if (!range) missing.push(name);
       else if (range[0] !== range[1]) estimated = true;
     } else {
@@ -641,7 +656,7 @@ function renderDist(r, res, sc = getScores()){
       <span class="pill">名額 ${esc(r.q)}</span>${flags.join("")}</div>
   </div><div class="more">
     <table><tr><th>採計科目</th><th>加權倍率</th><th>同分參酌順序</th><th>你的成績</th></tr>${subRows}</table>
-    ${res.estimated ? '<div class="note">學測科目只填了 15 級分，60 級分以 4N−3～4N 範圍估算；填入學測原始分數可得精確加權總分。</div>' : ""}
+    ${res.estimated ? '<div class="note">學測科目只填了 15 級分，60 級分以 4N−3～4N 範圍估算；自填 60 級分或填入原始分數可得單一加權總分。</div>' : ""}
     <div>原民外加 ${esc(r.ind || "--")}　其他各類外加 ${esc(r.oth || "--")}</div>
     ${r.note ? `<div class="note" style="margin-top:6px">${esc(r.note)}</div>` : ""}
   </div></div>`;
@@ -755,15 +770,19 @@ function histDist(r, res, only){
   return yearsOf(h).filter(y => !only || y === only).map(y => {
     const e = h[y];
     let cmp = "";
-    if (e.s && res && res.total){
+    if (e.s && res && res.total && !e.dw){
       const [lo, hi] = res.total, cut = +e.s;
       const txt = lo === hi ? `你 ${lo}` : `你 ${lo}～${hi}`;
       cmp = chip(txt, lo >= cut ? "ok" : hi >= cut ? "warn" : "bad");
     }
+    // e.dw：當年的採計科目／倍率和今年不同，分數尺度不一樣，只列出不比較
+    const full = (e.dw || []).reduce((a, [n, w]) => a + (n.includes("術科") ? 100 : 60) * (parseFloat(w) || 1), 0);
+    const changed = !e.dw ? "" : `<div class="hline">${chip(`採計方式與 ${window.META.year} 不同，不比較`, "warn")}</div>
+      <div class="hline note">${e.dw.length ? `當年採計：${e.dw.map(([n, w]) => `${esc(n)} ×${esc(w)}`).join("、")}（滿分 ${Math.round(full * 100) / 100}）` : "當年採計科目不明"}</div>`;
     const sp = Object.entries(e.sp || {}).map(([k, v]) => `${k} ${esc(v)}`).join("、");
     return `<div class="hyear"><div class="hy">${y}</div>
       ${e.q ? `<div class="hline note">招生名額 ${esc(e.q)}${+e.rf ? `（含其他管道回流 ${esc(e.rf)}）` : ""}</div>` : ""}
-      <div class="hline">錄取 ${esc(e.n)} 人${e.s ? `，最低 <b class="hnum">${esc(e.s)}</b>` : "（未錄取）"} ${cmp}</div>
+      <div class="hline">錄取 ${esc(e.n)} 人${e.s ? `，最低 <b class="hnum">${esc(e.s)}</b>` : "（未錄取）"} ${cmp}</div>${changed}
       ${e.ts ? `<div class="hline note">同分參酌：${esc(e.ts)} ${esc(e.tv)}</div>` : ""}
       ${sp ? `<div class="hline note">${sp}</div>` : ""}</div>`;
   }).join("");
@@ -819,7 +838,7 @@ function histVerdict(m, r, res, sc, y){
   }
   if (m === "dist"){
     const e = h[y];
-    if (!e.s || !res || !res.total) return "";
+    if (e.dw || !e.s || !res || !res.total) return "";
     const [lo, hi] = res.total, cut = +e.s;
     return lo >= cut ? "ok" : hi >= cut ? "warn" : "bad";
   }
@@ -831,6 +850,8 @@ function histVerdict(m, r, res, sc, y){
   return "";
 }
 const VERDICT_TXT = {ok: "有利", warn: "邊緣", bad: "不利"};
+// 分發入學：有錄取分數、但因採計方式不同而未列入比較的年數
+const skippedYears = (m, h, years) => m === "dist" ? years.filter(y => h[y] && h[y].dw && h[y].s).length : 0;
 
 // 「過門檻」只代表達到今年簡章的檢定標準；是否有機會，要看歷年錄取標準
 function passPill(res){
@@ -845,7 +866,9 @@ function chance(m, r, res, sc){
   if (!vs.length) return null;
   const ok = vs.filter(v => v === "ok").length, warn = vs.filter(v => v === "warn").length, n = vs.length;
   const label = ok === n ? ["穩", "ok"] : ok * 2 >= n ? ["可試", "ok"] : ok || warn ? ["衝", "warn"] : ["機會低", "bad"];
-  return {label: label[0], cls: label[1], ok, n, text: `近 ${n} 年中 ${ok} 年有利${warn ? `、${warn} 年在邊緣` : ""}`};
+  const skip = skippedYears(m, h, yearsOf(h));
+  return {label: label[0], cls: label[1], ok, n,
+    text: `${skip ? "可比較的" : "近"} ${n} 年中 ${ok} 年有利${warn ? `、${warn} 年在邊緣` : ""}${skip ? `（另 ${skip} 年採計方式不同，未列入）` : ""}`};
 }
 const isGood = c => !!c && (c.label === "穩" || c.label === "可試");
 function chanceRank(res){
@@ -856,7 +879,7 @@ function chanceRank(res){
 const GOOD_HINT = {
   star: "繁星推薦需要填寫學測成績與在校排名百分比，才能和歷年錄取結果對照。",
   apply: "個人申請需要填寫學測成績，才能和歷年篩選級分對照。",
-  dist: "分發入學需要能算出加權總分：請勾選分科應考科目並填寫分科成績，學測採計科目也要有成績（填原始分數較精確）。",
+  dist: "分發入學需要能算出加權總分：請勾選分科應考科目並填寫分科成績，學測採計科目也要有成績（自填 60 級分或填原始分數較精確）。採計方式和今年不同的年度不列入對照。",
   tech: "四技申請需要填寫學測成績，才能和歷年第一階段最低標準對照。"
 };
 function chancePill(m, r, res, sc){
@@ -944,10 +967,16 @@ function refresh(resetPage = true){
   const data = dataOf(mode);
   const kw = $("kw").value.trim(), grp = $("grp").value, sch = $("sch").value;
   const showAll = $("show-all").checked, hideSkill = $("hide-skill").checked, hideApcs = $("hide-apcs").checked;
-  const ast = getAst(), needAll = $("need-all").checked, raw = getRaw(), astScore = getAstScore();
+  const ast = getAst(), needAll = $("need-all").checked, raw = getRaw(), astScore = getAstScore(), s60 = getS60();
   for (const sj of SUBJ){
-    const el = $("raw60-" + sj), lv = to60(sj, raw[sj]);
-    if (el) el.innerHTML = lv == null ? "" : `<span style="color:var(--ok)">→ 60 級分 ${lv}（15 級分 ${Math.ceil(lv / 4)}）</span>`;
+    const el = $("raw60-" + sj), lv = to60(sj, raw[sj]), mine = own60(s60[sj]);
+    const lines = [];
+    if (s60[sj] != null && mine == null) lines.push('<span style="color:var(--bad)">60 級分請填 0～60 的整數（未採用）</span>');
+    if (mine != null){
+      lines.push(`<span style="color:var(--ok)">採用自填 ${mine}（15 級分 ${Math.ceil(mine / 4)}）</span>`);
+      if (lv != null && lv !== mine) lines.push(`原始分數換算為 ${lv}，以自填為準`);
+    } else if (lv != null) lines.push(`<span style="color:var(--ok)">→ 60 級分 ${lv}（15 級分 ${Math.ceil(lv / 4)}）</span>`);
+    if (el) el.innerHTML = lines.join("<br>");
   }
   const onlyGood = $("only-good").checked, sortBy = $("sort").value;
   const out = [];
@@ -958,7 +987,7 @@ function refresh(resetPage = true){
     if (kw && !(r.s + r.d + r.c).includes(kw)) continue;
     if (hideSkill && (mode === "dist" ? r.sub.some(x => x[0].includes("術科")) : r.sk)) continue;
     if ((mode === "apply" || mode === "tech") && hideApcs && r.apcs) continue;
-    const res = mode === "star" ? starRow(r, sc, rank) : mode === "apply" ? applyRow(r, sc) : mode === "tech" ? techRow(r, sc) : distRow(r, sc, ast, needAll, raw, astScore);
+    const res = mode === "star" ? starRow(r, sc, rank) : mode === "apply" ? applyRow(r, sc) : mode === "tech" ? techRow(r, sc) : distRow(r, sc, ast, needAll, raw, astScore, s60);
     if (res.ok) okCount++;
     if (!res.ok && !showAll) continue;
     if (onlyGood || sortBy === "chance") res.chance = chance(mode, r, res, sc);
@@ -1123,6 +1152,8 @@ function renderMyScores(){
     const raw = getRaw(), ast = getAst(), as = getAstScore();
     const rw = Object.entries(raw).map(([k, v]) => `${k} ${v}`);
     if (rw.length) extra.push(`學測原始分數：${rw.join("、")}`);
+    const mine = Object.entries(getS60()).filter(([, v]) => own60(v) != null).map(([k, v]) => `${k} ${v}`);
+    if (mine.length) extra.push(`學測 60 級分（自填）：${mine.join("、")}`);
     extra.push(`分科／術科：${ast.length ? ast.map(k => `${k}${as[k] != null ? " " + as[k] : "（未填分數）"}`).join("、") : "未勾選"}`);
   }
   $("my-scores").innerHTML = `<b>你的成績</b>　${parts.join("　")}${extra.length ? "<br>" + extra.join("　") : ""}`;
@@ -1146,7 +1177,7 @@ function renderCompare(){
   }
   const sc = getScores();
   const cols = rows.map(r => ({r, res: cmpTab === "star" ? starRow(r, sc, $("rank").value.trim())
-    : cmpTab === "apply" ? applyRow(r, sc) : cmpTab === "tech" ? techRow(r, sc) : distRow(r, sc, getAst(), $("need-all").checked, getRaw(), getAstScore())}));
+    : cmpTab === "apply" ? applyRow(r, sc) : cmpTab === "tech" ? techRow(r, sc) : distRow(r, sc, getAst(), $("need-all").checked, getRaw(), getAstScore(), getS60())}));
   const line = (label, fn) => `<tr><th scope="row">${label}</th>${cols.map(fn).join("")}</tr>`;
   const cell = (html, cls = "") => `<td class="${cls}">${html}</td>`;
   const ol = arr => arr.length ? `<ol>${arr.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : "--";
@@ -1156,9 +1187,14 @@ function renderCompare(){
   if (years.length){
     body += line(`近 ${years.length} 年綜合`, ({r, res}) => {
       const v = years.map(y => histVerdict(cmpTab, r, res, sc, y)).filter(Boolean);
-      if (!v.length) return cell(yearsOf((HISTORY[cmpTab] || {})[r.c]).length ? "無法比較（成績未填或缺考）" : "尚無歷年資料");
+      const h = (HISTORY[cmpTab] || {})[r.c] || {}, skip = skippedYears(cmpTab, h, years);
+      const skipNote = skip ? `<br><span class="note">另 ${skip} 年採計方式不同，未列入</span>` : "";
+      if (!v.length){
+        if (skip && years.every(y => !h[y] || !h[y].s || h[y].dw)) return cell("採計方式與今年不同，無法比較");
+        return cell(yearsOf(h).length ? "無法比較（成績未填或缺考）" + skipNote : "尚無歷年資料");
+      }
       const ok = v.filter(x => x === "ok").length;
-      return cell(`<b>${v.length} 年中 ${ok} 年有利</b>${v.includes("warn") ? `<br><span class="note">${v.filter(x => x === "warn").length} 年在邊緣</span>` : ""}`,
+      return cell(`<b>${v.length} 年中 ${ok} 年有利</b>${v.includes("warn") ? `<br><span class="note">${v.filter(x => x === "warn").length} 年在邊緣</span>` : ""}${skipNote}`,
         ok === v.length ? "ok" : ok === 0 && !v.includes("warn") ? "bad" : "warn");
     });
     for (const y of years){
@@ -1277,8 +1313,8 @@ updatePinCount();
 $("rank").addEventListener("input", () => { saveScores(); refresh(); });
 $("reset").addEventListener("click", () => {
   document.querySelectorAll("[data-subj]").forEach(el => el.value = "");
-  document.querySelectorAll("[data-raw],[data-ast-score]").forEach(el => el.value = "");
-  store.set("raw", {}); store.set("astScore", {});
+  document.querySelectorAll("[data-raw],[data-s60],[data-ast-score]").forEach(el => el.value = "");
+  store.set("raw", {}); store.set("s60", {}); store.set("astScore", {});
   $("rank").value = ""; saveScores(); refresh();
 });
 $("more-btn").addEventListener("click", () => { shown += PAGE; refresh(false); });

@@ -212,18 +212,26 @@ for y in years_of("申請入學_分發標準.csv"):
         h = HIST["apply"].setdefault(code, {}).setdefault(str(y), {"sv": [], "en": []})
         h["en"].append({"t": x["名額類別"], "sk": dash(x["術科項目別"]), "sex": x["性別限制"], "s": x["分發最低標準"]})
     report.append(f"{y} 申請分發：對應 {m.hit} 列、未對應 {m.miss} 列")
+# 分發入學的錄取分數是「當年採計科目 × 加權倍率」的總分，採計方式和目前學年度不同就不能直接比較
+dist_combo = {r["c"]: {norm(s[0]): float(s[1] or 1) for s in r["sub"]} for r in dist_out}
 for y in years_of("分發入學_錄取結果.csv"):
     m = M["dist"]; m.hit = m.miss = 0
+    diff = 0
     for x in csv.DictReader(open(HERE / f"{y}分發入學_錄取結果.csv", encoding="utf-8-sig")):
         code = m(x["校名"], x["系組名"], x["系組代碼"])
         if not code:
             continue
-        HIST["dist"].setdefault(code, {})[str(y)] = {
+        old = [[x[f"採計科目{i}"], x[f"加權{i}"]] for i in range(1, 6) if x.get(f"採計科目{i}")]
+        entry = HIST["dist"].setdefault(code, {})[str(y)] = {
             "n": x["錄取人數(含外加)"], "s": x["普通生錄取分數"], "ts": x["普通生同分參酌科目"], "tv": x["普通生同分參酌分數"],
             "sp": {k: x[f"{k}錄取分數"] for k in ["原住民", "退伍軍人", "僑生", "蒙藏生", "派外子女"] if x[f"{k}錄取分數"]},
             # 有「校系條件與招生名額錄取人數一覽表」合併進來的年度才有招生名額（核定＋回流）
             "q": x.get("招生名額", ""), "rf": x.get("回流名額", "")}
-    report.append(f"{y} 分發：對應 {m.hit} 列、未對應 {m.miss} 列")
+        # 只有採計方式不同（或讀不到當年採計科目）時才加上 dw＝當年的採計科目與倍率
+        if {norm(a): float(w or 1) for a, w in old} != dist_combo[code]:
+            entry["dw"] = old
+            diff += 1
+    report.append(f"{y} 分發：對應 {m.hit} 列、未對應 {m.miss} 列、採計方式與 {YEAR} 不同 {diff} 列")
 # 四技申請第一階段最低篩選標準（百分制＝加權平均級分 ÷ 15 × 100）
 HIST["tech"] = {}
 M["tech"] = Matcher(tech_out)

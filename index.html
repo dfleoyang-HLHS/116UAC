@@ -1206,7 +1206,7 @@ function renderCompare(){
     }
   }
   if (cmpTab === "star"){
-    body += line("學群類別", ({r}) => cell(esc(r.g)));
+    body += line("繁星學群類別", ({r}) => cell(esc(r.g)));
     body += line("招生名額", ({r}) => cell(`<span class="num">${esc(r.q)}</span>`));
     body += line("可填志願數", ({r}) => cell(esc(r.ch)));
     const rank = $("rank").value.trim();

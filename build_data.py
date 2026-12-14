@@ -5,6 +5,7 @@
 """
 import sys
 import csv
+import datetime
 import difflib
 import json
 import re
@@ -303,7 +304,8 @@ print("\n".join(med_report))
 
 # 各管道實際使用的學年度（網頁依此顯示「仍為舊年度資料」的提醒）
 META = {"year": YEAR, "star": YEAR, "apply": YEAR, "dist": YEAR, "tech": TECH_YEAR, "jr": JR_YEAR, "med": MED_YEAR,
-        "pct": int(re.match(r"star(\d+)_", pct_file.name).group(1)) if pct_file.name != "star_school_pct.json" else 115}
+        "pct": int(re.match(r"star(\d+)_", pct_file.name).group(1)) if pct_file.name != "star_school_pct.json" else 115,
+        "built": datetime.date.today().isoformat()}  # 資料更新日期，顯示在「資料來源與免責聲明」
 js = "window.META=" + json.dumps(META, separators=(",", ":")) + ";\n"
 js += "window.MED=" + json.dumps(MED, ensure_ascii=False, separators=(",", ":")) + ";\n"
 js += "window.JRACOIA=" + json.dumps(JR, ensure_ascii=False, separators=(",", ":")) + ";\n"

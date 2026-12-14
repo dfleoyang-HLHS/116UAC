@@ -152,7 +152,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
   :root,:root[data-theme="dark"]{--bg:#ffffff;--card:#ffffff;--ink:#111111;--muted:#555555;--line:#bbbbbb;
     --ok:#1c7442;--ok-soft:#e3f3e8;--bad:#b1261b;--bad-soft:#fcebe9;--warn:#855600;--warn-soft:#fdf3d8;--accent:#1f4fb8;color-scheme:light}
   body{background:#fff;font-size:11px}
-  header,#home,#query,.ctabs,.cmp-ind,#compare > .summary,#clear-confirm,.cmp .x,#print-btn,#clear-tab,#sync-note,#print-msg{display:none!important}
+  header,#home,#query,#about,.site-foot,.ctabs,.cmp-ind,#compare > .summary,#clear-confirm,.cmp .x,#print-btn,#clear-tab,#sync-note,#print-msg{display:none!important}
   main{padding:0}
   .print-only{display:flex}
   .cmp-wrap{overflow:visible;border:0}
@@ -241,6 +241,22 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
 @media (max-width:760px){.row-grid{grid-template-columns:1fr}.hist{border-left:0;border-top:1px dashed var(--line);padding:10px 0 0}}
 @media (prefers-reduced-motion:reduce){.entry{transition:none}}
 @media (max-width:600px){header{padding-block:10px} header .wrap{gap:6px 10px} header h1{font-size:16px;flex:1} nav{order:3;width:100%;margin-left:0;flex-wrap:wrap;gap:2px} nav a{padding:4px 8px;font-size:14px} .theme-btn{padding:3px 10px}}
+/* 資料來源與免責聲明 */
+.about h2{margin:0 0 4px;font-size:22px}
+.about h3{margin:22px 0 6px;font-size:16px}
+.about p,.about li{font-size:14px;line-height:1.85}
+.about p{margin:6px 0}
+.about ul,.about ol{margin:6px 0;padding-left:22px}
+.about li+li{margin-top:4px}
+.about a,.site-foot a{color:var(--accent)}
+.src-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.src-tbl{border-collapse:collapse;font-size:13px;line-height:1.6;min-width:620px;width:100%}
+.src-tbl th,.src-tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.src-tbl th{background:var(--bg);color:var(--muted);font-weight:500;white-space:nowrap}
+.src-tbl tr:last-child td{border-bottom:0}
+.src-tbl .tmp{color:var(--warn);font-weight:600}
+.site-foot{max-width:1180px;margin:0 auto;padding:16px 16px 36px;border-top:1px solid var(--line);font-size:13px;line-height:1.8;color:var(--muted);text-align:center}
+.print-foot{margin:8px 0 0;font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -261,7 +277,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <details class="data-note" id="data-note">
         <summary id="data-note-sum">資料年度說明：學測五標暫用 115 年資料</summary>
         <div class="data-note-body">
-        <p class="hero-src">資料來源：大學甄選入學委員會校系分則、大學分發入學招生簡章、技專校院招生委員會聯合會四技申請入學招生資料（繁星推薦、個人申請、分發入學已更新為 116 學年度；四技申請於 116 學年度資料公告後更新）</p>
+        <p class="hero-src">資料來源：大學甄選入學委員會校系分則、大學考試入學分發委員會招生簡章、技專校院招生委員會聯合會四技申請入學招生資料。各管道使用的學年度、資料更新日期與免責聲明，請見<a href="#about">資料來源與免責聲明</a>。</p>
         <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，本站「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
         <p class="std-notice" id="old-notice-home" role="note" hidden></p>
         </div>
@@ -269,10 +285,10 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <p class="hero-count" id="view-count" hidden>自 2026.11.30 起累計瀏覽 <b id="view-count-n">0</b> 次</p>
     </div>
     <div class="entries">
-      <a class="entry star" href="#star"><span class="tag">1,660 校系</span><h3>繁星推薦</h3><p>依學測／英聽檢定標準與「在校學業成績全校排名百分比」篩選，並列出分發比序項目。</p></a>
-      <a class="entry apply" href="#apply"><span class="tag">2,240 校系</span><h3>個人申請</h3><p>依第一階段學測／英聽檢定標準篩選，並列出篩選倍率、採計方式與指定項目。</p></a>
-      <a class="entry dist" href="#dist"><span class="tag">1,777 學系</span><h3>分發入學</h3><p>依學測／英聽檢定標準與分科測驗應考科目篩選，並列出採計科目、加權倍率與同分參酌順序。</p></a>
-      <a class="entry tech" href="#tech"><span class="tag" id="tag-tech">593 系組</span><h3>四技申請</h3><p>普通高中生以學測成績申請科技大學，依採計科目計算學測加權平均，並列出複試人數與評分比例。</p></a>
+      <a class="entry star" href="#star"><span class="tag" id="tag-star">1,660 校系</span><h3>繁星推薦</h3><p>依學測／英聽檢定標準與「在校學業成績全校排名百分比」篩選，並列出分發比序項目。</p></a>
+      <a class="entry apply" href="#apply"><span class="tag" id="tag-apply">2,240 校系</span><h3>個人申請</h3><p>依第一階段學測／英聽檢定標準篩選，並列出篩選倍率、採計方式與指定項目。</p></a>
+      <a class="entry dist" href="#dist"><span class="tag" id="tag-dist">1,777 學系</span><h3>分發入學</h3><p>依學測／英聽檢定標準與分科測驗應考科目篩選，並列出採計科目、加權倍率與同分參酌順序。</p></a>
+      <a class="entry tech" href="#tech"><span class="tag" id="tag-tech">598 系組</span><h3>四技申請</h3><p>普通高中生以學測成績申請科技大學，依採計科目計算學測加權平均，並列出複試人數與評分比例。</p></a>
     </div>
     <!-- 升大學管道介紹 -->
     <section class="routes" aria-labelledby="routes-title">
@@ -419,7 +435,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
     </div>
 
     <div class="summary"><b id="count">0</b><span id="count-note"></span><span style="flex:1"></span><button class="btn" id="reset">清除成績</button></div>
-    <p class="note chance-note" id="chance-note" style="margin:0 0 10px">標籤說明：<b>過門檻</b>＝達到今年簡章的檢定標準；<b>穩／可試／衝／機會低</b>＝依你的成績對照近年錄取標準（需填寫成績；繁星需填校排），僅供參考，不保證錄取；116 學年度的錄取標準要放榜後才有。分發入學只對照採計科目與加權倍率都和今年相同的年度，沒有可對照年度的學系不給標籤。清單預設把有機會的排前面（可用「排序」改回依志願代碼）；無歷年資料可對照的校系排在「機會低」之前。</p>
+    <p class="note chance-note" id="chance-note" style="margin:0 0 10px">標籤說明：<b>過門檻</b>＝達到今年簡章的檢定標準；<b>穩／可試／衝／機會低</b>＝依你的成績對照近年錄取標準（需填寫成績；繁星需填校排），僅供參考，不保證錄取；116 學年度的錄取標準要放榜後才有。分發入學只對照採計科目與加權倍率都和今年相同的年度，沒有可對照年度的學系不給標籤。清單預設把有機會的排前面（可用「排序」改回依志願代碼）；無歷年資料可對照的校系排在「機會低」之前。完整說明與免責聲明請見<a href="#about">資料來源與免責聲明</a>。</p>
     <div class="list" id="list"></div>
     <div class="pager"><button class="btn primary hidden" id="more-btn">顯示更多</button></div>
   </section>
@@ -433,6 +449,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <div class="print-only print-head"><b>台灣高中學生升大學進路校系分析｜選擇庫比較</b><span id="print-meta"></span></div>
       <p class="my-scores" id="my-scores"></p>
       <div id="cmp-body"></div>
+      <p class="print-only print-foot">本表由「116 學測五標志願篩選」網站產生，為非官方整理，資料僅供參考；各項規定、名額與時程以當學年度官方簡章為準。</p>
     </div>
     <div class="summary" style="margin-top:12px"><span class="sync" id="sync-note"></span><span style="flex:1"></span>
       <span class="note" id="print-msg" role="status"></span>
@@ -443,9 +460,53 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <div class="checks"><button class="btn primary" id="clear-yes">確定清空</button><button class="btn" id="clear-no">取消</button></div>
     </div>
   </section>
+
+  <!-- 資料來源與免責聲明 -->
+  <section id="about" class="hidden about">
+    <div class="card">
+      <h2>資料來源與免責聲明</h2>
+      <p class="note" id="about-built"></p>
+
+      <h3>關於本站</h3>
+      <p>本站是由個人維護的<b>非官方</b>升學資訊整理工具，協助學生、家長與教師查詢、比對繁星推薦、個人申請、分發入學、四技申請的校系分則與歷年錄取結果。本站與教育部、大學甄選入學委員會、大學考試入學分發委員會、技專校院招生委員會聯合會及各大學均無隸屬或合作關係。目前免費使用，未放置廣告。</p>
+
+      <h3>資料來源與使用年度</h3>
+      <div class="src-wrap"><table class="src-tbl" id="about-src"></table></div>
+      <p><b>取得與整理方式：</b>資料取自上述單位公開的網頁、PDF 與 Excel，以程式擷取、解析後整理，歷年資料再以「學校＋系名」對應到今年的校系。解析與對應過程可能有遺漏或錯誤：校系改名、整併或代碼重新分配時，歷年資料可能對不上；個人申請第一階段篩選標準的部分原始檔是圖片，以文字辨識（OCR）轉成文字，個別數字可能有誤。</p>
+
+      <h3>如何解讀本站的結果</h3>
+      <ul>
+        <li><b>過門檻</b>：只表示你輸入的成績達到今年簡章列出的檢定標準（繁星另含在校排名標準），不代表會被錄取。</li>
+        <li><b>穩／可試／衝／機會低</b>：把你輸入的成績對照近 3 年（113～115 學年度）已公告的錄取或篩選標準後所做的簡單分類，<b>不是錄取機率，也不是預測</b>。各年度的考題難度、報考人數、招生名額與採計方式都不同，116 學年度的標準要放榜後才會公布。</li>
+        <li><b>分發入學</b>：只對照採計科目與加權倍率都和今年相同的年度；採計方式不同的年度只列出分數，不做比較。學測成績以 60 級分計算，來源依序為你自填的 60 級分、原始分數換算、15 級分推估的範圍（此時總分為一個範圍）。</li>
+        <li><b>學測五標與原始分數換算級距</b>：116 學年度學測（2027 年 1 月）舉行前，暫用 115 學年度的資料；成績公布後更新。在此之前，五標檢定與換算結果只能作為預估。</li>
+      </ul>
+
+      <h3>免責聲明</h3>
+      <ol>
+        <li>本站資料僅供參考，不構成升學、志願填寫或報名的建議。各校系的招生名額、採計方式、檢定標準、報名資格與時程，<b>一律以當學年度官方簡章及主辦單位公告為準</b>。</li>
+        <li>本站已盡力核對資料，但無法保證完整、正確或即時。因資料錯誤、遺漏、更新延遲，或對結果的誤解所造成的任何損失（包括填錯志願、錯過報名），本站不負責任。</li>
+        <li>招生單位可能在簡章公布後更正或補充，請在填寫志願與報名前，再次確認官方公告。</li>
+        <li>本站的判定與計算（過門檻、加權總分、標籤）依你輸入的資料產生；輸入有誤，結果也會有誤。</li>
+        <li>本站連結的外部網站，內容由各網站負責。資料的相關權利屬於原發布單位。</li>
+      </ol>
+
+      <h3>隱私</h3>
+      <ul>
+        <li>你輸入的成績與選擇庫只存在你這台裝置的瀏覽器中，<b>不會傳到任何伺服器</b>。按「清除成績」或清除瀏覽器資料即可刪除。</li>
+        <li>本站只累計瀏覽次數（使用外部計數服務 abacus.jasoncameron.dev），計數不包含你輸入的任何成績。</li>
+        <li>頁面會載入 Google Fonts 字型；這些外部服務會看到一般的連線資訊（例如 IP 位址）。本站未使用廣告或行為分析追蹤工具。</li>
+      </ul>
+
+      <h3>回報錯誤</h3>
+      <p>發現資料錯誤或有建議，請到 <a href="https://github.com/dfleoyang-HLHS/116UAC/issues" target="_blank" rel="noopener">GitHub Issues<span class="ext" aria-hidden="true">↗</span></a> 回報（需要 GitHub 帳號），並附上校系代碼與官方簡章的頁碼，方便核對。</p>
+    </div>
+  </section>
 </main>
 
-<script src="data.js?v=20261203"></script>
+<footer class="site-foot">本站為非官方、免費的升學資訊整理，資料僅供參考，一切以當學年度官方簡章為準。<a href="#about">資料來源與免責聲明</a></footer>
+
+<script src="data.js?v=20261214"></script>
 <script>
 const SUBJ = ["國文","英文","數學A","數學B","社會","自然"];
 const LEVELS = ["頂標","前標","均標","後標","底標"];
@@ -1045,11 +1106,13 @@ function go(h){ location.hash = h; }
 function route(){
   const h = location.hash.replace("#", "");
   const isQuery = h === "star" || h === "apply" || h === "dist" || h === "tech";
-  const isCmp = h === "compare";
-  $("home").classList.toggle("hidden", isQuery || isCmp);
+  const isCmp = h === "compare", isAbout = h === "about";
+  $("home").classList.toggle("hidden", isQuery || isCmp || isAbout);
   $("query").classList.toggle("hidden", !isQuery);
   $("compare").classList.toggle("hidden", !isCmp);
+  $("about").classList.toggle("hidden", !isAbout);
   ["star","apply","dist","tech","compare"].forEach(k => $("nav-" + k).classList.toggle("on", h === k));
+  if (isAbout){ renderAbout(); window.scrollTo(0, 0); return; }
   if (isCmp){ renderCompare(); window.scrollTo(0, 0); return; }
   if (!isQuery) return;
   mode = h;
@@ -1070,6 +1133,13 @@ function route(){
 
 // ---------- 各管道資料學年度提醒（window.META 由 build_data.py 產生） ----------
 function oldTech(){ return !!(window.META && META.tech && META.tech < META.year); }
+// 首頁各管道的校系數，直接取自資料檔，避免和實際筆數不一致
+(function(){
+  [["star", STAR, "校系"], ["apply", APPLY, "校系"], ["dist", DIST, "學系"], ["tech", TECH, "系組"]].forEach(([k, a, u]) => {
+    const el = $("tag-" + k);
+    if (el) el.textContent = a.length.toLocaleString("en-US") + " " + u;
+  });
+})();
 (function(){
   if (!oldTech()) return;
   const msg = "<b>資料年度提醒：</b>四技申請 " + META.year + " 學年度校系分則尚未公告（預計 2026.12.3 起提供），本頁校系、名額與複試資訊暫用 <b>" + META.tech + " 學年度</b>資料，僅供參考；公告後更新。";
@@ -1078,6 +1148,30 @@ function oldTech(){ return !!(window.META && META.tech && META.tech < META.year)
   $("old-notice-q").innerHTML = msg;
   $("tag-tech").textContent += "（" + META.tech + " 年資料）";
 })();
+
+// ---------- 資料來源與免責聲明頁：年度與筆數取自 window.META 與資料檔，不寫死 ----------
+function renderAbout(){
+  const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}<span class="ext" aria-hidden="true">↗</span></a>`;
+  const yr = (k, note = "") => {
+    const y = META[k];
+    return y < META.year ? `<span class="tmp">${y} 學年度（暫用${note}）</span>` : `${y} 學年度`;
+  };
+  const n = (arr, u) => `${arr.length.toLocaleString("en-US")} ${u}`;
+  const rows = [
+    ["繁星推薦校系分則", a("https://www.cac.edu.tw/", "大學甄選入學委員會"), yr("star"), n(STAR, "校系")],
+    ["繁星推薦各校在校排名百分比標準", "同上（各校校系分則頁面）", yr("pct"), ""],
+    ["個人申請校系分則", a("https://www.cac.edu.tw/", "大學甄選入學委員會"), yr("apply"), n(APPLY, "校系")],
+    ["分發入學招生簡章", a("https://www.uac.edu.tw/", "大學考試入學分發委員會"), yr("dist"), n(DIST, "學系")],
+    ["四技申請入學校系分則", a("https://www.jctv.ntut.edu.tw/caac/", "技專校院招生委員會聯合會"), yr("tech"), n(TECH, "系組")],
+    ["離原聯保（師資公費生保送）簡章", a("https://admissions.nutn.edu.tw/jracoia/", "離島及原住民高級中等學校聯合保送甄試（聯保會）"), yr("jr"), "原民專區"],
+    ["醫事人員養成計畫簡章", a("https://dep.mohw.gov.tw/DONAHC/lp-4123-104.html", "衛生福利部護理及健康照護司"), yr("med", "，116 簡章尚未公告"), "原民專區"],
+    ["學測五標、原始分數換算級距", a("https://www.ceec.edu.tw/", "大學入學考試中心"), '<span class="tmp">115 學年度（暫用，116 學測成績公布後更新）</span>', ""],
+    ["歷年錄取結果、篩選標準", "上列各單位當年公布之錄取結果與篩選標準", "113～115 學年度", "各管道逐年對照"]
+  ];
+  $("about-src").innerHTML = "<tr><th>項目</th><th>來源</th><th>本站使用年度</th><th>筆數</th></tr>" +
+    rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+  $("about-built").textContent = META.built ? `資料最後更新：${META.built.replaceAll("-", ".")}　（網站年度：${META.year} 學年度）` : "";
+}
 
 // ---------- 選擇庫 ----------
 // 瀏覽器暫存一定會用；已登入且可寫入的檢視者，另外同步到這份網頁的個人私有資料（換裝置也看得到）

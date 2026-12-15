@@ -54,10 +54,7 @@ main{padding:20px 16px 60px}
 .hero-ind{font-size:14px;text-decoration:none;padding:5px 14px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
 .hero-ind:hover{text-decoration:underline}
 .data-note{width:100%;max-width:68ch;text-align:left}
-.data-note summary{cursor:pointer;list-style:none;padding:7px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:600;line-height:1.6}
-.data-note summary::-webkit-details-marker{display:none}
-.data-note summary::after{content:" ▾";font-weight:400}
-.data-note[open] summary::after{content:" ▴"}
+.data-note-title{margin:0;padding:7px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:600;line-height:1.6}
 .data-note-body{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .hero-src{margin:6px 0 0;max-width:68ch;font-size:13px;line-height:1.7;color:var(--muted)}
 .std-notice{margin:6px 0 0;max-width:68ch;padding:8px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;line-height:1.7;text-align:left}
@@ -274,14 +271,14 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <h2 class="hero-title">台灣高中學生升大學<br class="hero-br">進路校系分析</h2>
       <p class="hero-lead">輸入學測成績，找出符合檢定標準的校系</p>
       <a class="hero-ind" href="indigenous.html">原住民族學生升學專區：升學保障、原住民專班、醫事人員養成計畫 →</a>
-      <details class="data-note" id="data-note">
-        <summary id="data-note-sum">資料年度說明：學測五標暫用 115 年資料</summary>
+      <div class="data-note" id="data-note">
+        <p class="data-note-title" id="data-note-sum">資料年度說明</p>
         <div class="data-note-body">
         <p class="hero-src">資料來源：大學甄選入學委員會校系分則、大學考試入學分發委員會招生簡章、技專校院招生委員會聯合會四技申請入學招生資料。各管道使用的學年度、資料更新日期與免責聲明，請見<a href="#about">資料來源與免責聲明</a>。</p>
         <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，本站「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
         <p class="std-notice" id="old-notice-home" role="note" hidden></p>
         </div>
-      </details>
+      </div>
       <p class="hero-count" id="view-count" hidden>自 2026.11.30 起累計瀏覽 <b id="view-count-n">0</b> 次</p>
     </div>
     <div class="entries">

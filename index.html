@@ -450,6 +450,41 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
             <div class="links"><span class="links-t">官方網站</span><a href="https://ycnp.yda.gov.tw/" target="_blank" rel="noopener">青年署 青年生涯領航計畫<span class="ext" aria-hidden="true">↗</span></a><a href="https://www.edu.tw/1013/" target="_blank" rel="noopener">教育部 青年教育與就業儲蓄帳戶方案<span class="ext" aria-hidden="true">↗</span></a></div>
         </article>
       </div>
+
+      <h3 class="routes-sub" id="special-classes">特殊班別升學管道 <span>藝才班・體育班・資優班</span></h3>
+      <div class="extra-routes">
+        <article class="xroute">
+          <h4>藝術才能班</h4>
+          <p class="xtag">音樂班、美術班、舞蹈班</p>
+          <ul>
+            <li><b>繁星推薦</b>：第四類（音樂）、第五類（美術）、第六類（舞蹈）學群，僅限招收藝才班學生。學校依學生在校所學班別分別推薦，且僅限推薦至與在校所學相關的校系。</li>
+            <li><b>在校學業成績</b>：音樂班、美術班、舞蹈班各自計算全校排名百分比，不與普通科合併計算。</li>
+            <li><b>轉讀</b>：就讀期間有轉讀情形者，不符合推薦報名資格。</li>
+            <li><b>116 學年度繁星分則</b>：第四類 <span data-star-g="第四類學群">–</span> 系、第五類 <span data-star-g="第五類學群">–</span> 系、第六類 <span data-star-g="第六類學群">–</span> 系。</li>
+          </ul>
+          <a class="go" style="--c:var(--star);--cs:var(--star-soft);align-self:flex-start" href="#star">查詢繁星推薦校系 →</a>
+        </article>
+        <article class="xroute">
+          <h4>體育班</h4>
+          <p class="xtag">體育班學生</p>
+          <ul>
+            <li><b>繁星推薦</b>：第七類（體育）學群，僅限招收體育班學生。學校依學生在校所學班別推薦，且僅限推薦至與在校所學相關的校系。</li>
+            <li><b>在校學業成績</b>：體育班另行計算全校排名百分比，不與普通科合併計算。</li>
+            <li><b>轉讀</b>：就讀期間有轉讀情形者，不符合推薦報名資格。</li>
+            <li><b>116 學年度繁星分則</b>：第七類 <span data-star-g="第七類學群">–</span> 系。</li>
+          </ul>
+          <a class="go" style="--c:var(--star);--cs:var(--star-soft);align-self:flex-start" href="#star">查詢繁星推薦校系 →</a>
+        </article>
+        <article class="xroute">
+          <h4>資優班</h4>
+          <p class="xtag">數理資優班、語文資優班</p>
+          <ul>
+            <li><b>繁星推薦</b>：簡章將科學班、數理資優班、語文資優班、人文與社會科學資優班等，列入「普通科之學生」，適用普通科的推薦報名資格，沒有專屬學群。</li>
+            <li><b>不屬於第四至第七類</b>：音樂、美術、舞蹈、體育等第四至第七類學群，僅限招收藝才班、體育班學生。</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note routes-foot">本區內容整理自 116 學年度大學繁星推薦招生簡章總則與校系分則（大學甄選入學委員會）：<a href="https://www.cac.edu.tw/star116/PDF_FileGet.php?Type=s1" target="_blank" rel="noopener">簡章總則（官方 PDF）↗</a>。其他管道的規定，請以各管道當年度簡章為準；<a href="#about">資料來源與免責聲明</a>。</p>
       <p class="note routes-foot">招生簡章與校系分則每學年度更新，進入官方網站後請點選當年度專區下載；各管道實際時程與規定以當學年度簡章公告為準。</p>
     </section>
   </section>
@@ -459,6 +494,7 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
     <div class="card">
       <h3 id="q-title">輸入學測成績</h3>
       <p class="std-notice" id="old-notice-q" role="note" hidden></p>
+      <p class="std-notice" id="star-art-notice" role="note" hidden><b>繁星學群提醒：</b>依 116 學年度繁星推薦簡章，音樂、美術、舞蹈、體育等第四至第七類學群，僅限招收高中<b>藝術才能班、體育班</b>學生；藝才班與體育班學生也僅限推薦至與在校所學相關的校系。<a href="https://www.cac.edu.tw/star116/PDF_FileGet.php?Type=s1" target="_blank" rel="noopener">116 學年度繁星推薦簡章總則（官方 PDF）↗</a></p>
       <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，下列「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
       <div class="scores" id="scores"></div>
       <div id="dist-field" class="hidden" style="margin-top:14px">
@@ -1041,8 +1077,17 @@ function stdChips(chk){
   return chk.detail.map(([s,t]) => `<span class="${stdState(chk.detail, s)}">${s} ${esc(t)}</span>`).join("") || '<span>無學測檢定</span>';
 }
 
+// 繁星第四～七類學群：僅限藝才班（音樂、美術、舞蹈）與體育班學生推薦（依繁星簡章）
+const STAR_ART = {
+  "第四類學群": {field: "音樂", cls: "藝才班"},
+  "第五類學群": {field: "美術", cls: "藝才班"},
+  "第六類學群": {field: "舞蹈", cls: "藝才班"},
+  "第七類學群": {field: "體育", cls: "體育班"}
+};
+
 function renderStar(r, res, sc = getScores()){
   const flags = [];
+  if (STAR_ART[r.g]) flags.push(`<span class="pill warn">僅限${STAR_ART[r.g].cls}學生</span>`);
   if (r.rk != null) flags.push(`<span class="pill ${res.rankOk ? "" : "bad"}">在校排名 前${r.rk}%</span>`);
   if (r.sk) flags.push('<span class="pill warn">需術科</span>');
   if (r.iv) flags.push(`<span class="pill warn">第二階段 ${esc(r.iv)}</span>`);
@@ -1155,7 +1200,10 @@ function setupFilters(){
   const groups = mode === "dist" ? [] : [...new Set(data.map(r => mode === "star" ? r.g : mode === "tech" ? r.reg : r.cat))].filter(Boolean);
   if (mode === "star"){ const order = "一二三四五六七八"; groups.sort((a,b) => order.indexOf(a[1]) - order.indexOf(b[1])); }
   $("grp-label").textContent = mode === "star" ? "繁星學群類別" : mode === "tech" ? "學校區位" : "校系類別";
-  $("grp").innerHTML = '<option value="">全部</option>' + groups.map(g => `<option>${esc(g)}</option>`).join("");
+  $("grp").innerHTML = '<option value="">全部</option>' + groups.map(g => {
+    const art = mode === "star" && STAR_ART[g];
+    return `<option value="${esc(g)}">${esc(g)}${art ? `（${art.field}・${art.cls}專屬）` : ""}</option>`;
+  }).join("");
   const schools = [...new Set(data.map(r => r.s))];
   $("sch").innerHTML = '<option value="">全部學校</option>' + schools.map(s => `<option>${esc(s)}</option>`).join("");
   $("kw").value = "";
@@ -1176,6 +1224,7 @@ function route(){
   if (!isQuery) return;
   mode = h;
   $("old-notice-q").hidden = !(mode === "tech" && oldTech());
+  $("star-art-notice").hidden = mode !== "star";
   $("q-title").textContent = {star: "繁星推薦｜輸入學測成績與在校排名", apply: "個人申請｜輸入學測成績",
     dist: "分發入學｜輸入學測成績與分科測驗應考科目", tech: "四技申請｜輸入學測成績"}[mode];
   $("rank-field").classList.toggle("hidden", mode !== "star");
@@ -1197,6 +1246,10 @@ function oldTech(){ return !!(window.META && META.tech && META.tech < META.year)
   [["star", STAR, "校系"], ["apply", APPLY, "校系"], ["dist", DIST, "學系"], ["tech", TECH, "系組"]].forEach(([k, a, u]) => {
     const el = $("tag-" + k);
     if (el) el.textContent = a.length.toLocaleString("en-US") + " " + u;
+  });
+  // 特殊班別區塊：各學群校系數同樣取自資料檔（第六類為 0 即代表 116 分則沒有該類校系）
+  document.querySelectorAll("[data-star-g]").forEach(el => {
+    el.textContent = STAR.filter(r => r.g === el.dataset.starG).length;
   });
 })();
 (function(){
@@ -1360,6 +1413,7 @@ function renderCompare(){
   }
   if (cmpTab === "star"){
     body += line("繁星學群類別", ({r}) => cell(esc(r.g)));
+    if (cols.some(({r}) => STAR_ART[r.g])) body += line("推薦資格", ({r}) => cell(STAR_ART[r.g] ? `僅限${STAR_ART[r.g].cls}學生` : "普通科等一般學生"));
     body += line("招生名額", ({r}) => cell(`<span class="num">${esc(r.q)}</span>`));
     body += line("可填志願數", ({r}) => cell(esc(r.ch)));
     const rank = $("rank").value.trim();

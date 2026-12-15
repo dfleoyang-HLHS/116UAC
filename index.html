@@ -54,8 +54,31 @@ main{padding:20px 16px 60px}
 .hero-ind{font-size:14px;text-decoration:none;padding:5px 14px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
 .hero-ind:hover{text-decoration:underline}
 .data-note{width:100%;max-width:68ch;text-align:left}
-.data-note-title{margin:0;padding:7px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:600;line-height:1.6}
-.data-note-body{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+/* 標題與下方兩則說明：寬度、底色、文字色、內距、圓角、字級全部一致 */
+.data-note{display:flex;flex-direction:column;gap:6px}
+.data-note-title,.data-note-row{margin:0;padding:8px 16px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;line-height:1.7}
+.data-note-title{font-weight:700}
+.data-note-row{background:color-mix(in srgb,var(--warn-soft) 40%,var(--card))}
+.data-note-row a{color:inherit;font-weight:600;text-decoration:underline}
+.hero-guide{font-size:13px;color:var(--accent);text-decoration:none}
+.hero-guide:hover{text-decoration:underline}
+/* 使用指南 */
+.guide{margin-top:44px;display:flex;flex-direction:column;gap:16px}
+.guide .routes-head p.guide-alert{color:var(--bad);font-weight:600}
+.guide-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px;counter-reset:gstep}
+.guide-who{grid-template-columns:1fr}
+@media (min-width:720px){.guide-steps{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:860px){.guide-who{grid-template-columns:repeat(3,1fr)}}
+.guide-steps li{counter-increment:gstep;position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 18px 16px 58px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.75}
+.guide-steps li::before{content:counter(gstep);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center}
+.guide-steps li b{font-size:15px}
+.guide-steps li span{color:var(--muted)}
+.guide-who{display:grid;gap:12px}
+.who{padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.who h3{margin:0 0 6px;font-size:16px}
+.who ul{margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:var(--muted)}
+.who li+li{margin-top:4px}
+.who a{color:var(--accent)}
 .hero-src{margin:6px 0 0;max-width:68ch;font-size:13px;line-height:1.7;color:var(--muted)}
 .std-notice{margin:6px 0 0;max-width:68ch;padding:8px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;line-height:1.7;text-align:left}
 .std-notice b{font-weight:700}
@@ -273,12 +296,11 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <a class="hero-ind" href="indigenous.html">原住民族學生升學專區：升學保障、原住民專班、醫事人員養成計畫 →</a>
       <div class="data-note" id="data-note">
         <p class="data-note-title" id="data-note-sum">資料年度說明</p>
-        <div class="data-note-body">
-        <p class="hero-src">資料來源：大學甄選入學委員會校系分則、大學考試入學分發委員會招生簡章、技專校院招生委員會聯合會四技申請入學招生資料。各管道使用的學年度、資料更新日期與免責聲明，請見<a href="#about">資料來源與免責聲明</a>。</p>
-        <p class="std-notice" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，本站「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
-        <p class="std-notice" id="old-notice-home" role="note" hidden></p>
-        </div>
+        <p class="data-note-row"><b>資料來源：</b>大學甄選入學委員會校系分則、大學考試入學分發委員會招生簡章、技專校院招生委員會聯合會四技申請入學招生資料。各管道使用的學年度、資料更新日期與免責聲明，請見<a href="#about">資料來源與免責聲明</a>。</p>
+        <p class="data-note-row" role="note"><b>五標說明：</b>116 學年度學測（2027 年 1 月）尚未舉行，本站「學測五標」與原始分數換算級距暫用 <b>115 學年度（2026 年）</b>資料，僅供參考；待 116 學年度學測成績公布後調整。</p>
+        <p class="data-note-row" id="old-notice-home" role="note" hidden></p>
       </div>
+      <a class="hero-guide" href="#guide">第一次使用？看使用指南 ↓</a>
       <p class="hero-count" id="view-count" hidden>自 2026.11.30 起累計瀏覽 <b id="view-count-n">0</b> 次</p>
     </div>
     <div class="entries">
@@ -287,6 +309,46 @@ nav a .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;b
       <a class="entry dist" href="#dist"><span class="tag" id="tag-dist">1,777 學系</span><h3>分發入學</h3><p>依學測／英聽檢定標準與分科測驗應考科目篩選，並列出採計科目、加權倍率與同分參酌順序。</p></a>
       <a class="entry tech" href="#tech"><span class="tag" id="tag-tech">598 系組</span><h3>四技申請</h3><p>普通高中生以學測成績申請科技大學，依採計科目計算學測加權平均，並列出複試人數與評分比例。</p></a>
     </div>
+    <!-- 使用指南 -->
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <div class="routes-head">
+        <h2 id="guide-title">怎麼使用這個網站</h2>
+        <p class="guide-alert">不需要註冊或登入。輸入的成績只存在你這台裝置的瀏覽器，不會上傳。</p>
+      </div>
+      <ol class="guide-steps">
+        <li><b>選管道、輸入成績</b><span>從上方四個管道選一個，輸入學測各科級分（沒考的科目選「未考」）。繁星推薦另填在校排名百分比，分發入學另填分科測驗科目與成績。</span></li>
+        <li><b>看結果與標籤</b><span>清單列出「過門檻」的校系，並依歷年錄取標準標上「穩／可試／衝／機會低」。點一下校系，可展開詳細條件與歷年錄取結果。</span></li>
+        <li><b>加入選擇庫比較</b><span>按「☆ 加入選擇庫」收藏，到「選擇庫」並排比較各校系；還能列印或存成 PDF，帶去和家人、老師討論。</span></li>
+      </ol>
+      <div class="guide-who">
+        <article class="who">
+          <h3>學生</h3>
+          <ul>
+            <li>先看「過門檻」：你的成績達到簡章的檢定標準，才有資格報名該校系。</li>
+            <li>標籤可以幫你分出挑戰與穩當的校系，但<b>不是錄取預測</b>；分發入學的學測成績可填原始分數或 60 級分，總分會更準。</li>
+            <li>填志願前，一定要回到各校官方簡章核對。</li>
+          </ul>
+        </article>
+        <article class="who">
+          <h3>家長</h3>
+          <ul>
+            <li>這是整理公開資料的工具，<b>不是官方網站</b>，也不會替孩子決定志願。</li>
+            <li>想先了解各管道的差別與時程，請看本頁下方的「高中生升大學管道」。</li>
+            <li>「穩」不等於一定錄取：各年度考題、名額與報考人數都不同，116 學年度的錄取標準要放榜後才有。</li>
+            <li>孩子的成績只存在他自己的瀏覽器；選擇庫可以列印成 PDF，方便一起討論。</li>
+          </ul>
+        </article>
+        <article class="who">
+          <h3>教師</h3>
+          <ul>
+            <li>學生不用註冊，用自己的手機或電腦就能操作，成績不會上傳，適合在課堂或晤談時使用。</li>
+            <li>各管道的資料年度、更新日期與限制，請見<a href="#about">資料來源與免責聲明</a>。</li>
+            <li>原住民族學生可到<a href="indigenous.html">原民專區</a>查詢升學保障、外加名額、原住民專班與公費生管道。</li>
+            <li>發現資料錯誤，歡迎依說明頁的「回報錯誤」告知。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
     <!-- 升大學管道介紹 -->
     <section class="routes" aria-labelledby="routes-title">
       <div class="routes-head">
